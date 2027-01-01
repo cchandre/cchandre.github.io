@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Synchronize publications from HAL into `_bibliography/papers.bib` for al-folio.
+Synchronize publications from HAL into `_bibliography/papers.bib` for al-folio,
+merging curated manual entries (`_bibliography/manual_entries.bib`) and honors.
 
 Usage:
     # Fetch directly from the HAL Search API:
@@ -17,7 +18,6 @@ import argparse
 import json
 import os
 import re
-import sys
 import urllib.parse
 import urllib.request
 
@@ -39,7 +39,7 @@ SELECTED_HAL_IDS = {
     "hal-04632811",  # SoftwareX 2024 - QMol-grid
 }
 
-# Optional links to open-source code repositories keyed by HAL ID
+# Links to open-source code repositories keyed by HAL ID
 CODE_BY_HAL_ID = {
     "hal-04563732": "https://github.com/cchandre/Polarimetry",
     "hal-03588456": "https://github.com/cchandre/Polarimetry",
@@ -49,6 +49,58 @@ CODE_BY_HAL_ID = {
     "hal-03692599": "https://github.com/cchandre/Vlasov1D",
     "hal-03356676": "https://github.com/cchandre/ConfKAM",
     "hal-01860373": "https://github.com/cchandre/Guiding-Center",
+}
+
+# Paper honors / editorial highlights keyed by HAL ID -> (award_name, award_text)
+HONORS_BY_HAL_ID = {
+    "hal-04563732": (
+        "Highlight",
+        "Featured in CNRS Actualites; Fig. 5A Honorable Mention, 2026 Drosophila Image Award.",
+    ),
+    "hal-03588456": (
+        "JCB Spotlight",
+        "Featured as a Spotlight in the March 2023 issue of JCB, and selected in the Mechanobiology 2023 and Structural Biology 2023 collections.",
+    ),
+    "hal-03692599": (
+        "Wolfram Staff Pick",
+        "Accompanying Mathematica notebook featured in Wolfram Community Staff Picks and Publication Materials.",
+    ),
+    "hal-02006343": (
+        "PRA Kaleidoscope",
+        "Featured in the Kaleidoscope images of Physical Review A.",
+    ),
+    "hal-01735561": (
+        "Physics Buzz",
+        "Featured in APS Physics Buzz (2018).",
+    ),
+    "hal-01435251": (
+        "PRA Kaleidoscope",
+        "Featured in the Kaleidoscope images of Physical Review A.",
+    ),
+    "hal-01159293": (
+        "PRA Kaleidoscope",
+        "Featured in the Kaleidoscope images of Physical Review A.",
+    ),
+    "hal-01091713": (
+        "Editors' Suggestion",
+        "Selected as a Physical Review A Editors' Suggestion and featured in PRA Kaleidoscope images.",
+    ),
+    "hal-00877940": (
+        "AMU Major Pub.",
+        "Selected in Publications majeures 2014 of the College of Sciences, Aix-Marseille University.",
+    ),
+    "hal-00564601": (
+        "Journal Cover",
+        "Cover of Physics of Fluids Vol. 23 Issue 7; among the 20 most downloaded articles (July–August 2011).",
+    ),
+    "hal-00455495": (
+        "CNRS Highlight",
+        "Featured as Actualite Scientifique of INP-CNRS.",
+    ),
+    "hal-00089094": (
+        "Physics World",
+        "Featured in Physics World (2005).",
+    ),
 }
 
 JOURNAL_ABBR_RULES = [
@@ -93,6 +145,8 @@ FIELD_ORDER = [
     "abbr",
     "bibtex_show",
     "selected",
+    "award_name",
+    "award",
     "title",
     "author",
     "editor",
@@ -115,7 +169,7 @@ FIELD_ORDER = [
 
 
 def fetch_url(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "cchandre.github.io-hal-sync/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "cchandre.github.io-hal-sync/1.1"})
     with urllib.request.urlopen(req, timeout=45) as resp:
         return resp.read()
 
@@ -177,7 +231,6 @@ def parse_fields(body: str) -> dict:
     i = 0
     n = len(body)
     while i < n:
-        # Skip whitespace and commas
         while i < n and body[i] in " \t\r\n,":
             i += 1
         if i >= n:
@@ -228,7 +281,6 @@ def parse_fields(body: str) -> dict:
 def strip_outer_braces(val: str) -> str:
     v = val.strip()
     while len(v) >= 2 and v[0] == "{" and v[-1] == "}":
-        # Verify the opening brace matches the closing brace
         depth = 0
         matched_end = True
         for idx, ch in enumerate(v):
@@ -247,11 +299,8 @@ def strip_outer_braces(val: str) -> str:
 
 
 def sanitize_bibtex_value(val: str) -> str:
-    """Clean whitespace and balance braces so jekyll-scholar/bibtex-ruby parses safely."""
     v = re.sub(r"\s+", " ", val).strip()
-    # Escape bare unescaped % (which acts as BibTeX comment in some parsers)
     v = re.sub(r"(?<!\\)%", r"\\%", v)
-    # Remove any unbalanced braces
     out = []
     depth = 0
     for ch in v:
@@ -272,10 +321,13 @@ def sanitize_bibtex_value(val: str) -> str:
 def clean_abstract(text: str) -> str:
     t = re.sub(r"<[^>]+>", " ", text)
     t = re.sub(r"\s+", " ", t).strip()
-    # Replace braces in abstracts so LaTeX filter doesn't misinterpret them
     t = t.replace("{", "(").replace("}", ")")
     t = re.sub(r"(?<!\\)%", r"\\%", t)
     return t
+
+
+def norm_title(title: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "", title.lower())
 
 
 def format_entry(entry_type: str, cite_key: str, fields: dict) -> str:
@@ -294,7 +346,7 @@ def format_entry(entry_type: str, cite_key: str, fields: dict) -> str:
     return "\n".join(lines)
 
 
-def build_papers_bib(raw_bib: str, meta_json: dict) -> tuple:
+def build_papers_bib(raw_bib: str, meta_json: dict, manual_bib: str = "") -> tuple:
     docs_by_hal = {}
     for doc in meta_json.get("response", {}).get("docs", []):
         hid = doc.get("halId_s")
@@ -304,6 +356,8 @@ def build_papers_bib(raw_bib: str, meta_json: dict) -> tuple:
     parsed = parse_bibtex_entries(raw_bib)
     seen_keys = set()
     seen_hal_ids = set()
+    seen_dois = set()
+    seen_titles = set()
     records = []
 
     for entry_type, cite_key, raw_fields in parsed:
@@ -313,7 +367,6 @@ def build_papers_bib(raw_bib: str, meta_json: dict) -> tuple:
         if cite_key in seen_keys:
             continue
 
-        # Normalize cite key to safe characters (letters, digits, _, -, :)
         safe_key = re.sub(r"[^A-Za-z0-9_:-]", "_", cite_key)
         while safe_key in seen_keys:
             safe_key += "_2"
@@ -333,50 +386,44 @@ def build_papers_bib(raw_bib: str, meta_json: dict) -> tuple:
                 v_clean = re.sub(r"(?<!-)-(?!-)", "--", v_clean)
             cleaned[k] = v_clean
 
-        # Ensure year is present
         if "year" not in cleaned or not re.match(r"^\d{4}$", cleaned["year"]):
             yr = meta.get("producedDateY_i")
             if yr:
                 cleaned["year"] = str(yr)
 
-        # Ensure DOI from metadata if missing
         if "doi" not in cleaned and meta.get("doiId_s"):
             cleaned["doi"] = re.sub(r"^https?://(dx\.)?doi\.org/", "", meta["doiId_s"].strip())
 
-        # HAL identifier for al-folio's native HAL button
         if hal_id:
             cleaned["hal"] = hal_id
 
-        # arXiv identifier for al-folio's native arXiv button
         if meta.get("arxivId_s"):
             cleaned["arxiv"] = meta["arxivId_s"].strip()
 
-        # PDF link from HAL if available
         if "pdf" not in cleaned and meta.get("fileMain_s"):
             cleaned["pdf"] = meta["fileMain_s"].strip()
 
-        # Abstract from HAL metadata (prefer English abstract)
         abs_list = meta.get("en_abstract_s") or meta.get("abstract_s") or []
         if abs_list and isinstance(abs_list, list) and abs_list[0].strip():
             cleaned["abstract"] = clean_abstract(abs_list[0])
 
-        # Abbreviation badge for _data/venues.yml
         abbr = map_abbr(cleaned.get("journal", ""), entry_type, meta.get("docType_s", ""))
         if abbr:
             cleaned["abbr"] = abbr
 
-        # Expandable BibTeX button
         cleaned["bibtex_show"] = "true"
 
-        # Selected publications for About page
         if hal_id in SELECTED_HAL_IDS:
             cleaned["selected"] = "true"
 
-        # Associated open-source code repository
         if hal_id in CODE_BY_HAL_ID:
             cleaned["code"] = CODE_BY_HAL_ID[hal_id]
 
-        # Skip entries missing a valid year or title
+        if hal_id in HONORS_BY_HAL_ID:
+            award_name, award_text = HONORS_BY_HAL_ID[hal_id]
+            cleaned["award_name"] = award_name
+            cleaned["award"] = award_text
+
         if not cleaned.get("title") or not cleaned.get("year"):
             continue
 
@@ -384,15 +431,45 @@ def build_papers_bib(raw_bib: str, meta_json: dict) -> tuple:
         seen_keys.add(safe_key)
         if hal_id:
             seen_hal_ids.add(hal_id)
+        if cleaned.get("doi"):
+            seen_dois.add(cleaned["doi"].lower())
+        seen_titles.add(norm_title(cleaned["title"]))
         records.append((year_int, hal_id or safe_key, entry_type, safe_key, cleaned))
 
-    # Sort descending by year, then by HAL ID descending
+    # Merge curated manual entries (skipping any already present on HAL by DOI or title)
+    if manual_bib.strip():
+        for entry_type, cite_key, raw_fields in parse_bibtex_entries(manual_bib):
+            cleaned = {}
+            for k, v in raw_fields.items():
+                v_clean = sanitize_bibtex_value(strip_outer_braces(v))
+                if not v_clean:
+                    continue
+                if k == "doi":
+                    v_clean = re.sub(r"^https?://(dx\.)?doi\.org/", "", v_clean)
+                cleaned[k] = v_clean
+            if not cleaned.get("title") or not cleaned.get("year"):
+                continue
+            doi_l = cleaned.get("doi", "").lower()
+            t_norm = norm_title(cleaned["title"])
+            if (doi_l and doi_l in seen_dois) or (t_norm in seen_titles):
+                continue
+            safe_key = re.sub(r"[^A-Za-z0-9_:-]", "_", cite_key)
+            while safe_key in seen_keys:
+                safe_key += "_2"
+            cleaned.setdefault("bibtex_show", "true")
+            year_int = int(re.search(r"\d{4}", cleaned["year"]).group(0))
+            seen_keys.add(safe_key)
+            if doi_l:
+                seen_dois.add(doi_l)
+            seen_titles.add(t_norm)
+            records.append((year_int, safe_key, entry_type, safe_key, cleaned))
+
     records.sort(key=lambda r: (r[0], r[1]), reverse=True)
 
     header = (
         "---\n"
         "---\n\n"
-        "% Auto-generated from HAL via scripts/sync_hal.py\n"
+        "% Auto-generated from HAL + _bibliography/manual_entries.bib via scripts/sync_hal.py\n"
         "% Re-run `python3 scripts/sync_hal.py` to refresh publications.\n\n"
     )
     body = "\n\n".join(format_entry(et, ck, fl) for _, _, et, ck, fl in records) + "\n"
@@ -400,12 +477,18 @@ def build_papers_bib(raw_bib: str, meta_json: dict) -> tuple:
 
 
 def main():
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     parser = argparse.ArgumentParser(description="Sync HAL publications into _bibliography/papers.bib")
     parser.add_argument("--idhal-only", action="store_true", help="Query only authIdHal_s:cristel-chandre")
     parser.add_argument("--from-local-dir", help="Read hal_full.bib and hal_full.json from a local directory")
     parser.add_argument(
+        "--manual-bib",
+        default=os.path.join(repo_root, "_bibliography", "manual_entries.bib"),
+        help="Optional curated BibTeX entries to merge (default: _bibliography/manual_entries.bib)",
+    )
+    parser.add_argument(
         "--output",
-        default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "_bibliography", "papers.bib"),
+        default=os.path.join(repo_root, "_bibliography", "papers.bib"),
         help="Destination BibTeX path (default: _bibliography/papers.bib)",
     )
     args = parser.parse_args()
@@ -428,7 +511,12 @@ def main():
         print("Fetching JSON metadata from HAL...")
         meta_json = json.loads(fetch_url(json_url).decode("utf-8"))
 
-    bib_out, count = build_papers_bib(raw_bib, meta_json)
+    manual_bib = ""
+    if args.manual_bib and os.path.exists(args.manual_bib):
+        with open(args.manual_bib, encoding="utf-8") as f:
+            manual_bib = f.read()
+
+    bib_out, count = build_papers_bib(raw_bib, meta_json, manual_bib)
     os.makedirs(os.path.dirname(args.output), exist_ok=True)
     with open(args.output, "w", encoding="utf-8") as f:
         f.write(bib_out)

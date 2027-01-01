@@ -1,7 +1,16 @@
-# for more options, see https://docs.rendercv.com/user_guide/yaml_input_structure/design/
+# for details on settings, see https://docs.rendercv.com/user_guide/yaml_input_structure/design/
 design:
   theme: classic
   page:
     size: a4
     show_footer: false
     show_top_note: false
+  colors:
+    body: rgb(24, 24, 27)
+    name: rgb(24, 24, 27)
+    headline: rgb(99, 99, 110)
+    connections: rgb(99, 99, 110)
+    section_titles: rgb(217, 83, 38)
+    links: rgb(217, 83, 38)
+    footer: rgb(128, 128, 128)
+    top_note: rgb(128, 128, 128)

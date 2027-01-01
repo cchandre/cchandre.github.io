@@ -76,7 +76,7 @@ cv:
         start_date: 1997
         end_date: 1997
 
-    Volunteer:
+    Editorial and Institutional Service:
       - company: Communications in Nonlinear Science and Numerical Simulation (Elsevier)
         position: Editor-in-Chief
         start_date: 2017
@@ -107,15 +107,12 @@ cv:
 
     Interests:
       - name: Theoretical & Mathematical Physics
-        icon: fa-solid fa-atom
         keywords: "Hamiltonian dynamics, Chaos, Renormalization group, Dynamical reductions, Symplectic integration"
 
       - name: Application Domains
-        icon: fa-solid fa-bolt
         keywords: "Magnetic fusion plasma physics, Atomic & molecular physics in strong laser fields, Polarization-resolved microscopy"
 
       - name: Open Science & Scientific Publishing
-        icon: fa-solid fa-book-open
         keywords: "Notebook articles, Reproducible research, FAIR principles, DORA signatory"
 
     Languages:

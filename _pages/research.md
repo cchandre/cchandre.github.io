@@ -11,6 +11,9 @@ nav_order: 1
 
 <div class="cc-grid-2">
   <div class="cc-card">
+    <div class="cc-card-fig">
+      <img src="{{ '/assets/img/research_plasma.svg' | relative_url }}" alt="Hamiltonian phase-space contours and magnetic island separatrix" loading="lazy">
+    </div>
     <h3>Hamiltonian Reductions in Plasma Physics</h3>
     <p>First-principles fluid and kinetic reductions of Vlasov–Poisson and Vlasov–Maxwell systems using Poisson algebras, Dirac constraints, and Casimir invariants to inform magnetic fusion modeling and plasma confinement.</p>
     <div class="cc-card-meta">
@@ -20,6 +23,9 @@ nav_order: 1
   </div>
 
   <div class="cc-card">
+    <div class="cc-card-fig">
+      <img src="{{ '/assets/img/research_laser.svg' | relative_url }}" alt="Intense laser pulse envelope and recolliding electron trajectory" loading="lazy">
+    </div>
     <h3>Strong-Field Atomic &amp; Molecular Dynamics</h3>
     <p>Nonlinear phase-space analysis of recollision, high-harmonic generation, and nonsequential multiple ionization in atoms and molecules driven by intense, ultrashort laser pulses.</p>
     <div class="cc-card-meta">
@@ -29,6 +35,9 @@ nav_order: 1
   </div>
 
   <div class="cc-card">
+    <div class="cc-card-fig">
+      <img src="{{ '/assets/img/research_kam.svg' | relative_url }}" alt="Standard map Poincare section with golden-mean KAM invariant torus" loading="lazy">
+    </div>
     <h3>Renormalization for Hamiltonian Flows</h3>
     <p>Canonical renormalization-group transformations establishing universal mechanisms for the break-up of invariant tori and the transition to chaos in two- and three-degree-of-freedom Hamiltonian systems.</p>
     <div class="cc-card-meta">
@@ -38,6 +47,9 @@ nav_order: 1
   </div>
 
   <div class="cc-card">
+    <div class="cc-card-fig">
+      <img src="{{ '/assets/img/research_control.svg' | relative_url }}" alt="Controlled transport barrier and wavelet instantaneous frequency ridge" loading="lazy">
+    </div>
     <h3>Control of Chaos &amp; Time-Frequency Analysis</h3>
     <p>Localized phase-space perturbations to build transport barriers in turbulent magnetized plasmas, paired with wavelet ridge time-frequency analysis of resonance trappings and weak/strong chaos.</p>
     <div class="cc-card-meta">

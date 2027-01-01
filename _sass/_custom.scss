@@ -187,6 +187,10 @@ article h2,
     background-color: var(--pypolar-orange);
     flex-shrink: 0;
   }
+
+  a {
+    text-transform: capitalize;
+  }
 }
 
 article h3 {
@@ -417,11 +421,19 @@ footer.fixed-bottom {
             border-color: var(--pypolar-orange);
             background-color: var(--pypolar-orange-tint);
           }
+
+          &.award {
+            color: var(--pypolar-orange-ink);
+            border-color: rgba(255, 127, 79, 0.5);
+            background-color: var(--pypolar-orange-tint);
+            font-weight: 600;
+          }
         }
       }
 
       .abstract.hidden.open,
-      .bibtex.hidden.open {
+      .bibtex.hidden.open,
+      .award.hidden.open {
         border: 1px solid var(--global-divider-color);
         border-left: 3px solid var(--pypolar-orange);
         border-radius: 4px;
@@ -729,4 +741,126 @@ blockquote {
     color: var(--global-text-color-light);
     margin: 0;
   }
+}
+
+// Publications filter pills + decade quick-jump
+.cc-pub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  margin-bottom: 0.85rem;
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+.cc-filter-bar,
+.cc-decade-jump,
+.cc-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.cc-pill {
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--global-divider-color);
+  background: transparent;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: var(--pypolar-orange);
+    color: var(--pypolar-orange-ink);
+  }
+
+  &.is-active {
+    background-color: var(--pypolar-orange);
+    border-color: var(--pypolar-orange);
+    color: #ffffff;
+  }
+}
+
+.cc-decade-btn {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  padding: 0.22rem 0.52rem;
+  border-radius: 4px;
+  border: 1px solid var(--global-divider-color);
+  background: transparent;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: var(--pypolar-orange);
+    color: var(--pypolar-orange-ink);
+    background-color: var(--pypolar-orange-tint);
+  }
+}
+
+.cc-filter-hidden {
+  display: none !important;
+}
+
+// Research theme SVG figure header inside cards
+.cc-card-fig {
+  margin: -0.2rem 0 0.85rem;
+  padding: 0.35rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 4px;
+  background-color: var(--global-code-bg-color);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+// Interactive Hamiltonian phase-space demo on Notebooks page
+.cc-interactive-box {
+  margin: 1.25rem 0 2rem;
+  padding: 1.15rem;
+  border: 1px solid var(--global-divider-color);
+  border-top: 2.5px solid var(--pypolar-orange);
+  border-radius: 6px;
+  background-color: var(--global-card-bg-color);
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-top: 0.85rem;
+  }
+}
+
+.cc-interactive-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.1rem;
+
+  label {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--pypolar-orange-ink);
+    min-width: 78px;
+    margin: 0;
+  }
+}
+
+.cc-slider {
+  flex: 1 1 180px;
+  accent-color: var(--pypolar-orange);
+  cursor: pointer;
 }

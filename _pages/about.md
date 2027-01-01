@@ -15,7 +15,7 @@ profile:
     <p><strong>CNRS – I2M (UMR 7373)</strong></p>
     <p>163 avenue de Luminy</p>
     <p>13009 Marseille, France</p>
-    <p><a href="mailto:cristel.chandre@cnrs.fr">cristel.chandre@cnrs.fr</a></p>
+    <p>cristel.chandre [at] cnrs.fr</p>
 
 selected_papers: true
 social: true

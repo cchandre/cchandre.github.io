@@ -76,6 +76,15 @@
 "EPL":
   url: https://iopscience.iop.org/journal/0295-5075
 
+"DCDS-B":
+  url: https://www.aimsciences.org/journal/1531-3492
+
+"JSP":
+  url: https://link.springer.com/journal/10955
+
+"Phys. Scr.":
+  url: https://iopscience.iop.org/journal/1402-4896
+
 "Book": {}
 
 "Proc.": {}

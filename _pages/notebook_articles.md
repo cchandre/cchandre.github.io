@@ -36,6 +36,105 @@ At first glance, a notebook article reads like a standard journal paper—title,
   <a class="cc-btn cc-btn-outline" href="https://github.com/cchandre/Notebook-Article/discussions" target="_blank" rel="noopener noreferrer">Share Your Views</a>
 </p>
 
+## Interactive Demo: Transition to Hamiltonian Chaos
+
+In the spirit of interactive publishing, adjust the perturbation parameter $K$ below to compute the **Chirikov standard map** Poincaré section live in your browser:
+
+$$p_{n+1} = p_n + \frac{K}{2\pi}\sin(2\pi x_n) \pmod 1, \qquad x_{n+1} = x_n + p_{n+1} \pmod 1$$
+
+The trajectory highlighted in **PyPOLAR orange** tracks the orbit starting at the golden-mean frequency, whose invariant KAM torus breaks up at $K_c \approx 0.9716$.
+
+<div class="cc-interactive-box">
+  <div class="cc-interactive-controls">
+    <label for="kam-k-slider" class="cc-mono">K = <span id="kam-k-val">0.85</span></label>
+    <input type="range" id="kam-k-slider" class="cc-slider" min="0" max="1.6" step="0.01" value="0.85">
+    <div class="cc-preset-row">
+      <button type="button" class="cc-decade-btn" data-k="0.00">Integrable (0.00)</button>
+      <button type="button" class="cc-decade-btn" data-k="0.60">Mixed (0.60)</button>
+      <button type="button" class="cc-decade-btn" data-k="0.97">Critical (0.97)</button>
+      <button type="button" class="cc-decade-btn" data-k="1.40">Chaos (1.40)</button>
+    </div>
+  </div>
+  <canvas id="kam-canvas" width="760" height="360" aria-label="Interactive Chirikov standard map phase space"></canvas>
+</div>
+
+<script>
+  (function () {
+    const canvas = document.getElementById("kam-canvas");
+    const slider = document.getElementById("kam-k-slider");
+    const valEl = document.getElementById("kam-k-val");
+    if (!canvas || !slider) return;
+    const ctx = canvas.getContext("2d");
+
+    const TWO_PI = 2 * Math.PI;
+    const seeds = [];
+    for (let i = 1; i <= 18; i++) {
+      seeds.push([0.0, i / 19]);
+      seeds.push([0.5, i / 19]);
+    }
+
+    function draw(K) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      const bg = dark ? "#17171b" : "#fafafa";
+      const border = dark ? "#27272c" : "#e4e4e7";
+      const dotColor = dark ? "rgba(212, 212, 216, 0.55)" : "rgba(39, 39, 42, 0.52)";
+      const orange = "#ff7f4f";
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = border;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+
+      ctx.fillStyle = dotColor;
+      const kScale = K / TWO_PI;
+      for (let s = 0; s < seeds.length; s++) {
+        let x = seeds[s][0];
+        let p = seeds[s][1];
+        for (let n = 0; n < 360; n++) {
+          p = (p + kScale * Math.sin(TWO_PI * x)) % 1;
+          if (p < 0) p += 1;
+          x = (x + p) % 1;
+          if (x < 0) x += 1;
+          ctx.fillRect(x * w, (1 - p) * h, 1.5, 1.5);
+        }
+      }
+
+      // Highlight golden-mean orbit in PyPOLAR orange
+      ctx.fillStyle = orange;
+      let gx = 0.0;
+      let gp = 0.61803398875;
+      for (let n = 0; n < 1200; n++) {
+        gp = (gp + kScale * Math.sin(TWO_PI * gx)) % 1;
+        if (gp < 0) gp += 1;
+        gx = (gx + gp) % 1;
+        if (gx < 0) gx += 1;
+        ctx.fillRect(gx * w - 0.9, (1 - gp) * h - 0.9, 2.2, 2.2);
+      }
+    }
+
+    function update(val) {
+      const K = parseFloat(val);
+      valEl.textContent = K.toFixed(2);
+      slider.value = K.toFixed(2);
+      draw(K);
+    }
+
+    slider.addEventListener("input", function (e) { update(e.target.value); });
+    document.querySelectorAll("[data-k]").forEach(function (btn) {
+      btn.addEventListener("click", function () { update(btn.dataset.k); });
+    });
+
+    const obs = new MutationObserver(function () { draw(parseFloat(slider.value)); });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+    update(slider.value);
+  })();
+</script>
+
 ## Example Notebook Article
 
 <div class="cc-card">
