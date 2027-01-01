@@ -1,0 +1,126 @@
+cv:
+  name: Cristel Chandre
+  label: Research Professor (Directeur de Recherche), CNRS
+  email: cristel.chandre@cnrs.fr
+  location: Marseille, France
+  image: ""
+  summary: >
+    Research Professor (Directeur de Recherche) at CNRS, Institut de Mathématiques de Marseille (I2M),
+    investigating Hamiltonian dynamics and chaos in atomic, molecular, and plasma physics.
+
+  social_networks:
+    - network: GitHub
+      username: cchandre
+    - network: ORCID
+      username: 0000-0003-3667-259X
+
+  address:
+    street: CNRS - I2M UMR7373, 163 avenue de Luminy
+    city: Marseille
+    region: Provence-Alpes-Côte d'Azur
+    postalCode: "13009"
+    countryCode: FR
+
+  sections:
+    Experience:
+      - company: Centre National de la Recherche Scientifique (CNRS)
+        position: Research Professor (Directeur de Recherche)
+        location: Institut de Mathématiques de Marseille (I2M), Marseille, France
+        start_date: 2014-10
+        end_date: present
+
+      - company: Mathematical Sciences Research Institute (MSRI)
+        position: Research Professor
+        location: Berkeley, CA, USA
+        start_date: 2018-08
+        end_date: 2018-12
+        summary: Thematic program "Hamiltonian systems, from topology to applications through analysis."
+
+      - company: Centre National de la Recherche Scientifique (CNRS)
+        position: Researcher (Chargé de Recherche)
+        location: Marseille, France
+        start_date: 2003-01
+        end_date: 2014-09
+
+      - company: Georgia Institute of Technology
+        position: Joseph Ford Fellow
+        location: Atlanta, GA, USA
+        start_date: 2001
+        end_date: 2002
+
+      - company: Commissariat à l'Énergie Atomique (CEA)
+        position: Research Associate
+        location: Saclay, France
+        start_date: 2000
+        end_date: 2000
+
+    Education:
+      - institution: Université Aix-Marseille II
+        location: Marseille, France
+        area: Theoretical Physics / Dynamical Systems
+        studyType: Habilitation à Diriger des Recherches (HDR)
+        start_date: 2006
+        end_date: 2006
+
+      - institution: University of Burgundy
+        location: Dijon, France
+        area: Theoretical Physics
+        studyType: PhD
+        start_date: 1999
+        end_date: 1999
+
+      - institution: École Normale Supérieure de Lyon
+        location: Lyon, France
+        area: Physics
+        studyType: Diplôme de l'ENS de Lyon
+        start_date: 1997
+        end_date: 1997
+
+    Volunteer:
+      - company: Communications in Nonlinear Science and Numerical Simulation (Elsevier)
+        position: Editor-in-Chief
+        start_date: 2017
+        end_date: present
+        summary: Editor (2011–2017); Associate Editor (2009–2011).
+
+      - company: European Research Executive Agency (REA), European Commission
+        position: Chair, Vice-Chair, Rapporteur, Evaluator & Reviewer
+        start_date: 2007
+        end_date: present
+        summary: In particular for Marie Skłodowska-Curie Actions under FP7, Horizon 2020, and Horizon Europe frameworks.
+
+      - company: European Education and Culture Executive Agency (EACEA), European Commission
+        position: Lead Expert, Expert & Reviewer
+        start_date: 2009
+        end_date: present
+        summary: Erasmus+ / Erasmus Mundus programmes.
+
+      - company: European Science Foundation
+        position: Member, College of Expert Reviewers
+        start_date: 2017
+        end_date: present
+
+      - company: Carnot Foundation
+        position: Member
+        start_date: 2000
+        end_date: present
+
+    Interests:
+      - name: Theoretical & Mathematical Physics
+        icon: fa-solid fa-atom
+        keywords: "Hamiltonian dynamics, Chaos, Renormalization group, Dynamical reductions, Symplectic integration"
+
+      - name: Application Domains
+        icon: fa-solid fa-bolt
+        keywords: "Magnetic fusion plasma physics, Atomic & molecular physics in strong laser fields, Polarization-resolved microscopy"
+
+      - name: Open Science & Scientific Publishing
+        icon: fa-solid fa-book-open
+        keywords: "Notebook articles, Reproducible research, FAIR principles, DORA signatory"
+
+    Languages:
+      - name: French
+        summary: "Native speaker"
+
+      - name: English
+        summary: "Fluent"

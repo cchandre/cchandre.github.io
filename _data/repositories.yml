@@ -1,0 +1,20 @@
+github_users:
+  - cchandre
+
+repo_description_lines_max: 2
+
+github_repos:
+  - cchandre/pyhamsys
+  - cchandre/Polarimetry
+  - cchandre/Notebook-Article
+  - cchandre/Vlasov1D
+  - cchandre/Guiding-Center
+  - cchandre/GC2D
+  - cchandre/HamLorenz
+  - cchandre/KH
+  - cchandre/ConfKAM
+  - cchandre/Quasiperiodic_Frenkel-Kontorova
+  - cchandre/VM15D
+  - cchandre/PolarimetryContour
+  - cchandre/OCDM
+  - cchandre/RG
