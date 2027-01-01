@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://cchandre.github.io/sitemap.xml
