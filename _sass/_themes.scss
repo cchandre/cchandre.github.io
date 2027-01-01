@@ -1,0 +1,202 @@
+/*******************************************************************************
+ * Themes — Modern Minimalist + PyPOLAR Orange (#FF7F4F / #FFB295)
+ ******************************************************************************/
+@use "variables" as v;
+@use "sass:color";
+
+:root {
+  color-scheme: light;
+  --pypolar-orange: #ff7f4f;
+  --pypolar-orange-soft: #ffb295;
+  --pypolar-orange-ink: #d95326;
+  --pypolar-orange-tint: rgba(255, 127, 79, 0.09);
+
+  --global-bg-color: #ffffff;
+  --global-code-bg-color: #f6f6f7;
+  --global-text-color: #18181b;
+  --global-text-color-light: #63636e;
+  --global-theme-color: #d95326;
+  --global-hover-color: #ff7f4f;
+  --global-hover-text-color: #ffffff;
+  --global-footer-bg-color: #fafafa;
+  --global-footer-text-color: #63636e;
+  --global-footer-link-color: #18181b;
+  --global-distill-app-color: #63636e;
+  --global-divider-color: #e4e4e7;
+  --global-card-bg-color: #ffffff;
+  --global-highlight-color: #ff7f4f;
+  --global-back-to-top-bg-color: rgba(24, 24, 27, 0.72);
+  --global-back-to-top-text-color: #ffffff;
+  --global-newsletter-bg-color: #ffffff;
+  --global-newsletter-text-color: #18181b;
+
+  --global-tip-block: #ff7f4f;
+  --global-tip-block-bg: #fff5f0;
+  --global-tip-block-text: #5c2511;
+  --global-tip-block-title: #d95326;
+  --global-warning-block: #e7a000;
+  --global-warning-block-bg: #fff8e6;
+  --global-warning-block-text: #6b4c00;
+  --global-warning-block-title: #b27a00;
+  --global-danger-block: #c00;
+  --global-danger-block-bg: #ffe8e8;
+  --global-danger-block-text: #600;
+  --global-danger-block-title: #c00;
+
+  #light-toggle-system {
+    display: inline-block;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  .only-light {
+    display: block;
+  }
+
+  .only-dark {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+    bottom: v.$back-to-top-bottom;
+    right: v.$back-to-top-right;
+    height: v.$back-to-top-height;
+    width: v.$back-to-top-width;
+    z-index: v.$back-to-top-z-index;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --pypolar-orange: #ff7f4f;
+  --pypolar-orange-soft: #ffb295;
+  --pypolar-orange-ink: #ff8e63;
+  --pypolar-orange-tint: rgba(255, 127, 79, 0.14);
+
+  --global-bg-color: #121214;
+  --global-code-bg-color: #1b1b1f;
+  --global-text-color: #ececef;
+  --global-text-color-light: #9e9ea9;
+  --global-theme-color: #ff7f4f;
+  --global-hover-color: #ffb295;
+  --global-hover-text-color: #121214;
+  --global-footer-bg-color: #16161a;
+  --global-footer-text-color: #9e9ea9;
+  --global-footer-link-color: #ececef;
+  --global-distill-app-color: #d4d4d8;
+  --global-divider-color: #27272c;
+  --global-card-bg-color: #17171b;
+  --global-highlight-color: #ff7f4f;
+  --global-back-to-top-bg-color: rgba(255, 127, 79, 0.85);
+  --global-back-to-top-text-color: #121214;
+  --global-newsletter-bg-color: #17171b;
+  --global-newsletter-text-color: #ececef;
+
+  --global-tip-block: #ff7f4f;
+  --global-tip-block-bg: rgba(255, 127, 79, 0.12);
+  --global-tip-block-text: #ffd8c9;
+  --global-tip-block-title: #ff7f4f;
+  --global-warning-block: #e7c000;
+  --global-warning-block-bg: #3d3100;
+  --global-warning-block-text: #fff2af;
+  --global-warning-block-title: #ffe066;
+  --global-danger-block: #e05252;
+  --global-danger-block-bg: #3d1212;
+  --global-danger-block-text: #ffb9b9;
+  --global-danger-block-title: #ff8080;
+
+  .only-light {
+    display: none;
+  }
+
+  .only-dark {
+    display: block;
+  }
+}
+
+html[data-theme-setting="dark"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: inline-block;
+  }
+
+  #light-toggle-light {
+    display: none;
+  }
+
+  #back-to-top {
+    color: var(--global-back-to-top-text-color);
+    background: var(--global-back-to-top-bg-color);
+  }
+}
+
+html[data-theme-setting="light"] {
+  #light-toggle-system {
+    display: none;
+  }
+
+  #light-toggle-dark {
+    display: none;
+  }
+
+  #light-toggle-light {
+    display: inline-block;
+  }
+}
+
+.fa-half-sun-moon {
+  position: relative;
+  display: inline-block;
+  --fa-font: var(--fa-font-solid);
+  speak: none;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  width: 1em;
+  height: 1em;
+}
+
+.fa-half-sun-moon::before,
+.fa-half-sun-moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: -0.5px;
+  bottom: -0.5px;
+  text-align: center;
+  line-height: 1em;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  font: var(--fa-font);
+}
+
+.fa-half-sun-moon::before {
+  content: "\f111";
+  color: var(--global-text-color);
+  clip-path: polygon(0 0, calc(50% - 0.5px) 0, calc(50% - 0.5px) 100%, 0 100%);
+}
+
+.fa-half-sun-moon::after {
+  content: "\f185";
+  color: var(--global-text-color);
+  clip-path: polygon(calc(50% + 0.5px) 0, 100% 0, 100% 100%, calc(50% + 0.5px) 100%);
+  right: -1.5px;
+  transform: translateX(-1px);
+}
+
+#light-toggle:hover .fa-half-sun-moon::before,
+#light-toggle:hover .fa-half-sun-moon::after {
+  color: var(--pypolar-orange);
+}

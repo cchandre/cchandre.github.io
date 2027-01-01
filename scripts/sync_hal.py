@@ -37,8 +37,6 @@ SELECTED_HAL_IDS = {
     "hal-05339202",  # PRE 2026 - Extended phase-space symplectic integration
     "hal-04563732",  # Cell 2025 - Genetically encoded reporters of actin filament organization
     "hal-04632811",  # SoftwareX 2024 - QMol-grid
-    "hal-03692599",  # PoP 2022 - Four-field Hamiltonian fluid closures
-    "hal-02129399",  # PRL 2020 - Envelope-driven recollisions
 }
 
 # Optional links to open-source code repositories keyed by HAL ID

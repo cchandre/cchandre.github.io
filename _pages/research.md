@@ -1,140 +1,145 @@
 ---
 layout: page
 permalink: /research/
-title: research
-description: Research themes, recent highlights, software, and collaborative programs.
+title: Research
+description: Core research themes, selected highlights, and international collaborations.
 nav: true
 nav_order: 1
-toc:
-  sidebar: left
 ---
 
-## Core Research Themes
+## Research Themes
 
-### Hamiltonian Reductions in Plasma Physics
+<div class="cc-grid-2">
+  <div class="cc-card">
+    <h3>Hamiltonian Reductions in Plasma Physics</h3>
+    <p>First-principles fluid and kinetic reductions of Vlasov–Poisson and Vlasov–Maxwell systems using Poisson algebras, Dirac constraints, and Casimir invariants to inform magnetic fusion modeling and plasma confinement.</p>
+    <div class="cc-card-meta">
+      <span class="cc-tag">Plasma Physics</span>
+      <span><a href="https://doi.org/10.1063/5.0323571">JMP 2026</a> · <a href="https://doi.org/10.1063/5.0102418">PoP 2022</a></span>
+    </div>
+  </div>
 
-The dynamics of a non-collisional plasma is described by a kinetic evolution equation for the particle distribution function in phase space (Vlasov equation) coupled with evolution equations for the electromagnetic fields (Poisson, Ampère, or Maxwell equations).
+  <div class="cc-card">
+    <h3>Strong-Field Atomic &amp; Molecular Dynamics</h3>
+    <p>Nonlinear phase-space analysis of recollision, high-harmonic generation, and nonsequential multiple ionization in atoms and molecules driven by intense, ultrashort laser pulses.</p>
+    <div class="cc-card-meta">
+      <span class="cc-tag">Attosecond Physics</span>
+      <span><a href="https://doi.org/10.1140/epjd/s10053-024-00942-3">EPJD 2024</a> · <a href="https://doi.org/10.1103/PhysRevLett.124.253202">PRL 2020</a></span>
+    </div>
+  </div>
 
-My work focuses on first-principles modeling in connection with numerical codes being developed worldwide toward integrated simulations of magnetic fusion plasmas such as those encountered in tokamaks. This modeling relies on dynamical reductions for fluid and kinetic descriptions of magnetically confined fusion plasmas, aiming at a hierarchy of models corresponding to successive physical approximations. Applying Hamiltonian tools—Poisson algebras, Dirac constraints, and variational methods—reveals the stability properties of equilibria, the origin of conserved quantities (Casimir invariants and symmetries), and pathways to control strategies for improved plasma confinement.
+  <div class="cc-card">
+    <h3>Renormalization for Hamiltonian Flows</h3>
+    <p>Canonical renormalization-group transformations establishing universal mechanisms for the break-up of invariant tori and the transition to chaos in two- and three-degree-of-freedom Hamiltonian systems.</p>
+    <div class="cc-card-meta">
+      <span class="cc-tag">KAM &amp; Chaos</span>
+      <span><a href="https://doi.org/10.1016/S0370-1573(01)00094-1">Phys. Rep. 2002</a> · <a href="https://doi.org/10.1137/21M1448501">SIADS 2023</a></span>
+    </div>
+  </div>
 
-*Keywords:* Hamiltonian systems, Poisson algebras, variational methods, dynamical reductions, kinetic equations.
+  <div class="cc-card">
+    <h3>Control of Chaos &amp; Time-Frequency Analysis</h3>
+    <p>Localized phase-space perturbations to build transport barriers in turbulent magnetized plasmas, paired with wavelet ridge time-frequency analysis of resonance trappings and weak/strong chaos.</p>
+    <div class="cc-card-meta">
+      <span class="cc-tag">Chaos Control</span>
+      <span><a href="https://doi.org/10.1103/PhysRevLett.94.074101">PRL 2005</a> · <a href="https://doi.org/10.1016/S0167-2789(03)00117-9">Physica D 2003</a></span>
+    </div>
+  </div>
+</div>
 
-### Multiple Ionizations of Atoms and Molecules Driven by Intense Laser Pulses
+## Selected Highlights
 
-How and when are ionized electrons driven back to the ionic core by an ultrastrong, ultrashort laser pulse? Answering this question is central to High Harmonic Generation (HHG) and nonsequential multiple ionization. In the recollision scenario, after ionization an electron is hurled back to the parent ion by the laser field alone, transferring its kinetic energy to core electrons or emitting high-frequency radiation upon recombination.
+<div class="cc-list">
+  <div class="cc-row">
+    <div class="cc-date">Nov 2025</div>
+    <div class="cc-row-body">
+      <h3>pyHamSys — Python Library for Hamiltonian Systems</h3>
+      <p>Streamlined Python toolkit for modeling, analyzing, and integrating Hamiltonian systems with high-order symplectic-split schemes. Install via <code>pip install pyhamsys</code>.</p>
+      <p><a href="https://github.com/cchandre/pyhamsys">GitHub</a> · <a href="https://pypi.org/project/pyhamsys/">PyPI</a></p>
+    </div>
+  </div>
 
-A classical mechanical treatment offers two complementary advantages: power-law scaling with system size (compared to the exponential complexity of quantum mechanics) and the notion of trajectories, enabling phase-space analysis on natural spatial and temporal scales. Studying ensembles of trajectories and invariant manifolds reveals the underlying mechanisms and suggests ways to control strong-field processes.
+  <div class="cc-row">
+    <div class="cc-date">Apr 2025</div>
+    <div class="cc-row-body">
+      <h3>Genetically Encoded Reporters of Actin Filament Organization</h3>
+      <p>Engineered rotationally constrained fluorescent reporters paired with open-source <strong>PyPOLAR</strong> software reveal actin filament orientation inside living cells and tissues.</p>
+      <p><a href="https://doi.org/10.1016/j.cell.2025.03.003">Cell 188, 2540 (2025)</a> · <a href="https://www.insis.cnrs.fr/fr/cnrsinfo/comment-les-filaments-dactine-sorganisent-linterieur-des-cellules-et-des-tissus-vivants">CNRS Actualités</a> · <a href="https://drosophila-images.org/">2026 Drosophila Image Award (Honorable Mention)</a></p>
+    </div>
+  </div>
 
-*Keywords:* electron-electron interaction, high harmonic generation, ionization and recollision processes, invariant manifolds, N-body problem, billiards.
+  <div class="cc-row">
+    <div class="cc-date">Jan 2025</div>
+    <div class="cc-row-body">
+      <h3>Scars of Kramers–Henneberger Atoms</h3>
+      <p>Nonperturbative demonstration that laser-dressed Kramers–Henneberger atomic states are structured by asymmetric periodic orbits visible as quantum scars in wavefunctions.</p>
+      <p><a href="https://doi.org/10.1140/epjd/s10053-024-00942-3">Eur. Phys. J. D 78, 152 (2024)</a> · <a href="https://github.com/cchandre/KH">Code</a></p>
+    </div>
+  </div>
 
-### Renormalization for Hamiltonian Flows
+  <div class="cc-row">
+    <div class="cc-date">Jul 2024</div>
+    <div class="cc-row-body">
+      <h3>Four-Field Hamiltonian Fluid Closures of 1D Vlasov–Poisson</h3>
+      <p>Accompanying Mathematica notebook selected for Wolfram Community <a href="http://wolfr.am/StaffPicks">Staff Picks</a> and <a href="http://wolfr.am/PubMat">Publication Materials</a>.</p>
+      <p><a href="https://doi.org/10.1063/5.0102418">Phys. Plasmas 29, 102101 (2022)</a> · <a href="https://community.wolfram.com/groups/-/m/t/3204625">Wolfram Community</a> · <a href="https://github.com/cchandre/Vlasov1D">Code</a></p>
+    </div>
+  </div>
 
-We investigated the stability of classical Hamiltonian systems with two and three degrees of freedom using renormalization-group methods. A key mechanism of the transition to chaos is the break-up of invariant tori, which governs long-term stability. By constructing a renormalization transformation as a canonical change of coordinates targeting dominant resonances, the set of Hamiltonians with smooth invariant tori forms a simple attractive set, while critical non-smooth tori lie on a fractal surface—the stable manifold of a strange set encompassing irrational frequencies—establishing universality of invariant-torus break-up.
+  <div class="cc-row">
+    <div class="cc-date">Feb 2023</div>
+    <div class="cc-row-body">
+      <h3>PyPOLAR — Polarization-Resolved Microscopy Analysis</h3>
+      <p>Cross-platform Python desktop app for 1PF, 2PF, SHG, CARS, SRS, and 4POLAR 3D fluorescence microscopy analysis of molecular orientation and order.</p>
+      <p><a href="https://github.com/cchandre/Polarimetry">GitHub</a> · <a href="https://www.fresnel.fr/polarimetry">fresnel.fr/polarimetry</a></p>
+    </div>
+  </div>
 
-*Main reference:* C. Chandre, H. R. Jauslin, *Physics Reports* **365**, 1 (2002).
+  <div class="cc-row">
+    <div class="cc-date">Jun 2020</div>
+    <div class="cc-row-body">
+      <h3>Envelope-Driven Recollisions in Elliptically Polarized Laser Pulses</h3>
+      <p>Showing that the laser pulse envelope acts as a release clock—returning electrons are those leaving early and slowly from the ionic core.</p>
+      <p><a href="https://doi.org/10.1103/PhysRevLett.124.253202">PRL 124, 253202 (2020)</a> · <a href="https://doi.org/10.1103/PhysRevE.102.032218">PRE 102, 032218 (2020)</a></p>
+    </div>
+  </div>
 
-*Keywords:* renormalization group, Hamiltonian systems, KAM theory, break-up of invariant tori.
+  <div class="cc-row">
+    <div class="cc-date">Sep 2018</div>
+    <div class="cc-row-body">
+      <h3>Capturing Photoelectron Motion with Guiding Centers</h3>
+      <p>Reduced guiding-center model incorporating Coulomb focusing and asymmetry to separate direct and rescattered ionization pathways.</p>
+      <p><a href="https://doi.org/10.1103/PhysRevLett.121.113202">PRL 121, 113202 (2018)</a> · <a href="https://github.com/cchandre/Guiding-Center">Code</a></p>
+    </div>
+  </div>
 
-### Control of Hamiltonian Chaos
-
-Controlling chaotic transport is a central challenge in particle accelerators, free-electron lasers, and magnetically confined fusion plasmas. Rather than tilting individual trajectories—which is impractical for many-body systems—our strategy modifies the phase-space structures themselves by adding a small, apt perturbation or tuning system parameters, building transport barriers without significantly altering the original system.
-
-*Main reference:* C. Chandre, G. Ciraolo, F. Doveil, R. Lima, A. Macor, M. Vittot, *Physical Review Letters* **94**, 074101 (2005).
-
-*Keywords:* chaos control, KAM theory, electrostatic turbulence in plasmas.
-
-### Time-Frequency Analysis of Chaotic Systems
-
-We devised a method to analyze phase-space structures of Hamiltonian systems using a continuous wavelet time-frequency decomposition of trajectories. The ridges of the time-frequency landscape (instantaneous frequencies) detect resonance trappings and transitions and characterize weak versus strong chaos, with applications including the hydrogen atom in crossed magnetic and elliptically polarized microwave fields.
-
-*Main reference:* C. Chandre, S. Wiggins, T. Uzer, *Physica D* **181**, 171 (2003).
-
-*Keywords:* time-frequency analysis, wavelets, Hamiltonian systems, resonances.
-
----
-
-## Research Highlights
-
-### pyHamSys *(Nov 2025)*
-
-**pyHamSys** (*Python Hamiltonian Systems*) is a Python library for scientific computing involving Hamiltonian systems. It provides tools to model, analyze, and simulate Hamiltonian systems, offering a streamlined environment for implementing and running symplectic-split integrators that preserve geometric structure over long integration times.
-
-```bash
-python3 -m pip install pyhamsys
-```
-
-- GitHub: [cchandre/pyhamsys](https://github.com/cchandre/pyhamsys) · PyPI: [pyhamsys](https://pypi.org/project/pyhamsys/)
-
-### Tailored Molecular Tools to Observe Actin Filament Organization in Living Cells and Tissues *(Apr 2025)*
-
-Using fluorescence polarization microscopy (polarimetry) with newly engineered, rotationally constrained fluorescent reporters combined with the open-source software **PyPOLAR**, an international collaboration led by Institut Fresnel revealed how actin filaments organize inside living cells and tissues.
-
-- Reference: C. S. Martins et al., *Genetically encoded reporters of actin filament organization in living cells and tissues*, [Cell **188**, 2540 (2025)](https://doi.org/10.1016/j.cell.2025.03.003).
-- Press highlight: [CNRS Actualités (INSIS)](https://www.insis.cnrs.fr/fr/cnrsinfo/comment-les-filaments-dactine-sorganisent-linterieur-des-cellules-et-des-tissus-vivants) · Fig. 5A Honorable Mention, [2026 Drosophila Image Award](https://drosophila-images.org/).
-
-### What Is a Kramers-Henneberger Atom? *(Jan 2025)*
-
-Kramers-Henneberger (KH) atoms are laser-dressed atomic states in which electrons undergo quiver motion while remaining weakly bound to the atomic core. We demonstrated that KH atoms are structured by asymmetric periodic orbits—visible in quantum simulations as quantum scars—rather than solely by the averaged KH potential.
-
-- Reference: E. Floriani, J. Dubois, C. Chandre, *Scars of Kramers-Henneberger atoms*, [The European Physical Journal D **78**, 152 (2024)](https://doi.org/10.1140/epjd/s10053-024-00942-3).
-
-### Four-Field Hamiltonian Fluid Closures of the 1D Vlasov-Poisson Equation *(Jul 2024)*
-
-The accompanying Mathematica notebook for our Hamiltonian fluid closure work was featured in the Wolfram Community editorial columns:
-
-- [Wolfram Community Post](https://community.wolfram.com/groups/-/m/t/3204625) · Featured in [Staff Picks](http://wolfr.am/StaffPicks) and [Publication Materials](http://wolfr.am/PubMat).
-- Reference: C. Chandre, B. A. Shadwick, *Physics of Plasmas* **29**, 102101 (2022).
-
-### PyPOLAR *(Feb 2023)*
-
-**PyPOLAR** is a Python-based desktop application for analyzing polarization-resolved microscopy data to measure molecular orientation and order in biological samples (1PF, CARS, SRS, SHG, 2PF, and 4POLAR 3D fluorescence), available on Windows and macOS.
-
-- GitHub: [cchandre/Polarimetry](https://github.com/cchandre/Polarimetry) · Website: [fresnel.fr/polarimetry](https://www.fresnel.fr/polarimetry)
-
-### Timing the Release of Electrons by an Elliptically Polarized Laser Pulse *(Jun 2020)*
-
-In elliptically polarized laser pulses, the pulse envelope acts as a clock governing electron release: returning electrons that carry structural information back to the ionic core are those that leave early and slowly—revisiting the fable of the tortoise and the hare.
-
-- References: J. Dubois, C. Chandre, T. Uzer, [Physical Review Letters **124**, 253202 (2020)](https://doi.org/10.1103/PhysRevLett.124.253202); [Physical Review E **102**, 032218 (2020)](https://doi.org/10.1103/PhysRevE.102.032218).
-
-### Capturing Photoelectron Motion with Guiding Centers *(Sep 2018)*
-
-By mapping strong-field photoelectron motion onto guiding-center dynamics, we derived a reduced model that naturally incorporates Coulomb focusing and asymmetry, separating direct from rescattered ionization and explaining the bifurcation observed in experimental photoelectron momentum distributions.
-
-- Reference: J. Dubois, S. A. Berman, C. Chandre, T. Uzer, [Physical Review Letters **121**, 113202 (2018)](https://doi.org/10.1103/PhysRevLett.121.113202) · Featured in *Physics Buzz*.
-
-### Coherent Buildup of High-Order Harmonic Radiation *(Jun 2018)*
-
-We presented a classical self-consistent model for high-order harmonic generation during intense laser pulse propagation through an atomic gas, achieving quantitative agreement with quantum models for blueshift and intensity reduction while uncovering a propagation-driven cutoff extension via phase-space analysis.
-
-- Reference: S. A. Berman, J. Dubois, C. Chandre, M. Perin, T. Uzer, [Physical Review A **97**, 061402(R) (2018)](https://doi.org/10.1103/PhysRevA.97.061402).
-
-### Single and Double Ionization of Magnesium by Electron Impact *(Feb 2017)*
-
-Using a classical Hamiltonian model for electron impact on magnesium with two active outer-shell electrons, we identified the chaotic pathways governing single and double ionization and showed that the sequential Two-Step 2 mechanism dominates over Two-Step 1.
-
-- Reference: J. Dubois, S. A. Berman, C. Chandre, T. Uzer, [Physical Review A **95**, 022713 (2017)](https://doi.org/10.1103/PhysRevA.95.022713) · Featured in *Physical Review A* Kaleidoscope.
-
-### Hamiltonian Reductions of the 1D Vlasov Equation & Incomplete Dirac Reduction *(2015–2016)*
-
-We studied Hamiltonian fluid closures of the 1D Vlasov equation via phase-space moments—showing how the Jacobi identity generates Casimir invariants—and developed incomplete Dirac reduction for constrained Hamiltonian systems with first-class constraints using the Moore-Penrose pseudoinverse.
-
-- References: C. Chandre, M. Perin, [Journal of Mathematical Physics **57**, 032902 (2016)](https://doi.org/10.1063/1.4944720); C. Chandre, [Annals of Physics **361**, 1 (2015)](https://doi.org/10.1016/j.aop.2015.06.011).
-
-### Recollision Scenario Without Tunneling *(Mar 2014)*
-
-We resolved a long-standing paradox in strong-field ionization by showing that the tunneling step is not required to interpret high-harmonic cutoffs: recolliding periodic orbits and their stable/unstable manifolds organize recollision dynamics while fully retaining the ionic Coulomb potential.
-
-- Reference: A. Kamor, C. Chandre, T. Uzer, F. Mauger, [Physical Review Letters **112**, 133003 (2014)](https://doi.org/10.1103/PhysRevLett.112.133003).
-
----
+  <div class="cc-row">
+    <div class="cc-date">2014–2018</div>
+    <div class="cc-row-body">
+      <h3>Classical HHG Propagation, Dirac Reduction &amp; Recollisions Without Tunneling</h3>
+      <p>Self-consistent classical HHG pulse propagation (<a href="https://doi.org/10.1103/PhysRevA.97.061402">PRA 2018</a>), electron-impact ionization of magnesium (<a href="https://doi.org/10.1103/PhysRevA.95.022713">PRA 2017</a>), moment closures and incomplete Dirac reduction (<a href="https://doi.org/10.1063/1.4944720">JMP 2016</a>, <a href="https://doi.org/10.1016/j.aop.2015.06.011">Ann. Phys. 2015</a>), and classical recollision periodic orbits (<a href="https://doi.org/10.1103/PhysRevLett.112.133003">PRL 2014</a>).</p>
+    </div>
+  </div>
+</div>
 
 ## Programs & Networks
 
-### MSRI Semester on Hamiltonian Systems *(Aug–Dec 2018)*
+<div class="cc-grid-2">
+  <div class="cc-card cc-card-subtle">
+    <h3>MSRI Semester on Hamiltonian Systems</h3>
+    <p>Research Professor at the Mathematical Sciences Research Institute (Berkeley, CA) for the thematic program <em>Hamiltonian Systems, from Topology to Applications through Analysis</em>.</p>
+    <div class="cc-card-meta">
+      <span class="cc-tag">Aug–Dec 2018</span>
+      <a href="https://www.msri.org/programs/305">Program page →</a>
+    </div>
+  </div>
 
-Research Professor at the Mathematical Sciences Research Institute (MSRI, now SLMath), Berkeley, CA, for the semester program [*Hamiltonian Systems, from Topology to Applications through Analysis*](https://www.msri.org/programs/305).
-
-### TraX — Stability and Transitions in Physical Processes *(2017–2021)*
-
-Horizon 2020 Marie Skłodowska-Curie RISE network investigating dynamical structures governing transitions in celestial mechanics, chemical physics, and atomic physics ([traxnetwork.eu](https://www.traxnetwork.eu/)).
+  <div class="cc-card cc-card-subtle">
+    <h3>TraX — Horizon 2020 MSCA-RISE</h3>
+    <p>European network on <em>Stability and Transitions in Physical Processes</em> across celestial mechanics, chemical physics, and atomic physics.</p>
+    <div class="cc-card-meta">
+      <span class="cc-tag">2017–2021</span>
+      <a href="https://www.traxnetwork.eu/">traxnetwork.eu →</a>
+    </div>
+  </div>
+</div>

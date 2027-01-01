@@ -1,112 +1,83 @@
 "PRL":
   url: https://journals.aps.org/prl/
-  color: "#00369f"
 
 "PRA":
   url: https://journals.aps.org/pra/
-  color: "#004c97"
 
 "PRE":
   url: https://journals.aps.org/pre/
-  color: "#0066a1"
 
 "PRR":
   url: https://journals.aps.org/prresearch/
-  color: "#1b5e91"
 
 "PoP":
   url: https://pubs.aip.org/aip/pop
-  color: "#0076df"
 
 "JMP":
   url: https://pubs.aip.org/aip/jmp
-  color: "#2c5f8a"
 
 "Physica D":
   url: https://www.sciencedirect.com/journal/physica-d-nonlinear-phenomena
-  color: "#b35c00"
 
 "CNSNS":
   url: https://www.sciencedirect.com/journal/communications-in-nonlinear-science-and-numerical-simulation
-  color: "#8c2d19"
 
 "Ann. Phys.":
   url: https://www.sciencedirect.com/journal/annals-of-physics
-  color: "#5e3c99"
 
 "JPA":
   url: https://iopscience.iop.org/journal/1751-8121
-  color: "#007777"
 
 "JPB":
   url: https://iopscience.iop.org/journal/0953-4075
-  color: "#008080"
 
 "PPCF":
   url: https://iopscience.iop.org/journal/0741-3335
-  color: "#2e6b5e"
 
 "Cell":
   url: https://www.cell.com/cell/home
-  color: "#b509ac"
 
 "JCB":
   url: https://rupress.org/jcb
-  color: "#8e24aa"
 
 "SIADS":
   url: https://epubs.siam.org/journal/sjaday
-  color: "#1f618d"
 
 "SoftwareX":
   url: https://www.sciencedirect.com/journal/softwarex
-  color: "#2e7d32"
 
 "EPJD":
   url: https://link.springer.com/journal/10053
-  color: "#4a6fa5"
 
 "PLA":
   url: https://www.sciencedirect.com/journal/physics-letters-a
-  color: "#6b4c9a"
 
 "Chaos":
   url: https://pubs.aip.org/aip/cha
-  color: "#a04000"
 
 "Phys. Rep.":
   url: https://www.sciencedirect.com/journal/physics-reports
-  color: "#7b241c"
 
 "JFM":
   url: https://www.cambridge.org/core/journals/journal-of-fluid-mechanics
-  color: "#1a5276"
 
 "JPP":
   url: https://www.cambridge.org/core/journals/journal-of-plasma-physics
-  color: "#2471a3"
 
 "JCP":
   url: https://pubs.aip.org/aip/jcp
-  color: "#117a65"
 
 "Nonlinearity":
   url: https://iopscience.iop.org/journal/0951-7715
-  color: "#5b2c6f"
 
 "NF":
   url: https://iopscience.iop.org/journal/0029-5515
-  color: "#1e8449"
 
 "EPL":
   url: https://iopscience.iop.org/journal/0295-5075
-  color: "#2874a6"
 
-"Book":
-  color: "#4e342e"
+"Book": {}
 
-"Proc.":
-  color: "#546e7a"
+"Proc.": {}
 
-"Preprint":
-  color: "#616161"
+"Preprint": {}

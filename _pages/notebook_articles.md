@@ -1,46 +1,59 @@
 ---
 layout: page
 permalink: /notebook-articles/
-title: notebook articles
-description: Interactive, reproducible scientific publishing via computational notebooks.
+title: Notebooks
+description: Interactive, reproducible scientific publishing through computational notebook articles.
 nav: true
 nav_order: 4
 ---
 
-## Viewpoint on Notebook Articles
-
 > *"Scientific methods evolve now at the speed of software (...). And yet the basic means of communicating scientific results hasn't changed for 400 years."*
 > — James Somers, *The Atlantic*, April 2018
 
-Open Science, Reproducible Research, and Findable, Accessible, Interoperable and Reusable (FAIR) data principles are long-term goals for scientific dissemination. However, the implementation of these principles calls for a reinspection of our means of dissemination. In our viewpoint, we discuss and advocate, in the context of nonlinear science, how a **notebook article** represents an essential step toward this objective by fully embracing cloud computing solutions.
+## Viewpoint on Notebook Articles
 
-Notebook articles as scholarly articles offer an alternative, efficient, and more ethical way to disseminate research through their versatile environment. They offer new dimensions to showcase research results in innovative ways. The general format of notebook articles is a sequence of cells of three different types:
+Open Science, Reproducible Research, and FAIR data principles invite us to rethink how scientific results are communicated. A **notebook article** combines three cell types inside a single executable document:
 
-1. **Markdown cells** containing formatted text with $\LaTeX$ equations describing the proposed research;
-2. **Code cells** containing the code used to support the conclusions of the proposed research;
-3. **Output cells** reporting the results when executed by the reader.
+<div class="cc-grid-3">
+  <div class="cc-card cc-card-subtle">
+    <h3>1. Markdown</h3>
+    <p>Formatted narrative text and $\LaTeX$ equations presenting the theory, motivation, and conclusions.</p>
+  </div>
+  <div class="cc-card cc-card-subtle">
+    <h3>2. Code</h3>
+    <p>Transparent, reusable scripts implementing the exact numerical experiments behind the paper.</p>
+  </div>
+  <div class="cc-card cc-card-subtle">
+    <h3>3. Output</h3>
+    <p>Figures and numerical tables reproduced directly by the reader in the browser via cloud computing.</p>
+  </div>
+</div>
 
-At first glance, notebook articles look just like standard articles—with a title, list of authors, affiliations, abstract, introduction, sections with figures, conclusions, acknowledgements, and references. Most importantly, this format invites readers to delve deeper into the reported research. Through interactivity, results such as equations and figures become reproducible even for non-expert readers. Code and methods remain transparent, reusable, and adaptable, and running on cloud computing services provides easy access even to low-income countries and smaller research groups.
+At first glance, a notebook article reads like a standard journal paper—title, abstract, equations, figures, and references—while letting any reader execute, verify, and adapt the underlying methods without local installation.
 
-- **Reference:** C. Chandre, J. Dubois, [*Notebook articles: towards a transformative publishing experience in nonlinear science*](https://doi.org/10.1016/j.cnsns.2021.105753), *Communications in Nonlinear Science and Numerical Simulation* **97**, 105753 (2021).
-- **Discussion:** [Share your views on GitHub Discussions](https://github.com/cchandre/Notebook-Article/discussions).
+<p>
+  <a class="cc-btn" href="https://doi.org/10.1016/j.cnsns.2021.105753" target="_blank" rel="noopener noreferrer">Read Viewpoint (CNSNS 2021)</a>
+  <a class="cc-btn cc-btn-outline" href="https://github.com/cchandre/Notebook-Article/discussions" target="_blank" rel="noopener noreferrer">Share Your Views</a>
+</p>
 
----
+## Example Notebook Article
 
-## Example of a Notebook Article
+<div class="cc-card">
+  <h3>Strong field double ionization: The phase space perspective</h3>
+  <p>Executable companion notebook by C. Chandre and J. Dubois reproducing the original article by F. Mauger, C. Chandre, and T. Uzer, <a href="https://doi.org/10.1103/PhysRevLett.102.173002"><em>Physical Review Letters</em> <strong>102</strong>, 173002 (2009)</a>.</p>
+  <div class="cc-card-meta">
+    <a class="cc-btn" href="https://colab.research.google.com/github/cchandre/Notebook-Article/blob/master/Notebook_Article.ipynb" target="_blank" rel="noopener noreferrer">Run in Google Colab</a>
+    <a href="https://github.com/cchandre/Notebook-Article" target="_blank" rel="noopener noreferrer">github.com/cchandre/Notebook-Article →</a>
+  </div>
+</div>
 
-### *Strong field double ionization: The phase space perspective*
+## Ecosystem Links
 
-- **Original article:** F. Mauger, C. Chandre, T. Uzer, [*Physical Review Letters* **102**, 173002 (2009)](https://doi.org/10.1103/PhysRevLett.102.173002).
-- **Notebook article:** C. Chandre, J. Dubois — available at [github.com/cchandre/Notebook-Article](https://github.com/cchandre/Notebook-Article).
-- **Launch interactively:** [Run in Google Colab](https://colab.research.google.com/github/cchandre/Notebook-Article/blob/master/Notebook_Article.ipynb).
-
----
-
-## Useful Links
-
-- [GitHub](https://github.com/)
-- [BinderHub](https://binderhub.readthedocs.io/en/latest/) and [mybinder.org](https://mybinder.org/)
-- [Google Colab](https://colab.research.google.com/)
-- [Jupyter](https://jupyter.org/)
-- [Google Cloud](https://cloud.google.com/)
+<div class="cc-intro-links">
+  <a href="https://jupyter.org/" target="_blank" rel="noopener noreferrer">Jupyter</a>
+  <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer">Google Colab</a>
+  <a href="https://mybinder.org/" target="_blank" rel="noopener noreferrer">mybinder.org</a>
+  <a href="https://binderhub.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">BinderHub</a>
+  <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <a href="https://cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud</a>
+</div>

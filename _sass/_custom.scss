@@ -1,0 +1,732 @@
+/*******************************************************************************
+ * Custom Minimalist Styles — Clear Lines + PyPOLAR Orange (#FF7F4F)
+ ******************************************************************************/
+
+// Typography & global polish
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.72;
+  color: var(--global-text-color);
+  background-color: var(--global-bg-color);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.post-title {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  letter-spacing: -0.025em;
+  color: var(--global-text-color);
+}
+
+code,
+pre,
+.cc-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+a {
+  color: var(--global-theme-color);
+  text-decoration: none;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+
+  &:hover {
+    color: var(--global-hover-color);
+    text-decoration: none;
+  }
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--global-divider-color);
+  margin: 2.25rem 0;
+}
+
+// Top progress bar in PyPOLAR orange
+progress#progress {
+  height: 2.5px;
+  &::-webkit-progress-value {
+    background-color: var(--pypolar-orange);
+  }
+  &::-moz-progress-bar {
+    background-color: var(--pypolar-orange);
+  }
+  .progress-bar {
+    background-color: var(--pypolar-orange);
+  }
+}
+
+// Crisp modern navbar with subtle top orange accent and clean bottom hairline
+#navbar {
+  border-top: 3px solid var(--pypolar-orange);
+  border-bottom: 1px solid var(--global-divider-color);
+  background-color: color-mix(in srgb, var(--global-bg-color) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: none;
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+
+  .navbar-brand {
+    font-size: 1rem;
+    letter-spacing: -0.02em;
+    color: var(--global-text-color);
+
+    &:hover {
+      color: var(--pypolar-orange);
+    }
+  }
+
+  .navbar-nav {
+    gap: 0.15rem;
+
+    .nav-item .nav-link {
+      font-size: 0.875rem;
+      font-weight: 450;
+      letter-spacing: -0.005em;
+      color: var(--global-text-color-light);
+      padding: 0.35rem 0.65rem;
+      position: relative;
+
+      &:hover {
+        color: var(--global-text-color);
+      }
+    }
+
+    .nav-item.active > .nav-link {
+      color: var(--global-text-color);
+      font-weight: 600;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0.65rem;
+        right: 0.65rem;
+        bottom: -0.15rem;
+        height: 2px;
+        background-color: var(--pypolar-orange);
+        border-radius: 1px;
+      }
+    }
+  }
+
+  #search-toggle .nav-link {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 5px;
+    padding: 0.2rem 0.5rem;
+    margin-left: 0.35rem;
+    color: var(--global-text-color-light);
+
+    &:hover {
+      border-color: var(--pypolar-orange);
+      color: var(--pypolar-orange);
+    }
+  }
+}
+
+// Page headers — clear editorial hierarchy + orange signature line
+.post-header {
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 48px;
+    height: 2.5px;
+    background-color: var(--pypolar-orange);
+  }
+
+  .post-title {
+    font-size: clamp(1.85rem, 3.2vw, 2.35rem);
+    font-weight: 650;
+    line-height: 1.15;
+    margin-bottom: 0.55rem;
+    text-transform: none;
+  }
+
+  .desc,
+  .post-description {
+    font-size: 0.98rem;
+    color: var(--global-text-color-light);
+    margin-bottom: 0;
+    line-height: 1.55;
+  }
+}
+
+// Section headings with clear structural divider
+article h2,
+.post > h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 2.75rem;
+  margin-bottom: 1.15rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+
+  &::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background-color: var(--pypolar-orange);
+    flex-shrink: 0;
+  }
+}
+
+article h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+// About page profile block — crisp border, no heavy shadow
+.profile {
+  margin-left: 2rem;
+  margin-bottom: 1.25rem;
+  width: 220px;
+
+  figure {
+    margin-bottom: 0.85rem;
+  }
+
+  img {
+    border-radius: 6px;
+    border: 1px solid var(--global-divider-color);
+    box-shadow: none !important;
+  }
+
+  .more-info {
+    font-family: "Inter", sans-serif;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--global-text-color-light);
+    border-left: 2px solid var(--pypolar-orange);
+    padding-left: 0.75rem;
+
+    p {
+      margin: 0 0 0.2rem 0;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .profile {
+    width: 100%;
+    margin-left: 0;
+    max-width: 240px;
+  }
+}
+
+// Social icons strip — restrained & minimal
+.social {
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  .contact-icons {
+    font-size: 1.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+
+    a {
+      color: var(--global-text-color-light);
+      i::before {
+        color: currentColor;
+        transition: color 0.16s ease;
+      }
+
+      &:hover {
+        color: var(--pypolar-orange);
+      }
+    }
+  }
+
+  .contact-note {
+    font-size: 0.82rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.65rem;
+  }
+}
+
+// Footer — light, crisp hairline top border
+footer.sticky-bottom,
+footer.fixed-bottom {
+  background-color: var(--global-footer-bg-color);
+  border-top: 1px solid var(--global-divider-color);
+  color: var(--global-footer-text-color);
+  font-size: 0.78rem;
+  padding: 1.25rem 0;
+
+  a {
+    color: var(--global-footer-link-color);
+    &:hover {
+      color: var(--pypolar-orange);
+    }
+  }
+}
+
+// Publications — clean architectural list, unified badges, refined buttons
+#bibsearch.bibsearch-form-input {
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.92rem;
+  color: var(--global-text-color);
+  background-color: var(--global-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 6px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--pypolar-orange);
+    box-shadow: 0 0 0 3px var(--pypolar-orange-tint);
+  }
+}
+
+.publications {
+  margin-top: 1rem;
+
+  h2.bibliography {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--pypolar-orange-ink);
+    border-top: 1px solid var(--global-divider-color);
+    border-bottom: none;
+    padding-top: 1.25rem;
+    padding-bottom: 0;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    text-align: left;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  ol.bibliography {
+    list-style: none;
+    padding: 0;
+    margin-top: 0;
+
+    li {
+      margin-bottom: 0;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--global-divider-color);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .abbr {
+        padding-left: 0;
+        margin-bottom: 0.35rem;
+
+        abbr.badge {
+          display: inline-block;
+          width: auto !important;
+          min-width: 68px;
+          text-align: center;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 0.7rem;
+          font-weight: 500;
+          letter-spacing: 0.01em;
+          padding: 0.25rem 0.55rem;
+          border-radius: 4px !important;
+          background-color: var(--pypolar-orange-tint) !important;
+          color: var(--pypolar-orange-ink) !important;
+          border: 1px solid rgba(255, 127, 79, 0.35);
+          box-shadow: none !important;
+
+          a {
+            color: var(--pypolar-orange-ink) !important;
+            &:hover {
+              color: var(--pypolar-orange) !important;
+            }
+          }
+        }
+      }
+
+      .title {
+        font-weight: 600;
+        font-size: 0.97rem;
+        line-height: 1.45;
+        color: var(--global-text-color);
+        margin-bottom: 0.2rem;
+      }
+
+      .author {
+        font-size: 0.875rem;
+        color: var(--global-text-color-light);
+        line-height: 1.5;
+
+        em {
+          font-style: normal;
+          font-weight: 600;
+          color: var(--global-text-color);
+          border-bottom: 1.5px solid var(--pypolar-orange-soft);
+        }
+      }
+
+      .periodical {
+        font-size: 0.85rem;
+        color: var(--global-text-color-light);
+        margin-top: 0.15rem;
+      }
+
+      .links {
+        margin-top: 0.5rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+
+        a.btn {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 0.72rem;
+          font-weight: 500;
+          text-transform: none;
+          letter-spacing: 0;
+          color: var(--global-text-color-light);
+          border: 1px solid var(--global-divider-color);
+          border-radius: 4px;
+          padding: 0.16rem 0.55rem;
+          margin: 0;
+          background: transparent;
+
+          &:hover {
+            color: var(--pypolar-orange-ink);
+            border-color: var(--pypolar-orange);
+            background-color: var(--pypolar-orange-tint);
+          }
+        }
+      }
+
+      .abstract.hidden.open,
+      .bibtex.hidden.open {
+        border: 1px solid var(--global-divider-color);
+        border-left: 3px solid var(--pypolar-orange);
+        border-radius: 4px;
+        margin-top: 0.75rem;
+        padding: 0.85rem 1rem;
+        font-size: 0.88rem;
+        line-height: 1.65;
+        background-color: var(--global-code-bg-color);
+      }
+    }
+  }
+}
+
+// CV cards — crisp 1px borders instead of shadow boxes
+.cv .card {
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 6px;
+  box-shadow: none !important;
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--global-divider-color);
+    margin-bottom: 1rem;
+  }
+
+  .badge {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 500;
+    font-size: 0.75rem;
+    background-color: var(--pypolar-orange-tint) !important;
+    color: var(--pypolar-orange-ink) !important;
+    border: 1px solid rgba(255, 127, 79, 0.35);
+    border-radius: 4px;
+  }
+}
+
+// Blockquotes — clear PyPOLAR orange left line
+blockquote {
+  border-left: 3px solid var(--pypolar-orange);
+  padding: 0.5rem 0 0.5rem 1.15rem;
+  margin: 1.25rem 0;
+  color: var(--global-text-color-light);
+  font-size: 0.95rem;
+  background: transparent;
+}
+
+// Reusable minimalist components for custom pages
+.cc-intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.88rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 1.25rem;
+
+  a {
+    font-weight: 500;
+  }
+}
+
+.cc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0 2rem;
+}
+
+.cc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin: 1.25rem 0 2rem;
+}
+
+@media (max-width: 768px) {
+  .cc-grid-2,
+  .cc-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1.25rem;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-top: 2.5px solid var(--pypolar-orange);
+  border-radius: 6px;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+
+  &:hover {
+    border-color: var(--pypolar-orange);
+  }
+
+  h3 {
+    margin: 0 0 0.45rem 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.35;
+
+    a {
+      color: var(--global-text-color);
+      &:hover {
+        color: var(--pypolar-orange-ink);
+      }
+    }
+  }
+
+  p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--global-text-color-light);
+    margin: 0 0 0.65rem 0;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .cc-card-meta {
+    margin-top: auto;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--global-divider-color);
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.cc-card-subtle {
+  border-top: 1px solid var(--global-divider-color);
+
+  &:hover {
+    border-color: var(--pypolar-orange);
+  }
+}
+
+.cc-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  padding: 0.12rem 0.48rem;
+  border-radius: 4px;
+  background-color: var(--pypolar-orange-tint);
+  color: var(--pypolar-orange-ink);
+  border: 1px solid rgba(255, 127, 79, 0.3);
+}
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.42rem 0.9rem;
+  border-radius: 5px;
+  border: 1px solid var(--pypolar-orange);
+  background-color: var(--pypolar-orange);
+  color: #ffffff !important;
+
+  &:hover {
+    background-color: var(--pypolar-orange-ink);
+    border-color: var(--pypolar-orange-ink);
+    color: #ffffff !important;
+  }
+}
+
+.cc-btn-outline {
+  background-color: transparent;
+  border-color: var(--global-divider-color);
+  color: var(--global-text-color) !important;
+
+  &:hover {
+    border-color: var(--pypolar-orange);
+    background-color: var(--pypolar-orange-tint);
+    color: var(--pypolar-orange-ink) !important;
+  }
+}
+
+// Structured editorial rows with crisp 1px horizontal rules
+.cc-list {
+  margin: 0.75rem 0 2rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.cc-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 0.5rem 1.25rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+  align-items: baseline;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .cc-date {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--pypolar-orange-ink);
+    white-space: nowrap;
+  }
+
+  .cc-row-body {
+    h3 {
+      margin: 0 0 0.3rem 0;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 0 0 0.35rem 0;
+      font-size: 0.89rem;
+      color: var(--global-text-color-light);
+      line-height: 1.6;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.cc-press-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 1.75rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    font-size: 0.92rem;
+
+    a {
+      color: var(--global-text-color);
+      font-weight: 500;
+      flex: 1 1 320px;
+
+      &:hover {
+        color: var(--pypolar-orange-ink);
+      }
+    }
+
+    .cc-source {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--global-text-color-light);
+      white-space: nowrap;
+    }
+
+    .cc-note {
+      flex-basis: 100%;
+      margin: 0.45rem 0 0.1rem;
+      padding-left: 0.85rem;
+      border-left: 2px solid var(--pypolar-orange);
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+    }
+  }
+}
+
+.cc-roles-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.75rem 0 1.25rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+  }
+
+  .cc-role-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pypolar-orange-ink);
+    margin-bottom: 0.3rem;
+  }
+
+  p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--global-text-color-light);
+    margin: 0;
+  }
+}
