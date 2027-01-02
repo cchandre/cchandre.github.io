@@ -9,10 +9,15 @@ description: Academic positions, education, editorial leadership, and European C
 
 {% assign cv = site.data.cv.cv %}
 
-<div class="cc-intro-links">
-  <span><strong>{{ cv.name }}</strong> · {{ cv.label }}</span>
-  <span>{{ cv.address.street }}, {{ cv.address.postalCode }} {{ cv.address.city }}, France</span>
-  <span>{% al_email_protect_link cv.email %}</span>
+<div class="cc-cv-topbar">
+  <div class="cc-intro-links">
+    <span><strong>{{ cv.name }}</strong> · {{ cv.label }}</span>
+    <span>{{ cv.address.street }}, {{ cv.address.postalCode }} {{ cv.address.city }}, France</span>
+    <span>{% al_email_protect_link cv.email %}</span>
+  </div>
+  <button type="button" class="cc-btn cc-btn-outline cc-no-print" onclick="window.print()">
+    <i class="fa-solid fa-print"></i> Print / Save PDF
+  </button>
 </div>
 
 ## Academic Positions

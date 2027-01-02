@@ -2,6 +2,7 @@
   "use strict";
 
   const SESSION_KEY = "cc_admin_session_token";
+  const UI_UNLOCK_KEY = "cc_admin_ui_unlocked";
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const CATEGORY_META = {
     "peer-review": { label: "Peer Review & Editorial", icon: "fa-solid fa-pen-nib" },
@@ -41,6 +42,10 @@
       .replace(/"/g, "&quot;");
   }
 
+  function stripTags(str) {
+    return String(str || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  }
+
   function unquoteYamlVal(raw) {
     const s = raw.trim();
     if (s.startsWith('"') && s.endsWith('"')) {
@@ -62,17 +67,30 @@
     return m ? unquoteYamlVal(m[1]) : "";
   }
 
-  function removePressItemsFromYaml(yamlText, targets) {
+  function splitPressYaml(yamlText) {
     const marker = "\nitems:\n";
     const idx = yamlText.indexOf(marker);
     if (idx === -1) throw new Error("Could not locate 'items:' section in _data/press.yml.");
     const prefix = yamlText.slice(0, idx + marker.length);
     const itemsPart = yamlText.slice(idx + marker.length);
     const blocks = itemsPart.split(/(?=^  - )/m).filter(function (b) { return b.trim().length > 0; });
+    return { prefix: prefix, blocks: blocks };
+  }
 
+  function splitResearchYaml(yamlText) {
+    const firstIdx = yamlText.search(/^- /m);
+    if (firstIdx === -1) throw new Error("Could not locate entries in _data/research_highlights.yml.");
+    const prefix = yamlText.slice(0, firstIdx);
+    const body = yamlText.slice(firstIdx);
+    const blocks = body.split(/(?=^- )/m).filter(function (b) { return b.trim().length > 0; });
+    return { prefix: prefix, blocks: blocks };
+  }
+
+  function removePressItemsFromYaml(yamlText, targets) {
+    const parsed = splitPressYaml(yamlText);
     const targetKeys = new Set(targets.map(function (t) { return (t.url || "") + "|||" + (t.title || ""); }));
     let removed = 0;
-    const kept = blocks.filter(function (b) {
+    const kept = parsed.blocks.filter(function (b) {
       const key = extractField(b, "url") + "|||" + extractField(b, "title");
       if (targetKeys.has(key)) {
         removed += 1;
@@ -81,19 +99,30 @@
       return true;
     });
     if (removed === 0) throw new Error("None of the selected items matched the current _data/press.yml on GitHub.");
-    return { content: prefix + kept.join(""), removed: removed };
+    return { content: parsed.prefix + kept.join(""), removed: removed };
+  }
+
+  function replacePressItemInYaml(yamlText, target, newBlock) {
+    const parsed = splitPressYaml(yamlText);
+    const exactKey = (target.url || "") + "|||" + (target.title || "");
+    let idx = parsed.blocks.findIndex(function (b) {
+      return extractField(b, "url") + "|||" + extractField(b, "title") === exactKey;
+    });
+    if (idx === -1 && target.title) {
+      idx = parsed.blocks.findIndex(function (b) {
+        return extractField(b, "title") === target.title;
+      });
+    }
+    if (idx === -1) throw new Error("Could not locate this item in _data/press.yml on GitHub.");
+    parsed.blocks[idx] = newBlock;
+    return parsed.prefix + parsed.blocks.join("");
   }
 
   function removeResearchItemsFromYaml(yamlText, targets) {
-    const firstIdx = yamlText.search(/^- /m);
-    if (firstIdx === -1) throw new Error("Could not locate entries in _data/research_highlights.yml.");
-    const prefix = yamlText.slice(0, firstIdx);
-    const body = yamlText.slice(firstIdx);
-    const blocks = body.split(/(?=^- )/m).filter(function (b) { return b.trim().length > 0; });
-
+    const parsed = splitResearchYaml(yamlText);
     const targetKeys = new Set(targets.map(function (t) { return (t.date || "") + "|||" + (t.title || ""); }));
     let removed = 0;
-    const kept = blocks.filter(function (b) {
+    const kept = parsed.blocks.filter(function (b) {
       const key = extractField(b, "date") + "|||" + extractField(b, "title");
       if (targetKeys.has(key)) {
         removed += 1;
@@ -102,16 +131,35 @@
       return true;
     });
     if (removed === 0) throw new Error("None of the selected highlights matched the current _data/research_highlights.yml on GitHub.");
-    return { content: prefix + kept.join(""), removed: removed };
+    return { content: parsed.prefix + kept.join(""), removed: removed };
+  }
+
+  function replaceResearchItemInYaml(yamlText, target, newBlock) {
+    const parsed = splitResearchYaml(yamlText);
+    const exactKey = (target.date || "") + "|||" + (target.title || "");
+    let idx = parsed.blocks.findIndex(function (b) {
+      return extractField(b, "date") + "|||" + extractField(b, "title") === exactKey;
+    });
+    if (idx === -1 && target.title) {
+      idx = parsed.blocks.findIndex(function (b) {
+        return extractField(b, "title") === target.title;
+      });
+    }
+    if (idx === -1) throw new Error("Could not locate this highlight in _data/research_highlights.yml on GitHub.");
+    parsed.blocks[idx] = newBlock;
+    return parsed.prefix + parsed.blocks.join("");
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     const addBackdrop = document.getElementById("cc-admin-modal");
     const addForm = document.getElementById("cc-admin-form");
+    const modalTitle = document.getElementById("cc-modal-title");
     const addStatus = document.getElementById("cc-admin-status");
     const addSubmit = document.getElementById("cc-admin-submit");
     const addToken = document.getElementById("admin-token");
     const addRemember = document.getElementById("admin-session-remember");
+    const doiInput = document.getElementById("doi-autofill-input");
+    const doiBtn = document.getElementById("doi-autofill-btn");
 
     const manageRoot = document.getElementById("cc-manage-root");
     const manageBar = document.getElementById("cc-manage-bar");
@@ -128,26 +176,96 @@
     const removeSubmit = document.getElementById("cc-remove-submit");
     const removeToken = document.getElementById("remove-token");
     const removeRemember = document.getElementById("remove-session-remember");
+    const unlockBtns = Array.from(document.querySelectorAll("[data-admin-unlock]"));
 
     if (!addBackdrop || !addForm) return;
 
     const adminType = addForm.dataset.adminType;
     const repo = addForm.dataset.repo;
     const filePath = addForm.dataset.file;
+    let editingTarget = null;
 
-    // Prefill default date/year
-    const now = new Date();
-    const groupInput = document.getElementById("press-group");
-    if (groupInput && !groupInput.value) groupInput.value = String(now.getFullYear());
-    const dateInput = document.getElementById("res-date");
-    if (dateInput && !dateInput.value) dateInput.value = MONTHS[now.getMonth()] + " " + now.getFullYear();
+    function resetFormDefaults() {
+      const now = new Date();
+      ["title", "url", "source", "note", "summary", "link1_label", "link1_url", "link2_label", "link2_url"].forEach(function (name) {
+        const el = addForm.elements[name];
+        if (el) el.value = "";
+      });
+      if (doiInput) doiInput.value = "";
+      const groupInput = document.getElementById("press-group");
+      if (groupInput) groupInput.value = String(now.getFullYear());
+      const dateInput = document.getElementById("res-date");
+      if (dateInput) dateInput.value = MONTHS[now.getMonth()] + " " + now.getFullYear();
+    }
+
+    resetFormDefaults();
 
     function hydrateToken(inputEl) {
       const saved = sessionStorage.getItem(SESSION_KEY);
       if (saved && inputEl && !inputEl.value) inputEl.value = saved;
     }
 
+    function setAdminUnlocked(on) {
+      document.body.classList.toggle("cc-admin-unlocked", on);
+      if (on) {
+        sessionStorage.setItem(UI_UNLOCK_KEY, "1");
+      } else {
+        sessionStorage.removeItem(UI_UNLOCK_KEY);
+        setManageMode(false);
+      }
+      unlockBtns.forEach(function (btn) {
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        btn.title = on ? "Hide admin controls" : "Toggle admin controls (Shift+A)";
+        const icon = btn.querySelector("i");
+        if (icon) {
+          icon.className = on ? "fa-solid fa-lock-open" : "fa-solid fa-lock";
+        }
+      });
+    }
+
     function openAddModal() {
+      editingTarget = null;
+      resetFormDefaults();
+      if (modalTitle) {
+        modalTitle.textContent = adminType === "press" ? "Add Press Item" : "Add Research Highlight";
+      }
+      if (addSubmit) addSubmit.textContent = "Publish to GitHub";
+      hydrateToken(addToken);
+      addStatus.textContent = "";
+      addStatus.className = "cc-modal-status";
+      addBackdrop.classList.add("is-open");
+      addBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function openEditModal(el) {
+      editingTarget = {
+        el: el,
+        title: el.dataset.title || "",
+        url: el.dataset.url || "",
+        date: el.dataset.date || "",
+        group: el.dataset.group || "",
+      };
+      if (doiInput) doiInput.value = "";
+      if (adminType === "press") {
+        if (addForm.elements.group) addForm.elements.group.value = el.dataset.group || "";
+        if (addForm.elements.category) addForm.elements.category.value = el.dataset.cat || "publishing";
+        if (addForm.elements.title) addForm.elements.title.value = el.dataset.title || "";
+        if (addForm.elements.url) addForm.elements.url.value = el.dataset.url || "";
+        if (addForm.elements.source) addForm.elements.source.value = el.dataset.source || "";
+        if (addForm.elements.note) addForm.elements.note.value = el.dataset.note || "";
+      } else {
+        if (addForm.elements.date) addForm.elements.date.value = el.dataset.date || "";
+        if (addForm.elements.title) addForm.elements.title.value = el.dataset.title || "";
+        if (addForm.elements.summary) addForm.elements.summary.value = el.dataset.summary || "";
+        if (addForm.elements.link1_label) addForm.elements.link1_label.value = el.dataset.link1Label || "";
+        if (addForm.elements.link1_url) addForm.elements.link1_url.value = el.dataset.link1Url || "";
+        if (addForm.elements.link2_label) addForm.elements.link2_label.value = el.dataset.link2Label || "";
+        if (addForm.elements.link2_url) addForm.elements.link2_url.value = el.dataset.link2Url || "";
+      }
+      if (modalTitle) {
+        modalTitle.textContent = adminType === "press" ? "Edit Press Item" : "Edit Research Highlight";
+      }
+      if (addSubmit) addSubmit.textContent = "Save Changes";
       hydrateToken(addToken);
       addStatus.textContent = "";
       addStatus.className = "cc-modal-status";
@@ -156,6 +274,7 @@
     }
 
     function closeAddModal() {
+      editingTarget = null;
       addBackdrop.classList.remove("is-open");
       addBackdrop.setAttribute("aria-hidden", "true");
     }
@@ -228,6 +347,13 @@
       updateSelectionState();
     }
 
+    unlockBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const isUnlocked = document.body.classList.contains("cc-admin-unlocked");
+        setAdminUnlocked(!isUnlocked);
+      });
+    });
+
     document.querySelectorAll("[data-admin-open]").forEach(function (btn) {
       btn.addEventListener("click", openAddModal);
     });
@@ -250,6 +376,12 @@
         if (e.target && e.target.classList.contains("cc-admin-check")) {
           updateSelectionState();
         }
+      });
+      manageRoot.addEventListener("click", function (e) {
+        const editBtn = e.target && e.target.closest(".cc-edit-btn");
+        if (!editBtn) return;
+        const itemEl = editBtn.closest(itemSelector());
+        if (itemEl) openEditModal(itemEl);
       });
     }
 
@@ -288,7 +420,7 @@
       });
     }
 
-    // Keyboard shortcuts: Escape closes modals, Shift + A opens Add modal
+    // Keyboard shortcuts: Escape closes modals, Shift + A unlocks admin & opens Add modal
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
         if (addBackdrop.classList.contains("is-open")) closeAddModal();
@@ -298,21 +430,89 @@
       const tag = (document.activeElement && document.activeElement.tagName) || "";
       if (e.shiftKey && (e.key === "A" || e.key === "a") && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
         e.preventDefault();
+        setAdminUnlocked(true);
         openAddModal();
       }
     });
 
-    // URL flags: ?admin=1 opens Manage mode (and ?admin=add opens Add modal)
+    // URL flags & persisted tab unlock
     const adminParam = new URLSearchParams(window.location.search).get("admin");
     if (adminParam === "1") {
+      setAdminUnlocked(true);
       setManageMode(true);
     } else if (adminParam === "add") {
+      setAdminUnlocked(true);
       openAddModal();
+    } else if (sessionStorage.getItem(UI_UNLOCK_KEY) === "1") {
+      setAdminUnlocked(true);
     }
 
     function setStatus(el, kind, htmlMsg) {
       el.className = "cc-modal-status is-" + kind;
       el.innerHTML = htmlMsg;
+    }
+
+    // Crossref DOI Auto-fill
+    async function fetchDoiMetadata() {
+      if (!doiInput || !doiBtn) return;
+      const raw = doiInput.value.trim();
+      const doi = raw.replace(/^doi:\s*/i, "").replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").trim();
+      if (!doi) {
+        setStatus(addStatus, "info", "Paste a DOI first (e.g. 10.1063/5.0323571).");
+        return;
+      }
+      doiBtn.disabled = true;
+      setStatus(addStatus, "info", "Fetching metadata from Crossref…");
+      try {
+        const resp = await fetch("https://api.crossref.org/works/" + encodeURIComponent(doi));
+        if (!resp.ok) throw new Error("DOI not found on Crossref (HTTP " + resp.status + ").");
+        const data = await resp.json();
+        const msg = data && data.message ? data.message : {};
+        const title = stripTags((msg.title && msg.title[0]) || "");
+        const fullJournal = stripTags((msg["container-title"] && msg["container-title"][0]) || msg.publisher || "");
+        const shortJournal = stripTags((msg["short-container-title"] && msg["short-container-title"][0]) || fullJournal);
+        const dateParts =
+          (msg.published && msg.published["date-parts"] && msg.published["date-parts"][0]) ||
+          (msg["published-print"] && msg["published-print"]["date-parts"] && msg["published-print"]["date-parts"][0]) ||
+          (msg["published-online"] && msg["published-online"]["date-parts"] && msg["published-online"]["date-parts"][0]) ||
+          (msg.issued && msg.issued["date-parts"] && msg.issued["date-parts"][0]) ||
+          [];
+        const year = dateParts[0] ? String(dateParts[0]) : "";
+        const monthIdx = dateParts[1] ? Number(dateParts[1]) - 1 : -1;
+        const dateStr = (monthIdx >= 0 && MONTHS[monthIdx] ? MONTHS[monthIdx] + " " : "") + year;
+        const doiUrl = "https://doi.org/" + doi;
+
+        if (adminType === "press") {
+          if (title && addForm.elements.title) addForm.elements.title.value = title;
+          if (addForm.elements.url) addForm.elements.url.value = doiUrl;
+          if (fullJournal && addForm.elements.source) addForm.elements.source.value = fullJournal;
+          if (year && addForm.elements.group) addForm.elements.group.value = year;
+        } else {
+          if (title && addForm.elements.title) addForm.elements.title.value = title;
+          if (dateStr && addForm.elements.date) addForm.elements.date.value = dateStr;
+          if (addForm.elements.link1_label) {
+            addForm.elements.link1_label.value = shortJournal ? (year ? shortJournal + " (" + year + ")" : shortJournal) : "Article (DOI)";
+          }
+          if (addForm.elements.link1_url) addForm.elements.link1_url.value = doiUrl;
+        }
+        setStatus(addStatus, "success", "Auto-filled from Crossref — review fields before saving.");
+      } catch (err) {
+        setStatus(addStatus, "error", escHtml(err.message || String(err)));
+      } finally {
+        doiBtn.disabled = false;
+      }
+    }
+
+    if (doiBtn) {
+      doiBtn.addEventListener("click", fetchDoiMetadata);
+    }
+    if (doiInput) {
+      doiInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          fetchDoiMetadata();
+        }
+      });
     }
 
     function buildPressYamlBlock(fd) {
@@ -350,61 +550,120 @@
       return lines.join("\n") + "\n\n";
     }
 
+    function populatePressLi(li, fd, wasChecked) {
+      const grp = (fd.get("group") || "").trim();
+      const cat = fd.get("category");
+      const title = (fd.get("title") || "").trim();
+      const url = (fd.get("url") || "").trim();
+      const source = (fd.get("source") || "").trim();
+      const note = (fd.get("note") || "").trim();
+      const meta = CATEGORY_META[cat] || { label: cat, icon: "fa-solid fa-bookmark" };
+
+      li.dataset.group = grp;
+      li.dataset.cat = cat;
+      li.dataset.title = title;
+      li.dataset.url = url;
+      li.dataset.source = source;
+      li.dataset.note = note;
+
+      li.innerHTML =
+        '<input type="checkbox" class="cc-admin-check" aria-label="Select ' + escHtml(title) + '"' + (wasChecked ? " checked" : "") + ">" +
+        '<span class="cc-cat-icon" title="' + escHtml(meta.label) + '"><i class="' + meta.icon + '"></i></span>' +
+        '<a href="' + escHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(title) + "</a>" +
+        (source ? '<span class="cc-source">' + escHtml(source) + "</span>" : "") +
+        '<button type="button" class="cc-edit-btn" title="Edit press item" aria-label="Edit ' + escHtml(title) + '"><i class="fa-solid fa-pen"></i></button>' +
+        (note ? '<div class="cc-note">' + escHtml(note) + "</div>" : "");
+    }
+
+    function populateResearchRow(row, fd, wasChecked) {
+      const date = (fd.get("date") || "").trim();
+      const title = (fd.get("title") || "").trim();
+      const summary = (fd.get("summary") || "").trim();
+      const l1Label = (fd.get("link1_label") || "").trim();
+      const l1Url = (fd.get("link1_url") || "").trim();
+      const l2Label = (fd.get("link2_label") || "").trim();
+      const l2Url = (fd.get("link2_url") || "").trim();
+
+      row.dataset.date = date;
+      row.dataset.title = title;
+      row.dataset.summary = summary;
+      row.dataset.link1Label = l1Label;
+      row.dataset.link1Url = l1Url;
+      row.dataset.link2Label = l2Label;
+      row.dataset.link2Url = l2Url;
+
+      const linksHtml = [];
+      if (l1Label && l1Url) {
+        linksHtml.push('<a href="' + escHtml(l1Url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(l1Label) + "</a>");
+      }
+      if (l2Label && l2Url) {
+        linksHtml.push('<a href="' + escHtml(l2Url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(l2Label) + "</a>");
+      }
+
+      row.innerHTML =
+        '<div class="cc-date"><input type="checkbox" class="cc-admin-check" aria-label="Select ' + escHtml(title) + '"' + (wasChecked ? " checked" : "") + "><span>" + escHtml(date) + "</span></div>" +
+        '<div class="cc-row-body">' +
+        '<div class="cc-row-head"><h3>' + escHtml(title) + '</h3><button type="button" class="cc-edit-btn" title="Edit highlight" aria-label="Edit ' + escHtml(title) + '"><i class="fa-solid fa-pen"></i></button></div>' +
+        "<p>" + escHtml(summary) + "</p>" +
+        (linksHtml.length ? "<p>" + linksHtml.join(" · ") + "</p>" : "") +
+        "</div>";
+    }
+
+    function ensurePressGroupUl(grp) {
+      let ul = manageRoot.querySelector('ul.cc-press-list[data-group="' + CSS.escape(grp) + '"]');
+      if (!ul) {
+        const h2 = document.createElement("h2");
+        h2.textContent = grp;
+        ul = document.createElement("ul");
+        ul.className = "cc-press-list";
+        ul.dataset.group = grp;
+        manageRoot.prepend(ul);
+        manageRoot.prepend(h2);
+      }
+      return ul;
+    }
+
+    function cleanupEmptyPressUl(ul) {
+      if (ul && ul.matches("ul.cc-press-list") && ul.children.length === 0) {
+        const prevH2 = ul.previousElementSibling;
+        if (prevH2 && prevH2.tagName === "H2") prevH2.remove();
+        ul.remove();
+      }
+    }
+
     function prependToDom(fd) {
+      if (!manageRoot) return;
       if (adminType === "press") {
-        if (!manageRoot) return;
         const grp = (fd.get("group") || "").trim();
-        const cat = fd.get("category");
-        const title = (fd.get("title") || "").trim();
-        const url = (fd.get("url") || "").trim();
-        const meta = CATEGORY_META[cat] || { label: cat, icon: "fa-solid fa-bookmark" };
-        let ul = manageRoot.querySelector('ul.cc-press-list[data-group="' + CSS.escape(grp) + '"]');
-        if (!ul) {
-          const h2 = document.createElement("h2");
-          h2.textContent = grp;
-          ul = document.createElement("ul");
-          ul.className = "cc-press-list";
-          ul.dataset.group = grp;
-          manageRoot.prepend(ul);
-          manageRoot.prepend(h2);
-        }
+        const ul = ensurePressGroupUl(grp);
         const li = document.createElement("li");
-        li.dataset.cat = cat;
-        li.dataset.title = title;
-        li.dataset.url = url;
-        const note = (fd.get("note") || "").trim();
-        li.innerHTML =
-          '<input type="checkbox" class="cc-admin-check" aria-label="Select ' + escHtml(title) + '">' +
-          '<span class="cc-cat-icon" title="' + escHtml(meta.label) + '"><i class="' + meta.icon + '"></i></span>' +
-          '<a href="' + escHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(title) + "</a>" +
-          '<span class="cc-source">' + escHtml(fd.get("source")) + "</span>" +
-          (note ? '<div class="cc-note">' + escHtml(note) + "</div>" : "");
+        populatePressLi(li, fd, false);
         ul.prepend(li);
         if (typeof window.ccRefreshPressCounts === "function") window.ccRefreshPressCounts();
       } else if (adminType === "research") {
-        if (!manageRoot) return;
         const row = document.createElement("div");
-        const date = (fd.get("date") || "").trim();
-        const title = (fd.get("title") || "").trim();
         row.className = "cc-row";
-        row.dataset.date = date;
-        row.dataset.title = title;
-        const linksHtml = [];
-        for (let i = 1; i <= 2; i++) {
-          const lbl = (fd.get("link" + i + "_label") || "").trim();
-          const url = (fd.get("link" + i + "_url") || "").trim();
-          if (lbl && url) {
-            linksHtml.push('<a href="' + escHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(lbl) + "</a>");
-          }
-        }
-        row.innerHTML =
-          '<div class="cc-date"><input type="checkbox" class="cc-admin-check" aria-label="Select ' + escHtml(title) + '"><span>' + escHtml(date) + "</span></div>" +
-          '<div class="cc-row-body">' +
-          "<h3>" + escHtml(title) + "</h3>" +
-          "<p>" + escHtml(fd.get("summary")) + "</p>" +
-          (linksHtml.length ? "<p>" + linksHtml.join(" · ") + "</p>" : "") +
-          "</div>";
+        populateResearchRow(row, fd, false);
         manageRoot.prepend(row);
+      }
+    }
+
+    function updateDomItem(target, fd) {
+      if (!target || !target.el) return;
+      const cb = target.el.querySelector(".cc-admin-check");
+      const wasChecked = !!(cb && cb.checked);
+      if (adminType === "press") {
+        const oldUl = target.el.parentElement;
+        const nextGrp = (fd.get("group") || "").trim();
+        populatePressLi(target.el, fd, wasChecked);
+        if (nextGrp && oldUl && oldUl.dataset.group !== nextGrp) {
+          const nextUl = ensurePressGroupUl(nextGrp);
+          nextUl.prepend(target.el);
+          cleanupEmptyPressUl(oldUl);
+        }
+        if (typeof window.ccRefreshPressCounts === "function") window.ccRefreshPressCounts();
+      } else if (adminType === "research") {
+        populateResearchRow(target.el, fd, wasChecked);
       }
     }
 
@@ -443,7 +702,7 @@
       return putResp.json();
     }
 
-    // Handle Add form submit
+    // Handle Add / Edit form submit
     addForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       const fd = new FormData(addForm);
@@ -456,21 +715,33 @@
       if (addRemember && addRemember.checked) sessionStorage.setItem(SESSION_KEY, token);
       else sessionStorage.removeItem(SESSION_KEY);
 
+      const isEdit = !!editingTarget;
+      const targetSnapshot = editingTarget;
       addSubmit.disabled = true;
-      setStatus(addStatus, "info", "Publishing to branch '" + escHtml(branch) + "'…");
+      setStatus(addStatus, "info", (isEdit ? "Saving changes" : "Publishing") + " to branch '" + escHtml(branch) + "'…");
 
       try {
         const title = (fd.get("title") || "").trim();
-        const commitMsg = (adminType === "press" ? "Add press item: " : "Add research highlight: ") + title.slice(0, 72);
+        const verb = isEdit ? "Update" : "Add";
+        const noun = adminType === "press" ? " press item: " : " research highlight: ";
+        const commitMsg = verb + noun + title.slice(0, 72);
+
         const result = await commitFileUpdate(token, branch, commitMsg, function (currentContent) {
           if (adminType === "press") {
+            const block = buildPressYamlBlock(fd);
+            if (isEdit) {
+              return replacePressItemInYaml(currentContent, targetSnapshot, block);
+            }
             const marker = "\nitems:\n";
             const idx = currentContent.indexOf(marker);
             if (idx === -1) throw new Error("Could not locate 'items:' section in _data/press.yml.");
             const insertAt = idx + marker.length;
-            return currentContent.slice(0, insertAt) + buildPressYamlBlock(fd) + currentContent.slice(insertAt);
+            return currentContent.slice(0, insertAt) + block + currentContent.slice(insertAt);
           }
           const block = buildResearchYamlBlock(fd);
+          if (isEdit) {
+            return replaceResearchItemInYaml(currentContent, targetSnapshot, block);
+          }
           const firstEntry = currentContent.search(/^- /m);
           return firstEntry === -1
             ? currentContent.trimEnd() + "\n\n" + block
@@ -478,16 +749,25 @@
         });
 
         const commitUrl = result.commit && result.commit.html_url ? result.commit.html_url : "https://github.com/" + repo + "/actions";
-        prependToDom(fd);
-        ["title", "url", "source", "note", "summary", "link1_label", "link1_url", "link2_label", "link2_url"].forEach(function (name) {
-          const el = addForm.elements[name];
-          if (el) el.value = "";
-        });
+        if (isEdit) {
+          updateDomItem(targetSnapshot, fd);
+          editingTarget = {
+            el: targetSnapshot.el,
+            title: (fd.get("title") || "").trim(),
+            url: (fd.get("url") || "").trim(),
+            date: (fd.get("date") || "").trim(),
+            group: (fd.get("group") || "").trim(),
+          };
+        } else {
+          prependToDom(fd);
+          resetFormDefaults();
+        }
 
         setStatus(
           addStatus,
           "success",
-          'Published! <a href="' + escHtml(commitUrl) + '" target="_blank" rel="noopener noreferrer">View commit</a> · ' +
+          (isEdit ? "Saved! " : "Published! ") +
+          '<a href="' + escHtml(commitUrl) + '" target="_blank" rel="noopener noreferrer">View commit</a> · ' +
           '<a href="https://github.com/' + repo + '/actions" target="_blank" rel="noopener noreferrer">Track deploy (~1–2 min)</a>'
         );
       } catch (err) {
@@ -518,7 +798,7 @@
 
         try {
           const commitMsg =
-            (adminType === "press" ? "Remove " : "Remove ") +
+            "Remove " +
             selected.length +
             (adminType === "press" ? " press item(s)" : " research highlight(s)");
 
@@ -530,15 +810,10 @@
             return res.content;
           });
 
-          // Remove deleted items from live DOM (and hide empty Press year groups)
           selected.forEach(function (s) {
             const parentUl = s.el.parentElement;
             s.el.remove();
-            if (adminType === "press" && parentUl && parentUl.matches("ul.cc-press-list") && parentUl.children.length === 0) {
-              const prevH2 = parentUl.previousElementSibling;
-              if (prevH2 && prevH2.tagName === "H2") prevH2.remove();
-              parentUl.remove();
-            }
+            if (adminType === "press") cleanupEmptyPressUl(parentUl);
           });
           if (typeof window.ccRefreshPressCounts === "function") window.ccRefreshPressCounts();
           updateSelectionState();

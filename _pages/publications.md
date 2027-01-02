@@ -32,6 +32,11 @@ nav_order: 3
 
 {% include bib_search.liquid %}
 
+<div class="cc-pub-meta-bar">
+  <span class="cc-mono" id="cc-pub-count"></span>
+  <button type="button" class="cc-decade-btn cc-filter-hidden" id="cc-pub-reset">Clear filter</button>
+</div>
+
 <div class="publications">
 
 {% bibliography %}
@@ -46,6 +51,10 @@ nav_order: 3
     const items = Array.from(pubContainer.querySelectorAll("ol.bibliography > li"));
     const pills = Array.from(document.querySelectorAll("[data-pub-filter]"));
     const decadeBtns = Array.from(document.querySelectorAll("[data-decade]"));
+    const searchInput = document.getElementById("bibsearch");
+    const countEl = document.getElementById("cc-pub-count");
+    const resetBtn = document.getElementById("cc-pub-reset");
+    let activeCat = "all";
 
     function classifyItem(li) {
       const abbrEl = li.querySelector(".abbr abbr");
@@ -63,28 +72,47 @@ nav_order: 3
       counts[cat] = (counts[cat] || 0) + 1;
     });
 
+    function syncYearVisibilityAndCount() {
+      let visibleCount = 0;
+      pubContainer.querySelectorAll("h2.bibliography").forEach(function (h2) {
+        const ol = h2.nextElementSibling;
+        if (!ol || !ol.matches("ol.bibliography")) return;
+        let groupVisible = 0;
+        Array.from(ol.children).forEach(function (li) {
+          const shown = !li.classList.contains("cc-filter-hidden") && !li.classList.contains("unloaded");
+          if (shown) groupVisible += 1;
+        });
+        visibleCount += groupVisible;
+        h2.classList.toggle("cc-filter-hidden", groupVisible === 0);
+        ol.classList.toggle("cc-filter-hidden", groupVisible === 0);
+      });
+      if (countEl) {
+        countEl.textContent = "Showing " + visibleCount + " of " + items.length + " publications";
+      }
+      if (resetBtn) {
+        const hasSearch = searchInput && searchInput.value.trim().length > 0;
+        resetBtn.classList.toggle("cc-filter-hidden", activeCat === "all" && !hasSearch);
+      }
+    }
+
+    function applyCategory(cat) {
+      activeCat = cat;
+      pills.forEach(function (p) {
+        p.classList.toggle("is-active", p.dataset.pubFilter === cat);
+      });
+      items.forEach(function (li) {
+        const match = cat === "all" || li.dataset.pubCat === cat;
+        li.classList.toggle("cc-filter-hidden", !match);
+      });
+      syncYearVisibilityAndCount();
+    }
+
     pills.forEach(function (btn) {
       const cat = btn.dataset.pubFilter;
       const n = counts[cat] || 0;
       btn.textContent = btn.textContent + " (" + n + ")";
       btn.addEventListener("click", function () {
-        pills.forEach(function (p) { p.classList.remove("is-active"); });
-        btn.classList.add("is-active");
-
-        items.forEach(function (li) {
-          const match = cat === "all" || li.dataset.pubCat === cat;
-          li.classList.toggle("cc-filter-hidden", !match);
-        });
-
-        pubContainer.querySelectorAll("h2.bibliography").forEach(function (h2) {
-          const ol = h2.nextElementSibling;
-          if (!ol || !ol.matches("ol.bibliography")) return;
-          const visible = Array.from(ol.children).some(function (li) {
-            return !li.classList.contains("cc-filter-hidden") && !li.classList.contains("unloaded");
-          });
-          h2.classList.toggle("cc-filter-hidden", !visible);
-          ol.classList.toggle("cc-filter-hidden", !visible);
-        });
+        applyCategory(cat);
       });
     });
 
@@ -101,5 +129,40 @@ nav_order: 3
         }
       });
     });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (searchInput) {
+          searchInput.value = "";
+          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+        applyCategory("all");
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, "", window.location.pathname);
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", function () {
+        setTimeout(syncYearVisibilityAndCount, 360);
+      });
+    }
+
+    // Observe bibsearch class mutations so count always stays exact
+    const obs = new MutationObserver(syncYearVisibilityAndCount);
+    obs.observe(pubContainer, { attributes: true, subtree: true, attributeFilter: ["class"] });
+
+    // Pre-filter from URL ?q=... (used by Research theme cross-links)
+    const initialQ = new URLSearchParams(window.location.search).get("q");
+    if (initialQ && searchInput) {
+      searchInput.value = initialQ;
+      setTimeout(function () {
+        searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+        setTimeout(syncYearVisibilityAndCount, 420);
+      }, 150);
+    }
+
+    syncYearVisibilityAndCount();
   });
 </script>

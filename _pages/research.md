@@ -20,6 +20,9 @@ nav_order: 2
       <span class="cc-tag">Plasma Physics</span>
       <span><a href="https://doi.org/10.1063/5.0323571">JMP 2026</a> · <a href="https://doi.org/10.1063/5.0102418">PoP 2022</a></span>
     </div>
+    <div class="cc-theme-foot">
+      <a href="{{ '/publications/?q=plasma' | relative_url }}">Related publications →</a>
+    </div>
   </div>
 
   <div class="cc-card">
@@ -31,6 +34,9 @@ nav_order: 2
     <div class="cc-card-meta">
       <span class="cc-tag">Attosecond Physics</span>
       <span><a href="https://doi.org/10.1140/epjd/s10053-024-00942-3">EPJD 2024</a> · <a href="https://doi.org/10.1103/PhysRevLett.124.253202">PRL 2020</a></span>
+    </div>
+    <div class="cc-theme-foot">
+      <a href="{{ '/publications/?q=laser' | relative_url }}">Related publications →</a>
     </div>
   </div>
 
@@ -44,6 +50,9 @@ nav_order: 2
       <span class="cc-tag">KAM &amp; Chaos</span>
       <span><a href="https://doi.org/10.1016/S0370-1573(01)00094-1">Phys. Rep. 2002</a> · <a href="https://doi.org/10.1137/21M1448501">SIADS 2023</a></span>
     </div>
+    <div class="cc-theme-foot">
+      <a href="{{ '/publications/?q=renormalization' | relative_url }}">Related publications →</a>
+    </div>
   </div>
 
   <div class="cc-card">
@@ -55,6 +64,9 @@ nav_order: 2
     <div class="cc-card-meta">
       <span class="cc-tag">Chaos Control</span>
       <span><a href="https://doi.org/10.1103/PhysRevLett.94.074101">PRL 2005</a> · <a href="https://doi.org/10.1016/S0167-2789(03)00117-9">Physica D 2003</a></span>
+    </div>
+    <div class="cc-theme-foot">
+      <a href="{{ '/publications/?q=control' | relative_url }}">Related publications →</a>
     </div>
   </div>
 </div>
@@ -85,13 +97,18 @@ nav_order: 2
 
 <div class="cc-list" id="cc-manage-root" data-manage-type="research">
   {% for item in site.data.research_highlights %}
-  <div class="cc-row" data-date="{{ item.date | escape }}" data-title="{{ item.title | escape }}">
+  <div class="cc-row" data-date="{{ item.date | escape }}" data-title="{{ item.title | escape }}" data-summary="{{ item.summary | escape }}" data-link1-label="{{ item.links[0].label | escape }}" data-link1-url="{{ item.links[0].url | escape }}" data-link2-label="{{ item.links[1].label | escape }}" data-link2-url="{{ item.links[1].url | escape }}">
     <div class="cc-date">
       <input type="checkbox" class="cc-admin-check" aria-label="Select {{ item.title | escape }}">
       <span>{{ item.date }}</span>
     </div>
     <div class="cc-row-body">
-      <h3>{{ item.title }}</h3>
+      <div class="cc-row-head">
+        <h3>{{ item.title }}</h3>
+        <button type="button" class="cc-edit-btn" title="Edit highlight" aria-label="Edit {{ item.title | escape }}">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+      </div>
       <p>{{ item.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
       {% if item.links and item.links.size > 0 %}
       <p>
@@ -125,6 +142,12 @@ nav_order: 2
   </div>
 </div>
 
+<div class="cc-admin-foot">
+  <button type="button" class="cc-lock-btn" data-admin-unlock title="Toggle admin controls (Shift+A)" aria-label="Toggle admin controls">
+    <i class="fa-solid fa-lock"></i>
+  </button>
+</div>
+
 <div class="cc-modal-backdrop" id="cc-admin-modal" aria-hidden="true">
   <div class="cc-modal" role="dialog" aria-modal="true" aria-labelledby="cc-modal-title">
     <div class="cc-modal-head">
@@ -133,6 +156,13 @@ nav_order: 2
     </div>
     <form id="cc-admin-form" data-admin-type="research" data-repo="cchandre/cchandre.github.io" data-file="_data/research_highlights.yml">
       <input type="text" name="username" value="cchandre" autocomplete="username" class="cc-sr-only" tabindex="-1" aria-hidden="true">
+
+      <div class="cc-doi-bar">
+        <input id="doi-autofill-input" type="text" placeholder="Optional: paste DOI (e.g. 10.1063/5.0323571) to auto-fill">
+        <button type="button" class="cc-btn cc-btn-outline" id="doi-autofill-btn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-fill
+        </button>
+      </div>
 
       <div class="cc-form-grid">
         <div class="cc-field">

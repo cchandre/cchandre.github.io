@@ -32,5 +32,7 @@ module.exports = {
     "is-admin-mode",
     "is-selected",
     "cc-pill-count",
+    "cc-admin-unlocked",
+    "is-copied",
   ],
 };

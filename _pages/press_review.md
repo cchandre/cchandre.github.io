@@ -45,16 +45,25 @@ nav_order: 6
   <ul class="cc-press-list" data-group="{{ section.name }}">
     {% for item in section.items %}
       {% assign cat_meta = press.categories | where: "id", item.category | first %}
-      <li data-cat="{{ item.category }}" data-title="{{ item.title | escape }}" data-url="{{ item.url | escape }}">
+      <li data-group="{{ section.name | escape }}" data-cat="{{ item.category | escape }}" data-title="{{ item.title | escape }}" data-url="{{ item.url | escape }}" data-source="{{ item.source | escape }}" data-note="{{ item.note | escape }}">
         <input type="checkbox" class="cc-admin-check" aria-label="Select {{ item.title | escape }}">
         <span class="cc-cat-icon" title="{{ cat_meta.label | default: item.category }}"><i class="{{ cat_meta.icon | default: 'fa-solid fa-bookmark' }}"></i></span>
         <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
         {% if item.source and item.source != "" %}<span class="cc-source">{{ item.source }}</span>{% endif %}
+        <button type="button" class="cc-edit-btn" title="Edit press item" aria-label="Edit {{ item.title | escape }}">
+          <i class="fa-solid fa-pen"></i>
+        </button>
         {% if item.note and item.note != "" %}<div class="cc-note">{{ item.note }}</div>{% endif %}
       </li>
     {% endfor %}
   </ul>
 {% endfor %}
+</div>
+
+<div class="cc-admin-foot">
+  <button type="button" class="cc-lock-btn" data-admin-unlock title="Toggle admin controls (Shift+A)" aria-label="Toggle admin controls">
+    <i class="fa-solid fa-lock"></i>
+  </button>
 </div>
 
 <div class="cc-modal-backdrop" id="cc-admin-modal" aria-hidden="true">
@@ -65,6 +74,13 @@ nav_order: 6
     </div>
     <form id="cc-admin-form" data-admin-type="press" data-repo="cchandre/cchandre.github.io" data-file="_data/press.yml">
       <input type="text" name="username" value="cchandre" autocomplete="username" class="cc-sr-only" tabindex="-1" aria-hidden="true">
+
+      <div class="cc-doi-bar">
+        <input id="doi-autofill-input" type="text" placeholder="Optional: paste DOI (e.g. 10.1038/...) to auto-fill">
+        <button type="button" class="cc-btn cc-btn-outline" id="doi-autofill-btn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-fill
+        </button>
+      </div>
 
       <div class="cc-form-grid">
         <div class="cc-field">
