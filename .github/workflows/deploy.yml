@@ -9,6 +9,7 @@ on:
     paths:
       - "assets/**"
       - "_sass/**"
+      - "_plugins/**"
       - "**.bib"
       - "**.html"
       - "**.js"
@@ -37,6 +38,7 @@ on:
     paths:
       - "assets/**"
       - "_sass/**"
+      - "_plugins/**"
       - "**.bib"
       - "**.html"
       - "**.js"
