@@ -105,9 +105,9 @@ nav_order: 2
     <div class="cc-hl-media">
       {% if item.image and item.image != "" %}
         {% if item.image contains "://" %}
-          <img src="{{ item.image }}" alt="{{ item.title | escape }}" loading="lazy" data-zoomable>
+          <img src="{{ item.image }}" alt="{{ item.title | escape }}" width="60" height="60" loading="lazy">
         {% else %}
-          <img src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" loading="lazy" data-zoomable>
+          <img src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" width="60" height="60" loading="lazy">
         {% endif %}
       {% else %}
         <i class="{{ item.icon | default: 'fa-solid fa-atom' }}" aria-hidden="true"></i>

@@ -607,7 +607,7 @@
       row.dataset.link2Url = l2Url;
 
       const mediaHtml = image
-        ? '<img src="' + escHtml(image) + '" alt="' + escHtml(title) + '" width="64" height="64" loading="lazy">'
+        ? '<img src="' + escHtml(image) + '" alt="' + escHtml(title) + '" width="60" height="60" loading="lazy">'
         : '<i class="' + escHtml(icon || "fa-solid fa-atom") + '" aria-hidden="true"></i>';
 
       const linksHtml = [];

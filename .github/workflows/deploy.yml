@@ -113,6 +113,27 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Stamp compiled asset hashes for cache busting 🔖
+        run: |
+          python3 -c '
+          import glob, hashlib, os, re
+          assets = ["/assets/css/main.css", "/assets/js/site-admin.js"]
+          hashes = {}
+          for a in assets:
+              fp = "_site" + a
+              if os.path.exists(fp):
+                  hashes[a] = hashlib.sha256(open(fp, "rb").read()).hexdigest()[:16]
+          n = 0
+          for path in glob.glob("_site/**/*.html", recursive=True):
+              s = open(path, encoding="utf-8").read()
+              ns = s
+              for a, h in hashes.items():
+                  ns = re.sub(re.escape(a) + r"(?:\?v=[0-9a-f]+)?", a + "?v=" + h, ns)
+              if ns != s:
+                  open(path, "w", encoding="utf-8").write(ns)
+                  n += 1
+          print("Stamped asset hashes:", hashes, "in", n, "HTML files")
+          '
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4
