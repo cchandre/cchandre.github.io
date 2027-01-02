@@ -72,12 +72,17 @@ progress#progress {
   padding-bottom: 0.7rem;
 
   .navbar-brand {
-    font-size: 1rem;
+    font-size: 1.02rem;
+    font-weight: 700 !important;
     letter-spacing: -0.02em;
-    color: var(--global-text-color);
+    color: var(--pypolar-orange) !important;
+
+    span {
+      font-weight: 700 !important;
+    }
 
     &:hover {
-      color: var(--pypolar-orange);
+      color: var(--pypolar-orange-ink) !important;
     }
   }
 
@@ -866,6 +871,11 @@ blockquote {
 }
 
 // Pronouns next to name on About page
+.cc-brand-name {
+  font-weight: 700;
+  color: var(--pypolar-orange);
+}
+
 .cc-pronouns {
   font-size: 0.9rem;
   font-weight: 400;
