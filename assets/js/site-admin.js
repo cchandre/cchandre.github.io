@@ -150,7 +150,7 @@
     return parsed.prefix + parsed.blocks.join("");
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+  function initSiteAdmin() {
     const addBackdrop = document.getElementById("cc-admin-modal");
     const addForm = document.getElementById("cc-admin-form");
     const modalTitle = document.getElementById("cc-modal-title");
@@ -351,8 +351,15 @@
 
     unlockBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const isUnlocked = document.body.classList.contains("cc-admin-unlocked");
-        setAdminUnlocked(!isUnlocked);
+        const nextOn = !document.body.classList.contains("cc-admin-unlocked");
+        setAdminUnlocked(nextOn);
+        if (nextOn) {
+          const btns = document.querySelector(".cc-admin-btns");
+          if (btns && typeof window.scrollTo === "function") {
+            const top = btns.getBoundingClientRect().top + window.scrollY - 90;
+            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
+        }
       });
     });
 
@@ -852,5 +859,11 @@
         }
       });
     }
-  });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSiteAdmin);
+  } else {
+    initSiteAdmin();
+  }
 })();
