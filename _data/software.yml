@@ -1,0 +1,134 @@
+# Auto-generated from GitHub API via scripts/sync_github_repos.py
+# Re-run `python3 scripts/sync_github_repos.py` to refresh.
+
+featured:
+  - title: "pyHamSys"
+    url: "https://github.com/cchandre/pyhamsys"
+    logo: "/assets/img/software/pyhamsys.svg"
+    description: "Python library for modeling, analyzing, and simulating Hamiltonian systems with high-order symplectic-split integrators."
+    language: "Python"
+    stars: 16
+    link_label: "GitHub"
+    extra_links:
+      - label: "PyPI"
+        url: "https://pypi.org/project/pyhamsys/"
+  - title: "PyPOLAR"
+    url: "https://github.com/cchandre/Polarimetry"
+    logo: "/assets/img/logo_pypolar.png"
+    description: "Desktop application for polarization-resolved microscopy (1PF, 2PF, SHG, CARS, SRS, 4POLAR 3D) measuring molecular orientation and order."
+    language: "Python"
+    stars: 6
+    link_label: "GitHub"
+    extra_links:
+      - label: "Website"
+        url: "https://www.fresnel.fr/polarimetry/"
+  - title: "QMol-grid"
+    url: "https://doi.org/10.1016/j.softx.2024.101968"
+    logo: "/assets/img/software/qmol_grid.svg"
+    description: "Object-oriented MATLAB package (with F. Mauger) for 1D quantum-mechanical TDSE and TDDFT simulations in atomic and molecular systems."
+    language: "MATLAB"
+    stars: 0
+    link_label: "SoftwareX 2024"
+    extra_links: []
+
+repositories:
+  - title: "HamLorenz"
+    url: "https://github.com/cchandre/HamLorenz"
+    logo: "/assets/img/software/hamlorenz.svg"
+    description: "Hamiltonian Lorenz models"
+    language: "Python"
+    stars: 0
+    link_label: "GitHub"
+    extra_links: []
+  - title: "Vlasov1D"
+    url: "https://github.com/cchandre/Vlasov1D"
+    logo: "/assets/img/software/vlasov1d.svg"
+    description: "One-dimensional Vlasov-Poisson equation and its Hamiltonian fluid reductions"
+    language: "Wolfram / Python"
+    stars: 2
+    link_label: "GitHub"
+    extra_links: []
+  - title: "GC2D"
+    url: "https://github.com/cchandre/GC2D"
+    logo: "/assets/img/software/gc2d.svg"
+    description: "Guiding-center dynamics in plasma physics"
+    language: "Python"
+    stars: 1
+    link_label: "GitHub"
+    extra_links: []
+  - title: "KH"
+    url: "https://github.com/cchandre/KH"
+    logo: "/assets/img/software/kh.svg"
+    description: "Kramers-Henneberger reductions of Hamiltonian dynamics"
+    language: "Python / MATLAB"
+    stars: 1
+    link_label: "GitHub"
+    extra_links: []
+  - title: "Guiding-Center"
+    url: "https://github.com/cchandre/Guiding-Center"
+    logo: "/assets/img/software/guiding_center.svg"
+    description: "Guiding-center dynamics in plasma physics"
+    language: "Python"
+    stars: 3
+    link_label: "GitHub"
+    extra_links: []
+  - title: "OCDM"
+    url: "https://github.com/cchandre/OCDM"
+    logo: "/assets/img/software/ocdm.svg"
+    description: "Optical Centrifuge for Diatomic Molecules"
+    language: "Python"
+    stars: 1
+    link_label: "GitHub"
+    extra_links: []
+  - title: "RG"
+    url: "https://github.com/cchandre/RG"
+    logo: "/assets/img/software/rg.svg"
+    description: "Renormalization for the break-up of invariant tori in Hamiltonian flows"
+    language: "Python"
+    stars: 1
+    link_label: "GitHub"
+    extra_links: []
+  - title: "PolarimetryContour"
+    url: "https://github.com/cchandre/PolarimetryContour"
+    logo: "/assets/img/software/polarimetry_contour.svg"
+    description: "Matlab app for the analysis of polarimetry data"
+    language: "MATLAB"
+    stars: 2
+    link_label: "GitHub"
+    extra_links:
+      - label: "Website"
+        url: "https://www.fresnel.fr/polarimetry"
+  - title: "VM15D"
+    url: "https://github.com/cchandre/VM15D"
+    logo: "/assets/img/software/vm15d.svg"
+    description: "Hamiltonian fluid reduction of the 1.5D Vlasov-Maxwell equations"
+    language: "Mathematica"
+    stars: 1
+    link_label: "GitHub"
+    extra_links: []
+  - title: "Quasiperiodic_Frenkel-Kontorova"
+    url: "https://github.com/cchandre/Quasiperiodic_Frenkel-Kontorova"
+    logo: "/assets/img/software/frenkel_kontorova.svg"
+    description: "Analyticity breakdown for Frenkel-Kontorova Models in quasiperiodic media"
+    language: "Python"
+    stars: 1
+    link_label: "GitHub"
+    extra_links: []
+  - title: "ConfKAM"
+    url: "https://github.com/cchandre/ConfKAM"
+    logo: "/assets/img/software/confkam.svg"
+    description: "Conjugation method in configuration space for invariant tori of Hamiltonian systems"
+    language: "Python"
+    stars: 1
+    link_label: "GitHub"
+    extra_links: []
+  - title: "Notebook-Article"
+    url: "https://github.com/cchandre/Notebook-Article"
+    logo: "/assets/img/software/notebook_article.svg"
+    description: "Example of notebook article \"Strong field double ionization: The phase space perspective\"; original article by F. Mauger, C. Chandre and T. Uzer, published in Physical Review Letters 105, 173002 (2009)"
+    language: "Jupyter"
+    stars: 4
+    link_label: "GitHub"
+    extra_links:
+      - label: "Website"
+        url: "https://github.com/cchandre/Notebook-Article/discussions"
