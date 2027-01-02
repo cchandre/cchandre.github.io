@@ -843,7 +843,7 @@
       e.preventDefault();
       const fd = new FormData(addForm);
       const token = (fd.get("password") || "").trim();
-      const branch = fd.get("branch") || "al-folio";
+      const branch = fd.get("branch") || "main";
       if (!token) {
         setStatus(addStatus, "error", "Please enter your GitHub access token.");
         return;
@@ -921,7 +921,7 @@
         if (!selected.length) return;
         const fd = new FormData(removeForm);
         const token = (fd.get("password") || "").trim();
-        const branch = fd.get("branch") || "al-folio";
+        const branch = fd.get("branch") || "main";
         if (!token) {
           setStatus(removeStatus, "error", "Please enter your GitHub access token.");
           return;

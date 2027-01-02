@@ -149,8 +149,8 @@ nav_order: 6
           <div class="cc-field">
             <label for="admin-branch">Branch</label>
             <select id="admin-branch" name="branch">
-              <option value="al-folio" selected>al-folio</option>
-              <option value="main">main</option>
+              <option value="main" selected>main</option>
+              <option value="al-folio">al-folio</option>
             </select>
           </div>
         </div>
@@ -191,8 +191,8 @@ nav_order: 6
           <div class="cc-field">
             <label for="remove-branch">Branch</label>
             <select id="remove-branch" name="branch">
-              <option value="al-folio" selected>al-folio</option>
-              <option value="main">main</option>
+              <option value="main" selected>main</option>
+              <option value="al-folio">al-folio</option>
             </select>
           </div>
         </div>

@@ -3,7 +3,7 @@
 [![Deploy site](https://github.com/cchandre/cchandre.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/cchandre/cchandre.github.io/actions/workflows/deploy.yml)
 [![Sync HAL & GitHub](https://github.com/cchandre/cchandre.github.io/actions/workflows/sync-content.yml/badge.svg)](https://github.com/cchandre/cchandre.github.io/actions/workflows/sync-content.yml)
 
-Source repository for the personal academic website of **Cristel Chandre** (Research Professor / *Directeur de Recherche* at CNRS, [Institut de Mathématiques de Marseille — I2M](https://www.i2m.univ-amu.fr)), built with [Jekyll](https://jekyllrb.com/) and [al-folio](https://github.com/alshedivat/al-folio) (v1.x) and hosted on GitHub Pages at **[cchandre.github.io](https://cchandre.github.io/)**.
+Source repository for the personal academic website of **Cristel Chandre** (Research Professor / *Directeur de Recherche* at CNRS, [Institut de Mathématiques de Marseille — I2M](https://www.i2m.univ-amu.fr)), built with [Jekyll](https://jekyllrb.com/) and [al-folio](https://github.com/alshedivat/al-folio) (v1.x) and hosted on GitHub Pages at **[cristel.chandre.fr](https://cristel.chandre.fr/)**.
 
 ---
 
@@ -44,7 +44,7 @@ The workflow `.github/workflows/sync-content.yml` runs on the **1st of each mont
 
 ## Deployment
 
-Pushes to the `al-folio` branch automatically build the site via `.github/workflows/deploy.yml` (Ruby 3.3, Jekyll, PurgeCSS) and publish the static output to the `gh-pages` branch.
+Pushes to the `main` branch automatically build the site via `.github/workflows/deploy.yml` (Ruby 3.3, Jekyll, PurgeCSS) and publish the static output to the `gh-pages` branch (`cristel.chandre.fr`).
 
 ---
 

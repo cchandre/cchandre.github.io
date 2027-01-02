@@ -3,7 +3,7 @@
 
 Environment variables:
   UMAMI_API_KEY     (required) API key created in Umami Cloud -> Settings -> API keys
-  UMAMI_WEBSITE_ID  (optional) Defaults to cchandre.github.io website ID
+  UMAMI_WEBSITE_ID  (optional) Defaults to cristel.chandre.fr website ID
   UMAMI_API_BASE    (optional) Defaults to https://api.umami.is/v1
   REPORT_DAYS       (optional) Lookback window in days (default: 7)
   GITHUB_STEP_SUMMARY (optional) Path to GitHub Actions step summary markdown file
@@ -125,7 +125,7 @@ def build_markdown(period_label: str, stats: dict, countries: list, cities: list
     avg_time = fmt_duration(tt, vst)
 
     lines = [
-        f"# Weekly Website Metrics — cchandre.github.io",
+        f"# Weekly Website Metrics — cristel.chandre.fr",
         f"**Period:** {period_label}",
         "",
         "## Overview",
@@ -197,7 +197,7 @@ def build_html(period_label: str, stats: dict, countries: list, cities: list, pa
     return f"""<!doctype html>
 <html><body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#18181b;max-width:640px;margin:0 auto;padding:20px">
   <div style="border-top:3px solid #ff7f4f;padding-top:14px">
-    <h2 style="margin:0 0 4px;color:#ff7f4f">cchandre.github.io — Weekly Traffic</h2>
+    <h2 style="margin:0 0 4px;color:#ff7f4f">cristel.chandre.fr — Weekly Traffic</h2>
     <p style="margin:0 0 18px;color:#6b7280;font-size:14px">{html.escape(period_label)}</p>
     <table style="width:100%;border-collapse:collapse;background:#fafafa;border:1px solid #e5e7eb;border-radius:6px">
       <tr>
@@ -287,7 +287,7 @@ def main() -> int:
     smtp_host = os.environ.get("SMTP_HOST", "").strip()
     smtp_user = os.environ.get("SMTP_USER", "").strip()
     smtp_pass = os.environ.get("SMTP_PASS", "").strip()
-    subject = f"Weekly Website Stats ({start.strftime('%b %d')}–{now.strftime('%b %d')}) — cchandre.github.io"
+    subject = f"Weekly Website Stats ({start.strftime('%b %d')}–{now.strftime('%b %d')}) — cristel.chandre.fr"
 
     if to_email and resend_key:
         html_body = build_html(period_label, stats, countries, cities, pages, referrers)
