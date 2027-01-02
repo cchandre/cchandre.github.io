@@ -41,18 +41,99 @@
       .replace(/"/g, "&quot;");
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    const backdrop = document.getElementById("cc-admin-modal");
-    const form = document.getElementById("cc-admin-form");
-    const statusEl = document.getElementById("cc-admin-status");
-    const submitBtn = document.getElementById("cc-admin-submit");
-    const tokenInput = document.getElementById("admin-token");
-    const rememberChk = document.getElementById("admin-session-remember");
-    if (!backdrop || !form) return;
+  function unquoteYamlVal(raw) {
+    const s = raw.trim();
+    if (s.startsWith('"') && s.endsWith('"')) {
+      try {
+        return JSON.parse(s);
+      } catch (_) {
+        return s.slice(1, -1);
+      }
+    }
+    if (s.startsWith("'") && s.endsWith("'")) {
+      return s.slice(1, -1).replace(/''/g, "'");
+    }
+    return s;
+  }
 
-    const adminType = form.dataset.adminType;
-    const repo = form.dataset.repo;
-    const filePath = form.dataset.file;
+  function extractField(block, fieldName) {
+    const re = new RegExp("^\\s*(?:-\\s+)?" + fieldName + ":\\s*(.+)$", "m");
+    const m = block.match(re);
+    return m ? unquoteYamlVal(m[1]) : "";
+  }
+
+  function removePressItemsFromYaml(yamlText, targets) {
+    const marker = "\nitems:\n";
+    const idx = yamlText.indexOf(marker);
+    if (idx === -1) throw new Error("Could not locate 'items:' section in _data/press.yml.");
+    const prefix = yamlText.slice(0, idx + marker.length);
+    const itemsPart = yamlText.slice(idx + marker.length);
+    const blocks = itemsPart.split(/(?=^  - )/m).filter(function (b) { return b.trim().length > 0; });
+
+    const targetKeys = new Set(targets.map(function (t) { return (t.url || "") + "|||" + (t.title || ""); }));
+    let removed = 0;
+    const kept = blocks.filter(function (b) {
+      const key = extractField(b, "url") + "|||" + extractField(b, "title");
+      if (targetKeys.has(key)) {
+        removed += 1;
+        return false;
+      }
+      return true;
+    });
+    if (removed === 0) throw new Error("None of the selected items matched the current _data/press.yml on GitHub.");
+    return { content: prefix + kept.join(""), removed: removed };
+  }
+
+  function removeResearchItemsFromYaml(yamlText, targets) {
+    const firstIdx = yamlText.search(/^- /m);
+    if (firstIdx === -1) throw new Error("Could not locate entries in _data/research_highlights.yml.");
+    const prefix = yamlText.slice(0, firstIdx);
+    const body = yamlText.slice(firstIdx);
+    const blocks = body.split(/(?=^- )/m).filter(function (b) { return b.trim().length > 0; });
+
+    const targetKeys = new Set(targets.map(function (t) { return (t.date || "") + "|||" + (t.title || ""); }));
+    let removed = 0;
+    const kept = blocks.filter(function (b) {
+      const key = extractField(b, "date") + "|||" + extractField(b, "title");
+      if (targetKeys.has(key)) {
+        removed += 1;
+        return false;
+      }
+      return true;
+    });
+    if (removed === 0) throw new Error("None of the selected highlights matched the current _data/research_highlights.yml on GitHub.");
+    return { content: prefix + kept.join(""), removed: removed };
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const addBackdrop = document.getElementById("cc-admin-modal");
+    const addForm = document.getElementById("cc-admin-form");
+    const addStatus = document.getElementById("cc-admin-status");
+    const addSubmit = document.getElementById("cc-admin-submit");
+    const addToken = document.getElementById("admin-token");
+    const addRemember = document.getElementById("admin-session-remember");
+
+    const manageRoot = document.getElementById("cc-manage-root");
+    const manageBar = document.getElementById("cc-manage-bar");
+    const manageCount = document.getElementById("cc-manage-count");
+    const manageSelectAll = document.getElementById("cc-manage-select-all");
+    const manageClear = document.getElementById("cc-manage-clear");
+    const manageRemoveBtn = document.getElementById("cc-manage-remove");
+    const manageDoneBtn = document.getElementById("cc-manage-done");
+
+    const removeBackdrop = document.getElementById("cc-remove-modal");
+    const removeForm = document.getElementById("cc-remove-form");
+    const removePreview = document.getElementById("cc-remove-preview");
+    const removeStatus = document.getElementById("cc-remove-status");
+    const removeSubmit = document.getElementById("cc-remove-submit");
+    const removeToken = document.getElementById("remove-token");
+    const removeRemember = document.getElementById("remove-session-remember");
+
+    if (!addBackdrop || !addForm) return;
+
+    const adminType = addForm.dataset.adminType;
+    const repo = addForm.dataset.repo;
+    const filePath = addForm.dataset.file;
 
     // Prefill default date/year
     const now = new Date();
@@ -61,53 +142,177 @@
     const dateInput = document.getElementById("res-date");
     if (dateInput && !dateInput.value) dateInput.value = MONTHS[now.getMonth()] + " " + now.getFullYear();
 
-    function openModal() {
+    function hydrateToken(inputEl) {
       const saved = sessionStorage.getItem(SESSION_KEY);
-      if (saved && tokenInput && !tokenInput.value) {
-        tokenInput.value = saved;
-      }
-      statusEl.textContent = "";
-      statusEl.className = "cc-modal-status";
-      backdrop.classList.add("is-open");
-      backdrop.setAttribute("aria-hidden", "false");
+      if (saved && inputEl && !inputEl.value) inputEl.value = saved;
     }
 
-    function closeModal() {
-      backdrop.classList.remove("is-open");
-      backdrop.setAttribute("aria-hidden", "true");
+    function openAddModal() {
+      hydrateToken(addToken);
+      addStatus.textContent = "";
+      addStatus.className = "cc-modal-status";
+      addBackdrop.classList.add("is-open");
+      addBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeAddModal() {
+      addBackdrop.classList.remove("is-open");
+      addBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function openRemoveModal() {
+      if (!removeBackdrop) return;
+      const selected = getSelectedItems();
+      if (!selected.length) return;
+      hydrateToken(removeToken);
+      removeStatus.textContent = "";
+      removeStatus.className = "cc-modal-status";
+      removePreview.innerHTML = selected
+        .map(function (s) { return "<li>" + escHtml(s.title) + "</li>"; })
+        .join("");
+      removeBackdrop.classList.add("is-open");
+      removeBackdrop.setAttribute("aria-hidden", "false");
+    }
+
+    function closeRemoveModal() {
+      if (!removeBackdrop) return;
+      removeBackdrop.classList.remove("is-open");
+      removeBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    function itemSelector() {
+      return adminType === "press" ? "ul.cc-press-list > li" : ".cc-row";
+    }
+
+    function getSelectedItems() {
+      if (!manageRoot) return [];
+      return Array.from(manageRoot.querySelectorAll(itemSelector()))
+        .filter(function (el) {
+          const cb = el.querySelector(".cc-admin-check");
+          return cb && cb.checked;
+        })
+        .map(function (el) {
+          return {
+            el: el,
+            title: el.dataset.title || "",
+            url: el.dataset.url || "",
+            date: el.dataset.date || "",
+          };
+        });
+    }
+
+    function updateSelectionState() {
+      if (!manageRoot || !manageCount || !manageRemoveBtn) return;
+      let count = 0;
+      manageRoot.querySelectorAll(itemSelector()).forEach(function (el) {
+        const cb = el.querySelector(".cc-admin-check");
+        const checked = !!(cb && cb.checked);
+        el.classList.toggle("is-selected", checked);
+        if (checked) count += 1;
+      });
+      manageCount.textContent = count + " selected";
+      manageRemoveBtn.disabled = count === 0;
+    }
+
+    function setManageMode(on) {
+      if (!manageRoot || !manageBar) return;
+      manageRoot.classList.toggle("is-admin-mode", on);
+      manageBar.classList.toggle("is-open", on);
+      manageBar.setAttribute("aria-hidden", on ? "false" : "true");
+      document.querySelectorAll("[data-admin-manage]").forEach(function (b) {
+        b.classList.toggle("is-active", on);
+      });
+      if (!on) {
+        manageRoot.querySelectorAll(".cc-admin-check").forEach(function (cb) { cb.checked = false; });
+      }
+      updateSelectionState();
     }
 
     document.querySelectorAll("[data-admin-open]").forEach(function (btn) {
-      btn.addEventListener("click", openModal);
+      btn.addEventListener("click", openAddModal);
     });
     document.querySelectorAll("[data-admin-close]").forEach(function (btn) {
-      btn.addEventListener("click", closeModal);
+      btn.addEventListener("click", closeAddModal);
     });
-    backdrop.addEventListener("click", function (e) {
-      if (e.target === backdrop) closeModal();
+    addBackdrop.addEventListener("click", function (e) {
+      if (e.target === addBackdrop) closeAddModal();
     });
 
-    // Keyboard shortcut: Shift + A (when not typing in an input)
+    document.querySelectorAll("[data-admin-manage]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const active = manageRoot && manageRoot.classList.contains("is-admin-mode");
+        setManageMode(!active);
+      });
+    });
+
+    if (manageRoot) {
+      manageRoot.addEventListener("change", function (e) {
+        if (e.target && e.target.classList.contains("cc-admin-check")) {
+          updateSelectionState();
+        }
+      });
+    }
+
+    if (manageSelectAll) {
+      manageSelectAll.addEventListener("click", function () {
+        manageRoot.querySelectorAll(itemSelector()).forEach(function (el) {
+          if (el.classList.contains("cc-filter-hidden")) return;
+          const cb = el.querySelector(".cc-admin-check");
+          if (cb) cb.checked = true;
+        });
+        updateSelectionState();
+      });
+    }
+
+    if (manageClear) {
+      manageClear.addEventListener("click", function () {
+        manageRoot.querySelectorAll(".cc-admin-check").forEach(function (cb) { cb.checked = false; });
+        updateSelectionState();
+      });
+    }
+
+    if (manageDoneBtn) {
+      manageDoneBtn.addEventListener("click", function () { setManageMode(false); });
+    }
+
+    if (manageRemoveBtn) {
+      manageRemoveBtn.addEventListener("click", openRemoveModal);
+    }
+
+    if (removeBackdrop) {
+      document.querySelectorAll("[data-remove-close]").forEach(function (btn) {
+        btn.addEventListener("click", closeRemoveModal);
+      });
+      removeBackdrop.addEventListener("click", function (e) {
+        if (e.target === removeBackdrop) closeRemoveModal();
+      });
+    }
+
+    // Keyboard shortcuts: Escape closes modals, Shift + A opens Add modal
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
-        closeModal();
+      if (e.key === "Escape") {
+        if (addBackdrop.classList.contains("is-open")) closeAddModal();
+        if (removeBackdrop && removeBackdrop.classList.contains("is-open")) closeRemoveModal();
         return;
       }
       const tag = (document.activeElement && document.activeElement.tagName) || "";
       if (e.shiftKey && (e.key === "A" || e.key === "a") && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
         e.preventDefault();
-        openModal();
+        openAddModal();
       }
     });
 
-    // Auto-open via ?admin=1
-    if (new URLSearchParams(window.location.search).get("admin") === "1") {
-      openModal();
+    // URL flags: ?admin=1 opens Manage mode (and ?admin=add opens Add modal)
+    const adminParam = new URLSearchParams(window.location.search).get("admin");
+    if (adminParam === "1") {
+      setManageMode(true);
+    } else if (adminParam === "add") {
+      openAddModal();
     }
 
-    function setStatus(kind, htmlMsg) {
-      statusEl.className = "cc-modal-status is-" + kind;
-      statusEl.innerHTML = htmlMsg;
+    function setStatus(el, kind, htmlMsg) {
+      el.className = "cc-modal-status is-" + kind;
+      el.innerHTML = htmlMsg;
     }
 
     function buildPressYamlBlock(fd) {
@@ -147,35 +352,43 @@
 
     function prependToDom(fd) {
       if (adminType === "press") {
-        const root = document.querySelector(".cc-press-sections");
-        if (!root) return;
+        if (!manageRoot) return;
         const grp = (fd.get("group") || "").trim();
         const cat = fd.get("category");
+        const title = (fd.get("title") || "").trim();
+        const url = (fd.get("url") || "").trim();
         const meta = CATEGORY_META[cat] || { label: cat, icon: "fa-solid fa-bookmark" };
-        let ul = root.querySelector('ul.cc-press-list[data-group="' + CSS.escape(grp) + '"]');
+        let ul = manageRoot.querySelector('ul.cc-press-list[data-group="' + CSS.escape(grp) + '"]');
         if (!ul) {
           const h2 = document.createElement("h2");
           h2.textContent = grp;
           ul = document.createElement("ul");
           ul.className = "cc-press-list";
           ul.dataset.group = grp;
-          root.prepend(ul);
-          root.prepend(h2);
+          manageRoot.prepend(ul);
+          manageRoot.prepend(h2);
         }
         const li = document.createElement("li");
         li.dataset.cat = cat;
+        li.dataset.title = title;
+        li.dataset.url = url;
         const note = (fd.get("note") || "").trim();
         li.innerHTML =
+          '<input type="checkbox" class="cc-admin-check" aria-label="Select ' + escHtml(title) + '">' +
           '<span class="cc-cat-icon" title="' + escHtml(meta.label) + '"><i class="' + meta.icon + '"></i></span>' +
-          '<a href="' + escHtml(fd.get("url")) + '" target="_blank" rel="noopener noreferrer">' + escHtml(fd.get("title")) + "</a>" +
+          '<a href="' + escHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(title) + "</a>" +
           '<span class="cc-source">' + escHtml(fd.get("source")) + "</span>" +
           (note ? '<div class="cc-note">' + escHtml(note) + "</div>" : "");
         ul.prepend(li);
+        if (typeof window.ccRefreshPressCounts === "function") window.ccRefreshPressCounts();
       } else if (adminType === "research") {
-        const list = document.getElementById("cc-research-highlights");
-        if (!list) return;
+        if (!manageRoot) return;
         const row = document.createElement("div");
+        const date = (fd.get("date") || "").trim();
+        const title = (fd.get("title") || "").trim();
         row.className = "cc-row";
+        row.dataset.date = date;
+        row.dataset.title = title;
         const linksHtml = [];
         for (let i = 1; i <= 2; i++) {
           const lbl = (fd.get("link" + i + "_label") || "").trim();
@@ -185,110 +398,165 @@
           }
         }
         row.innerHTML =
-          '<div class="cc-date">' + escHtml(fd.get("date")) + "</div>" +
+          '<div class="cc-date"><input type="checkbox" class="cc-admin-check" aria-label="Select ' + escHtml(title) + '"><span>' + escHtml(date) + "</span></div>" +
           '<div class="cc-row-body">' +
-          "<h3>" + escHtml(fd.get("title")) + "</h3>" +
+          "<h3>" + escHtml(title) + "</h3>" +
           "<p>" + escHtml(fd.get("summary")) + "</p>" +
           (linksHtml.length ? "<p>" + linksHtml.join(" · ") + "</p>" : "") +
           "</div>";
-        list.prepend(row);
+        manageRoot.prepend(row);
       }
     }
 
-    form.addEventListener("submit", async function (e) {
-      e.preventDefault();
-      const fd = new FormData(form);
-      const token = (fd.get("password") || "").trim();
-      const branch = fd.get("branch") || "al-folio";
-      if (!token) {
-        setStatus("error", "Please enter your GitHub access token.");
-        return;
-      }
-
-      if (rememberChk && rememberChk.checked) {
-        sessionStorage.setItem(SESSION_KEY, token);
-      } else {
-        sessionStorage.removeItem(SESSION_KEY);
-      }
-
-      submitBtn.disabled = true;
-      setStatus("info", "Fetching latest file from GitHub…");
-
+    async function commitFileUpdate(token, branch, commitMsg, transformFn) {
       const apiBase = "https://api.github.com/repos/" + repo + "/contents/" + filePath;
       const headers = {
         Authorization: "Bearer " + token,
         Accept: "application/vnd.github+json",
         "Content-Type": "application/json",
       };
+      const getResp = await fetch(apiBase + "?ref=" + encodeURIComponent(branch), { headers: headers });
+      if (getResp.status === 401 || getResp.status === 403) {
+        throw new Error("Authentication failed. Verify your fine-grained GitHub token has Contents: Read & write permission.");
+      }
+      if (!getResp.ok) {
+        throw new Error("Could not read " + filePath + " on branch '" + branch + "' (HTTP " + getResp.status + ").");
+      }
+      const fileData = await getResp.json();
+      const currentContent = decodeBase64Utf8(fileData.content);
+      const nextContent = transformFn(currentContent);
+
+      const putResp = await fetch(apiBase, {
+        method: "PUT",
+        headers: headers,
+        body: JSON.stringify({
+          message: commitMsg,
+          content: encodeBase64Utf8(nextContent),
+          sha: fileData.sha,
+          branch: branch,
+        }),
+      });
+      if (!putResp.ok) {
+        const errJson = await putResp.json().catch(function () { return {}; });
+        throw new Error(errJson.message || "GitHub commit failed (HTTP " + putResp.status + ").");
+      }
+      return putResp.json();
+    }
+
+    // Handle Add form submit
+    addForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const fd = new FormData(addForm);
+      const token = (fd.get("password") || "").trim();
+      const branch = fd.get("branch") || "al-folio";
+      if (!token) {
+        setStatus(addStatus, "error", "Please enter your GitHub access token.");
+        return;
+      }
+      if (addRemember && addRemember.checked) sessionStorage.setItem(SESSION_KEY, token);
+      else sessionStorage.removeItem(SESSION_KEY);
+
+      addSubmit.disabled = true;
+      setStatus(addStatus, "info", "Publishing to branch '" + escHtml(branch) + "'…");
 
       try {
-        const getResp = await fetch(apiBase + "?ref=" + encodeURIComponent(branch), { headers: headers });
-        if (getResp.status === 401 || getResp.status === 403) {
-          throw new Error("Authentication failed. Verify your fine-grained GitHub token has Contents: Read & write permission.");
-        }
-        if (!getResp.ok) {
-          throw new Error("Could not read " + filePath + " on branch '" + branch + "' (HTTP " + getResp.status + ").");
-        }
-        const fileData = await getResp.json();
-        const currentContent = decodeBase64Utf8(fileData.content);
-
-        let updatedContent;
-        if (adminType === "press") {
-          const marker = "\nitems:\n";
-          const idx = currentContent.indexOf(marker);
-          if (idx === -1) throw new Error("Could not locate 'items:' section in _data/press.yml.");
-          const insertAt = idx + marker.length;
-          updatedContent = currentContent.slice(0, insertAt) + buildPressYamlBlock(fd) + currentContent.slice(insertAt);
-        } else {
-          const block = buildResearchYamlBlock(fd);
-          const firstEntry = currentContent.search(/^- /m);
-          if (firstEntry === -1) {
-            updatedContent = currentContent.trimEnd() + "\n\n" + block;
-          } else {
-            updatedContent = currentContent.slice(0, firstEntry) + block + currentContent.slice(firstEntry);
-          }
-        }
-
-        setStatus("info", "Committing to branch '" + escHtml(branch) + "'…");
         const title = (fd.get("title") || "").trim();
         const commitMsg = (adminType === "press" ? "Add press item: " : "Add research highlight: ") + title.slice(0, 72);
-
-        const putResp = await fetch(apiBase, {
-          method: "PUT",
-          headers: headers,
-          body: JSON.stringify({
-            message: commitMsg,
-            content: encodeBase64Utf8(updatedContent),
-            sha: fileData.sha,
-            branch: branch,
-          }),
+        const result = await commitFileUpdate(token, branch, commitMsg, function (currentContent) {
+          if (adminType === "press") {
+            const marker = "\nitems:\n";
+            const idx = currentContent.indexOf(marker);
+            if (idx === -1) throw new Error("Could not locate 'items:' section in _data/press.yml.");
+            const insertAt = idx + marker.length;
+            return currentContent.slice(0, insertAt) + buildPressYamlBlock(fd) + currentContent.slice(insertAt);
+          }
+          const block = buildResearchYamlBlock(fd);
+          const firstEntry = currentContent.search(/^- /m);
+          return firstEntry === -1
+            ? currentContent.trimEnd() + "\n\n" + block
+            : currentContent.slice(0, firstEntry) + block + currentContent.slice(firstEntry);
         });
 
-        if (!putResp.ok) {
-          const errJson = await putResp.json().catch(function () { return {}; });
-          throw new Error(errJson.message || "GitHub commit failed (HTTP " + putResp.status + ").");
-        }
-
-        const result = await putResp.json();
         const commitUrl = result.commit && result.commit.html_url ? result.commit.html_url : "https://github.com/" + repo + "/actions";
         prependToDom(fd);
-
-        // Reset item fields while preserving token/branch
         ["title", "url", "source", "note", "summary", "link1_label", "link1_url", "link2_label", "link2_url"].forEach(function (name) {
-          const el = form.elements[name];
+          const el = addForm.elements[name];
           if (el) el.value = "";
         });
 
         setStatus(
+          addStatus,
           "success",
           'Published! <a href="' + escHtml(commitUrl) + '" target="_blank" rel="noopener noreferrer">View commit</a> · ' +
           '<a href="https://github.com/' + repo + '/actions" target="_blank" rel="noopener noreferrer">Track deploy (~1–2 min)</a>'
         );
       } catch (err) {
-        setStatus("error", escHtml(err.message || String(err)));
+        setStatus(addStatus, "error", escHtml(err.message || String(err)));
       } finally {
-        submitBtn.disabled = false;
+        addSubmit.disabled = false;
       }
     });
+
+    // Handle Remove form submit
+    if (removeForm) {
+      removeForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const selected = getSelectedItems();
+        if (!selected.length) return;
+        const fd = new FormData(removeForm);
+        const token = (fd.get("password") || "").trim();
+        const branch = fd.get("branch") || "al-folio";
+        if (!token) {
+          setStatus(removeStatus, "error", "Please enter your GitHub access token.");
+          return;
+        }
+        if (removeRemember && removeRemember.checked) sessionStorage.setItem(SESSION_KEY, token);
+        else sessionStorage.removeItem(SESSION_KEY);
+
+        removeSubmit.disabled = true;
+        setStatus(removeStatus, "info", "Removing " + selected.length + " item(s) on branch '" + escHtml(branch) + "'…");
+
+        try {
+          const commitMsg =
+            (adminType === "press" ? "Remove " : "Remove ") +
+            selected.length +
+            (adminType === "press" ? " press item(s)" : " research highlight(s)");
+
+          const result = await commitFileUpdate(token, branch, commitMsg, function (currentContent) {
+            const res =
+              adminType === "press"
+                ? removePressItemsFromYaml(currentContent, selected)
+                : removeResearchItemsFromYaml(currentContent, selected);
+            return res.content;
+          });
+
+          // Remove deleted items from live DOM (and hide empty Press year groups)
+          selected.forEach(function (s) {
+            const parentUl = s.el.parentElement;
+            s.el.remove();
+            if (adminType === "press" && parentUl && parentUl.matches("ul.cc-press-list") && parentUl.children.length === 0) {
+              const prevH2 = parentUl.previousElementSibling;
+              if (prevH2 && prevH2.tagName === "H2") prevH2.remove();
+              parentUl.remove();
+            }
+          });
+          if (typeof window.ccRefreshPressCounts === "function") window.ccRefreshPressCounts();
+          updateSelectionState();
+
+          const commitUrl = result.commit && result.commit.html_url ? result.commit.html_url : "https://github.com/" + repo + "/actions";
+          setStatus(
+            removeStatus,
+            "success",
+            'Removed ' + selected.length + ' item(s)! <a href="' + escHtml(commitUrl) + '" target="_blank" rel="noopener noreferrer">View commit</a> · ' +
+            '<a href="https://github.com/' + repo + '/actions" target="_blank" rel="noopener noreferrer">Track deploy (~1–2 min)</a>'
+          );
+          removePreview.innerHTML = "";
+        } catch (err) {
+          setStatus(removeStatus, "error", escHtml(err.message || String(err)));
+        } finally {
+          removeSubmit.disabled = false;
+        }
+      });
+    }
   });
 })();

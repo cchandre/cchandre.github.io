@@ -11,13 +11,13 @@ description: Academic positions, education, editorial leadership, and European C
 
 <div class="cc-intro-links">
   <span><strong>{{ cv.name }}</strong> · {{ cv.label }}</span>
-  <span>{{ cv.location }}</span>
+  <span>{{ cv.address.street }}, {{ cv.address.postalCode }} {{ cv.address.city }}, France</span>
   <span>{% al_email_protect_link cv.email %}</span>
 </div>
 
 ## Academic Positions
 
-<div class="cc-list">
+<div class="cc-list cc-list-cv">
   {% for item in cv.sections.Experience %}
   <div class="cc-row">
     <div class="cc-date">
@@ -38,7 +38,7 @@ description: Academic positions, education, editorial leadership, and European C
 
 ## Education & Diplomas
 
-<div class="cc-list">
+<div class="cc-list cc-list-cv">
   {% for item in cv.sections.Education %}
   <div class="cc-row">
     <div class="cc-date">{{ item.start_date }}</div>
@@ -53,7 +53,7 @@ description: Academic positions, education, editorial leadership, and European C
 
 ## Editorial & Institutional Service
 
-<div class="cc-list">
+<div class="cc-list cc-list-cv">
   {% for item in cv.sections['Editorial and Institutional Service'] %}
   <div class="cc-row">
     <div class="cc-date">
@@ -72,20 +72,13 @@ description: Academic positions, education, editorial leadership, and European C
   {% endfor %}
 </div>
 
-## Research Interests & Languages
+## Research Interests
 
-<div class="cc-grid-2">
+<div class="cc-grid-3">
+  {% for item in cv.sections.Interests %}
   <div class="cc-card cc-card-subtle">
-    <h3>Research Areas</h3>
-    {% for item in cv.sections.Interests %}
-    <p><strong>{{ item.name }}:</strong> {{ item.keywords }}</p>
-    {% endfor %}
+    <h3>{{ item.name }}</h3>
+    <p>{{ item.keywords }}</p>
   </div>
-  <div class="cc-card cc-card-subtle">
-    <h3>Languages & Affiliation</h3>
-    {% for lang in cv.sections.Languages %}
-    <p><strong>{{ lang.name }}:</strong> {{ lang.summary }}</p>
-    {% endfor %}
-    <p class="mt-2">{{ cv.address.street }}, {{ cv.address.postalCode }} {{ cv.address.city }}, France</p>
-  </div>
+  {% endfor %}
 </div>

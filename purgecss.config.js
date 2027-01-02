@@ -29,6 +29,8 @@ module.exports = {
     "is-info",
     "is-success",
     "is-error",
+    "is-admin-mode",
+    "is-selected",
     "cc-pill-count",
   ],
 };

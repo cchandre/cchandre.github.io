@@ -17,18 +17,36 @@ nav_order: 6
     <button type="button" class="cc-pill" data-press-filter="{{ cat.id }}"><i class="{{ cat.icon }}"></i> {{ cat.short }}</button>
     {% endfor %}
   </div>
-  <button type="button" class="cc-admin-trigger" data-admin-open="press" title="Add press item (Shift+A)" aria-label="Add press item">
-    <i class="fa-solid fa-plus"></i> Add
-  </button>
+  <div class="cc-admin-btns">
+    <button type="button" class="cc-admin-trigger" data-admin-open="press" title="Add press item (Shift+A)" aria-label="Add press item">
+      <i class="fa-solid fa-plus"></i> Add
+    </button>
+    <button type="button" class="cc-admin-trigger" data-admin-manage="press" title="Select and remove press items" aria-label="Manage press items">
+      <i class="fa-solid fa-sliders"></i> Manage
+    </button>
+  </div>
 </div>
 
-<div class="cc-press-sections">
+<div class="cc-manage-bar" id="cc-manage-bar" aria-hidden="true">
+  <span class="cc-mono" id="cc-manage-count">0 selected</span>
+  <div class="cc-manage-actions">
+    <button type="button" class="cc-decade-btn" id="cc-manage-select-all">Select all visible</button>
+    <button type="button" class="cc-decade-btn" id="cc-manage-clear">Clear</button>
+    <button type="button" class="cc-btn cc-btn-danger" id="cc-manage-remove" disabled>
+      <i class="fa-solid fa-trash-can"></i> Remove selected
+    </button>
+    <button type="button" class="cc-decade-btn" id="cc-manage-done">Done</button>
+  </div>
+</div>
+
+<div class="cc-press-sections" id="cc-manage-root" data-manage-type="press">
 {% for section in grouped %}
   <h2>{{ section.name }}</h2>
   <ul class="cc-press-list" data-group="{{ section.name }}">
     {% for item in section.items %}
       {% assign cat_meta = press.categories | where: "id", item.category | first %}
-      <li data-cat="{{ item.category }}">
+      <li data-cat="{{ item.category }}" data-title="{{ item.title | escape }}" data-url="{{ item.url | escape }}">
+        <input type="checkbox" class="cc-admin-check" aria-label="Select {{ item.title | escape }}">
         <span class="cc-cat-icon" title="{{ cat_meta.label | default: item.category }}"><i class="{{ cat_meta.icon | default: 'fa-solid fa-bookmark' }}"></i></span>
         <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
         {% if item.source and item.source != "" %}<span class="cc-source">{{ item.source }}</span>{% endif %}
@@ -114,26 +132,78 @@ nav_order: 6
   </div>
 </div>
 
+<div class="cc-modal-backdrop" id="cc-remove-modal" aria-hidden="true">
+  <div class="cc-modal" role="dialog" aria-modal="true" aria-labelledby="cc-remove-title">
+    <div class="cc-modal-head">
+      <h3 id="cc-remove-title">Remove Selected Press Items</h3>
+      <button type="button" class="cc-modal-close" data-remove-close aria-label="Close">&times;</button>
+    </div>
+    <form id="cc-remove-form" data-admin-type="press" data-repo="cchandre/cchandre.github.io" data-file="_data/press.yml">
+      <input type="text" name="username" value="cchandre" autocomplete="username" class="cc-sr-only" tabindex="-1" aria-hidden="true">
+
+      <p class="cc-remove-desc">The following items will be removed from <code>_data/press.yml</code>:</p>
+      <ul class="cc-remove-preview" id="cc-remove-preview"></ul>
+
+      <div class="cc-auth-box">
+        <div class="cc-form-grid">
+          <div class="cc-field">
+            <label for="remove-token"><i class="fa-solid fa-lock"></i> Access Password (GitHub Token)</label>
+            <input id="remove-token" name="password" type="password" autocomplete="current-password" required placeholder="Keychain / Touch ID autofills">
+          </div>
+          <div class="cc-field">
+            <label for="remove-branch">Branch</label>
+            <select id="remove-branch" name="branch">
+              <option value="al-folio" selected>al-folio</option>
+              <option value="main">main</option>
+            </select>
+          </div>
+        </div>
+        <label class="cc-check">
+          <input type="checkbox" id="remove-session-remember" checked>
+          Keep unlocked for this browser tab only (clears when tab closes)
+        </label>
+      </div>
+
+      <div class="cc-modal-status" id="cc-remove-status" role="status" aria-live="polite"></div>
+
+      <div class="cc-modal-actions">
+        <button type="button" class="cc-btn cc-btn-outline" data-remove-close>Cancel</button>
+        <button type="submit" class="cc-btn cc-btn-danger" id="cc-remove-submit">Confirm Removal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     const root = document.querySelector(".cc-press-sections");
     if (!root) return;
-    const items = Array.from(root.querySelectorAll("ul.cc-press-list > li"));
     const pills = Array.from(document.querySelectorAll("[data-press-filter]"));
 
-    const counts = { all: items.length };
-    items.forEach(function (li) {
-      const c = li.dataset.cat;
-      counts[c] = (counts[c] || 0) + 1;
-    });
+    function refreshCounts() {
+      const items = Array.from(root.querySelectorAll("ul.cc-press-list > li"));
+      const counts = { all: items.length };
+      items.forEach(function (li) {
+        const c = li.dataset.cat;
+        counts[c] = (counts[c] || 0) + 1;
+      });
+      pills.forEach(function (btn) {
+        const cat = btn.dataset.pressFilter;
+        let countSpan = btn.querySelector(".cc-pill-count");
+        if (!countSpan) {
+          countSpan = document.createElement("span");
+          countSpan.className = "cc-pill-count";
+          btn.appendChild(countSpan);
+        }
+        countSpan.textContent = " (" + (counts[cat] || 0) + ")";
+      });
+    }
+
+    window.ccRefreshPressCounts = refreshCounts;
+    refreshCounts();
 
     pills.forEach(function (btn) {
       const cat = btn.dataset.pressFilter;
-      const countSpan = document.createElement("span");
-      countSpan.className = "cc-pill-count";
-      countSpan.textContent = " (" + (counts[cat] || 0) + ")";
-      btn.appendChild(countSpan);
-
       btn.addEventListener("click", function () {
         pills.forEach(function (p) { p.classList.remove("is-active"); });
         btn.classList.add("is-active");

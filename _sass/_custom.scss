@@ -71,17 +71,20 @@ progress#progress {
   padding-top: 0.7rem;
   padding-bottom: 0.7rem;
 
-  .navbar-brand {
-    font-size: 1.02rem;
+  .navbar-brand,
+  &.navbar-light a.navbar-brand.title {
+    font-size: 1.05rem;
     font-weight: 700 !important;
     letter-spacing: -0.02em;
     color: var(--pypolar-orange) !important;
 
     span {
       font-weight: 700 !important;
+      color: var(--pypolar-orange) !important;
     }
 
-    &:hover {
+    &:hover,
+    &:hover span {
       color: var(--pypolar-orange-ink) !important;
     }
   }
@@ -316,15 +319,15 @@ footer.fixed-bottom {
 
   h2.bibliography {
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.92rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--pypolar-orange-ink);
-    border-top: 1px solid var(--global-divider-color);
+    border-top: none;
     border-bottom: none;
     padding-top: 1.25rem;
     padding-bottom: 0;
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.6rem;
     text-align: left;
 
     &::before {
@@ -338,13 +341,9 @@ footer.fixed-bottom {
     margin-top: 0;
 
     li {
-      margin-bottom: 0;
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--global-divider-color);
-
-      &:last-child {
-        border-bottom: none;
-      }
+      margin-bottom: 0.4rem;
+      padding: 0.85rem 0;
+      border-bottom: none;
 
       .abbr {
         padding-left: 0;
@@ -353,13 +352,13 @@ footer.fixed-bottom {
         abbr.badge {
           display: inline-block;
           width: auto !important;
-          min-width: 68px;
+          min-width: 74px;
           text-align: center;
           font-family: "JetBrains Mono", monospace;
-          font-size: 0.7rem;
+          font-size: 0.8rem;
           font-weight: 500;
           letter-spacing: 0.01em;
-          padding: 0.25rem 0.55rem;
+          padding: 0.28rem 0.65rem;
           border-radius: 4px !important;
           background-color: var(--pypolar-orange-tint) !important;
           color: var(--pypolar-orange-ink) !important;
@@ -626,44 +625,47 @@ blockquote {
   }
 }
 
-// Structured editorial rows with crisp 1px horizontal rules
+// Structured editorial rows without horizontal separators
 .cc-list {
-  margin: 0.75rem 0 2rem;
-  border-top: 1px solid var(--global-divider-color);
+  margin: 0.5rem 0 2rem;
 }
 
 .cc-row {
   display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 0.5rem 1.25rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--global-divider-color);
+  grid-template-columns: 118px 1fr;
+  gap: 0.45rem 1.75rem;
+  padding: 0.78rem 0.5rem;
+  border-radius: 6px;
   align-items: baseline;
+  transition: background-color 0.15s ease;
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     grid-template-columns: 1fr;
     gap: 0.25rem;
   }
 
   .cc-date {
     font-family: "JetBrains Mono", monospace;
-    font-size: 0.78rem;
+    font-size: 0.88rem;
     font-weight: 500;
     color: var(--pypolar-orange-ink);
     white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .cc-row-body {
     h3 {
       margin: 0 0 0.3rem 0;
-      font-size: 0.98rem;
+      font-size: 0.99rem;
       font-weight: 600;
       line-height: 1.4;
     }
 
     p {
       margin: 0 0 0.35rem 0;
-      font-size: 0.89rem;
+      font-size: 0.9rem;
       color: var(--global-text-color-light);
       line-height: 1.6;
 
@@ -674,21 +676,31 @@ blockquote {
   }
 }
 
+.cc-list-cv .cc-row {
+  grid-template-columns: 168px 1fr;
+  gap: 0.45rem 2.35rem;
+
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
 .cc-press-list {
   list-style: none;
   padding: 0;
-  margin: 0.5rem 0 1.75rem;
-  border-top: 1px solid var(--global-divider-color);
+  margin: 0.35rem 0 1.75rem;
 
   li {
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--global-divider-color);
+    padding: 0.55rem 0.5rem;
+    border-radius: 6px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 0.35rem 0.75rem;
-    font-size: 0.92rem;
+    font-size: 0.93rem;
+    transition: background-color 0.15s ease;
 
     a {
       color: var(--global-text-color);
@@ -1167,4 +1179,99 @@ blockquote {
   margin-top: 1rem;
   padding-top: 0.85rem;
   border-top: 1px solid var(--global-divider-color);
+}
+
+// Admin Manage (select & remove) controls
+.cc-admin-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cc-admin-trigger.is-active {
+  border-color: var(--pypolar-orange);
+  background-color: var(--pypolar-orange);
+  color: #ffffff;
+}
+
+.cc-manage-bar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  padding: 0.65rem 0.9rem;
+  margin: 0.5rem 0 1rem;
+  border: 1px solid rgba(255, 127, 79, 0.4);
+  border-left: 3px solid var(--pypolar-orange);
+  border-radius: 6px;
+  background-color: var(--pypolar-orange-tint);
+  font-size: 0.82rem;
+
+  &.is-open {
+    display: flex;
+  }
+}
+
+.cc-manage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.cc-admin-check {
+  display: none;
+  width: 16px;
+  height: 16px;
+  accent-color: var(--pypolar-orange);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+.is-admin-mode .cc-admin-check {
+  display: inline-block;
+}
+
+.is-admin-mode .cc-row.is-selected,
+.is-admin-mode .cc-press-list li.is-selected {
+  background-color: var(--pypolar-orange-tint);
+}
+
+.cc-btn-danger {
+  background-color: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff !important;
+
+  &:hover:not(:disabled) {
+    background-color: #b91c1c;
+    border-color: #b91c1c;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.cc-remove-desc {
+  font-size: 0.86rem;
+  color: var(--global-text-color-light);
+  margin: 0 0 0.65rem;
+}
+
+.cc-remove-preview {
+  max-height: 160px;
+  overflow-y: auto;
+  margin: 0 0 0.9rem;
+  padding: 0.6rem 0.85rem 0.6rem 1.75rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 5px;
+  background-color: var(--global-code-bg-color);
+  font-size: 0.84rem;
+
+  li {
+    margin-bottom: 0.25rem;
+  }
 }

@@ -114,10 +114,3 @@ cv:
 
       - name: Open Science & Scientific Publishing
         keywords: "Notebook articles, Reproducible research, FAIR principles, DORA signatory"
-
-    Languages:
-      - name: French
-        summary: "Native speaker"
-
-      - name: English
-        summary: "Fluent"
