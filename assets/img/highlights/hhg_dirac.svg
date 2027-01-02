@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="10" fill="#18181b"/>
+  <!-- High-harmonic spectrum / pulse propagation wave -->
+  <path d="M6 36 Q12 36, 15 26 T23 36 T31 18 T39 36 T47 22 T55 36 L59 36" fill="none" stroke="#ff7f4f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Envelope curve -->
+  <path d="M8 36 C18 14, 46 14, 56 36" fill="none" stroke="#ffb295" stroke-width="1.4" stroke-dasharray="2.5 2.5" opacity="0.8"/>
+  <!-- Harmonic spectral bars at bottom -->
+  <g fill="#ffffff" opacity="0.85">
+    <rect x="13" y="45" width="3" height="10" rx="1"/>
+    <rect x="20" y="42" width="3" height="13" rx="1"/>
+    <rect x="27" y="46" width="3" height="9" rx="1"/>
+    <rect x="34" y="44" width="3" height="11" rx="1"/>
+    <rect x="41" y="47" width="3" height="8" rx="1"/>
+    <rect x="48" y="49" width="3" height="6" rx="1"/>
+  </g>
+</svg>

@@ -187,7 +187,7 @@
 
     function resetFormDefaults() {
       const now = new Date();
-      ["title", "url", "source", "note", "summary", "link1_label", "link1_url", "link2_label", "link2_url"].forEach(function (name) {
+      ["title", "url", "source", "note", "summary", "image", "icon", "link1_label", "link1_url", "link2_label", "link2_url"].forEach(function (name) {
         const el = addForm.elements[name];
         if (el) el.value = "";
       });
@@ -257,6 +257,8 @@
         if (addForm.elements.date) addForm.elements.date.value = el.dataset.date || "";
         if (addForm.elements.title) addForm.elements.title.value = el.dataset.title || "";
         if (addForm.elements.summary) addForm.elements.summary.value = el.dataset.summary || "";
+        if (addForm.elements.image) addForm.elements.image.value = el.dataset.image || "";
+        if (addForm.elements.icon) addForm.elements.icon.value = el.dataset.icon || "";
         if (addForm.elements.link1_label) addForm.elements.link1_label.value = el.dataset.link1Label || "";
         if (addForm.elements.link1_url) addForm.elements.link1_url.value = el.dataset.link1Url || "";
         if (addForm.elements.link2_label) addForm.elements.link2_label.value = el.dataset.link2Label || "";
@@ -532,8 +534,12 @@
       const lines = [
         "- date: " + q(fd.get("date")),
         "  title: " + q(fd.get("title")),
-        "  summary: " + q(fd.get("summary")),
       ];
+      const image = (fd.get("image") || "").trim();
+      const icon = (fd.get("icon") || "").trim();
+      if (image) lines.push("  image: " + q(image));
+      if (icon) lines.push("  icon: " + q(icon));
+      lines.push("  summary: " + q(fd.get("summary")));
       const links = [];
       for (let i = 1; i <= 2; i++) {
         const lbl = (fd.get("link" + i + "_label") || "").trim();
@@ -583,6 +589,8 @@
       const date = (fd.get("date") || "").trim();
       const title = (fd.get("title") || "").trim();
       const summary = (fd.get("summary") || "").trim();
+      const image = (fd.get("image") || "").trim();
+      const icon = (fd.get("icon") || "").trim();
       const l1Label = (fd.get("link1_label") || "").trim();
       const l1Url = (fd.get("link1_url") || "").trim();
       const l2Label = (fd.get("link2_label") || "").trim();
@@ -591,10 +599,16 @@
       row.dataset.date = date;
       row.dataset.title = title;
       row.dataset.summary = summary;
+      row.dataset.image = image;
+      row.dataset.icon = icon;
       row.dataset.link1Label = l1Label;
       row.dataset.link1Url = l1Url;
       row.dataset.link2Label = l2Label;
       row.dataset.link2Url = l2Url;
+
+      const mediaHtml = image
+        ? '<img src="' + escHtml(image) + '" alt="' + escHtml(title) + '" width="64" height="64" loading="lazy">'
+        : '<i class="' + escHtml(icon || "fa-solid fa-atom") + '" aria-hidden="true"></i>';
 
       const linksHtml = [];
       if (l1Label && l1Url) {
@@ -606,6 +620,7 @@
 
       row.innerHTML =
         '<div class="cc-date"><input type="checkbox" class="cc-admin-check" aria-label="Select ' + escHtml(title) + '"' + (wasChecked ? " checked" : "") + "><span>" + escHtml(date) + "</span></div>" +
+        '<div class="cc-hl-media">' + mediaHtml + "</div>" +
         '<div class="cc-row-body">' +
         '<div class="cc-row-head"><h3>' + escHtml(title) + '</h3><button type="button" class="cc-edit-btn" title="Edit highlight" aria-label="Edit ' + escHtml(title) + '"><i class="fa-solid fa-pen"></i></button></div>' +
         "<p>" + escHtml(summary) + "</p>" +

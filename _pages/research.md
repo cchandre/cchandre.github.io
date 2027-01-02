@@ -95,12 +95,23 @@ nav_order: 2
   </div>
 </div>
 
-<div class="cc-list" id="cc-manage-root" data-manage-type="research">
+<div class="cc-list cc-list-highlights" id="cc-manage-root" data-manage-type="research">
   {% for item in site.data.research_highlights %}
-  <div class="cc-row" data-date="{{ item.date | escape }}" data-title="{{ item.title | escape }}" data-summary="{{ item.summary | escape }}" data-link1-label="{{ item.links[0].label | escape }}" data-link1-url="{{ item.links[0].url | escape }}" data-link2-label="{{ item.links[1].label | escape }}" data-link2-url="{{ item.links[1].url | escape }}">
+  <div class="cc-row" data-date="{{ item.date | escape }}" data-title="{{ item.title | escape }}" data-summary="{{ item.summary | escape }}" data-image="{{ item.image | escape }}" data-icon="{{ item.icon | escape }}" data-link1-label="{{ item.links[0].label | escape }}" data-link1-url="{{ item.links[0].url | escape }}" data-link2-label="{{ item.links[1].label | escape }}" data-link2-url="{{ item.links[1].url | escape }}">
     <div class="cc-date">
       <input type="checkbox" class="cc-admin-check" aria-label="Select {{ item.title | escape }}">
       <span>{{ item.date }}</span>
+    </div>
+    <div class="cc-hl-media">
+      {% if item.image and item.image != "" %}
+        {% if item.image contains "://" %}
+          <img src="{{ item.image }}" alt="{{ item.title | escape }}" width="64" height="64" loading="lazy">
+        {% else %}
+          <img src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" width="64" height="64" loading="lazy">
+        {% endif %}
+      {% else %}
+        <i class="{{ item.icon | default: 'fa-solid fa-atom' }}" aria-hidden="true"></i>
+      {% endif %}
     </div>
     <div class="cc-row-body">
       <div class="cc-row-head">
@@ -178,6 +189,17 @@ nav_order: 2
       <div class="cc-field">
         <label for="res-summary">Summary</label>
         <textarea id="res-summary" name="summary" rows="3" required placeholder="Concise 1–2 sentence description"></textarea>
+      </div>
+
+      <div class="cc-form-grid">
+        <div class="cc-field">
+          <label for="res-image">Illustration / Image Path (optional)</label>
+          <input id="res-image" name="image" type="text" placeholder="e.g. /assets/img/highlights/fig.svg">
+        </div>
+        <div class="cc-field">
+          <label for="res-icon">Or Icon Class (optional)</label>
+          <input id="res-icon" name="icon" type="text" placeholder="e.g. fa-solid fa-atom">
+        </div>
       </div>
 
       <div class="cc-form-grid">
