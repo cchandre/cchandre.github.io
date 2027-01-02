@@ -176,6 +176,11 @@
     const removeSubmit = document.getElementById("cc-remove-submit");
     const removeToken = document.getElementById("remove-token");
     const removeRemember = document.getElementById("remove-session-remember");
+    const authBackdrop = document.getElementById("cc-auth-modal");
+    const authForm = document.getElementById("cc-auth-form");
+    const authToken = document.getElementById("auth-token");
+    const authStatus = document.getElementById("cc-auth-status");
+    const authSubmit = document.getElementById("cc-auth-submit");
     const unlockBtns = Array.from(document.querySelectorAll("[data-admin-unlock]"));
 
     if (!addBackdrop || !addForm) return;
@@ -184,6 +189,7 @@
     const repo = addForm.dataset.repo;
     const filePath = addForm.dataset.file;
     let editingTarget = null;
+    let pendingAuthAction = "scroll";
 
     function resetFormDefaults() {
       const now = new Date();
@@ -211,16 +217,85 @@
         sessionStorage.setItem(UI_UNLOCK_KEY, "1");
       } else {
         sessionStorage.removeItem(UI_UNLOCK_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
+        if (addToken) addToken.value = "";
+        if (removeToken) removeToken.value = "";
+        if (authToken) authToken.value = "";
         setManageMode(false);
       }
       unlockBtns.forEach(function (btn) {
         btn.setAttribute("aria-pressed", on ? "true" : "false");
-        btn.title = on ? "Hide admin controls" : "Toggle admin controls (Shift+A)";
+        btn.title = on ? "Lock admin controls & clear session" : "Owner admin sign-in (Shift+A)";
         const icon = btn.querySelector("i");
         if (icon) {
           icon.className = on ? "fa-solid fa-lock-open" : "fa-solid fa-lock";
         }
       });
+    }
+
+    function isOwnerUnlocked() {
+      return document.body.classList.contains("cc-admin-unlocked") && !!sessionStorage.getItem(SESSION_KEY);
+    }
+
+    function scrollToAdminBtns() {
+      const btns = document.querySelector(".cc-admin-btns");
+      if (btns && typeof window.scrollTo === "function") {
+        const top = btns.getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      }
+    }
+
+    function runPostUnlockAction(action) {
+      if (action === "add") {
+        openAddModal();
+      } else if (action === "manage") {
+        setManageMode(true);
+        scrollToAdminBtns();
+      } else {
+        scrollToAdminBtns();
+      }
+    }
+
+    function openAuthModal(nextAction) {
+      pendingAuthAction = nextAction || "scroll";
+      if (!authBackdrop) {
+        openAddModal();
+        return;
+      }
+      hydrateToken(authToken);
+      if (authStatus) {
+        authStatus.textContent = "";
+        authStatus.className = "cc-modal-status";
+      }
+      authBackdrop.classList.add("is-open");
+      authBackdrop.setAttribute("aria-hidden", "false");
+      if (authToken) setTimeout(function () { authToken.focus(); }, 40);
+    }
+
+    function closeAuthModal() {
+      if (!authBackdrop) return;
+      authBackdrop.classList.remove("is-open");
+      authBackdrop.setAttribute("aria-hidden", "true");
+    }
+
+    async function verifyOwnerToken(token) {
+      const resp = await fetch("https://api.github.com/repos/" + repo, {
+        headers: {
+          Authorization: "Bearer " + token,
+          Accept: "application/vnd.github+json",
+        },
+      });
+      if (resp.status === 401) {
+        throw new Error("Invalid access token.");
+      }
+      if (!resp.ok) {
+        throw new Error("Could not verify repository access (HTTP " + resp.status + ").");
+      }
+      const data = await resp.json();
+      if (!data || !data.permissions || !data.permissions.push) {
+        throw new Error("Access denied: this token does not have write permission on " + repo + ".");
+      }
+      return true;
     }
 
     function openAddModal() {
@@ -351,17 +426,46 @@
 
     unlockBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        const nextOn = !document.body.classList.contains("cc-admin-unlocked");
-        setAdminUnlocked(nextOn);
-        if (nextOn) {
-          const btns = document.querySelector(".cc-admin-btns");
-          if (btns && typeof window.scrollTo === "function") {
-            const top = btns.getBoundingClientRect().top + window.scrollY - 90;
-            window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-          }
+        if (isOwnerUnlocked()) {
+          setAdminUnlocked(false);
+        } else {
+          openAuthModal("scroll");
         }
       });
     });
+
+    if (authBackdrop) {
+      document.querySelectorAll("[data-auth-close]").forEach(function (btn) {
+        btn.addEventListener("click", closeAuthModal);
+      });
+      authBackdrop.addEventListener("click", function (e) {
+        if (e.target === authBackdrop) closeAuthModal();
+      });
+    }
+
+    if (authForm) {
+      authForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const token = (authToken ? authToken.value : "").trim();
+        if (!token) {
+          setStatus(authStatus, "error", "Please enter your GitHub access token.");
+          return;
+        }
+        if (authSubmit) authSubmit.disabled = true;
+        setStatus(authStatus, "info", "Verifying owner write access with GitHub…");
+        try {
+          await verifyOwnerToken(token);
+          sessionStorage.setItem(SESSION_KEY, token);
+          setAdminUnlocked(true);
+          closeAuthModal();
+          runPostUnlockAction(pendingAuthAction);
+        } catch (err) {
+          setStatus(authStatus, "error", escHtml(err.message || String(err)));
+        } finally {
+          if (authSubmit) authSubmit.disabled = false;
+        }
+      });
+    }
 
     document.querySelectorAll("[data-admin-open]").forEach(function (btn) {
       btn.addEventListener("click", openAddModal);
@@ -429,9 +533,10 @@
       });
     }
 
-    // Keyboard shortcuts: Escape closes modals, Shift + A unlocks admin & opens Add modal
+    // Keyboard shortcuts: Escape closes modals, Shift + A opens Owner Sign-In (or Add modal if already verified)
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
+        if (authBackdrop && authBackdrop.classList.contains("is-open")) closeAuthModal();
         if (addBackdrop.classList.contains("is-open")) closeAddModal();
         if (removeBackdrop && removeBackdrop.classList.contains("is-open")) closeRemoveModal();
         return;
@@ -439,21 +544,26 @@
       const tag = (document.activeElement && document.activeElement.tagName) || "";
       if (e.shiftKey && (e.key === "A" || e.key === "a") && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
         e.preventDefault();
-        setAdminUnlocked(true);
-        openAddModal();
+        if (isOwnerUnlocked()) {
+          openAddModal();
+        } else {
+          openAuthModal("add");
+        }
       }
     });
 
-    // URL flags & persisted tab unlock
+    // URL flags & persisted tab unlock (strictly requires verified token in sessionStorage)
+    const hasVerifiedSession = sessionStorage.getItem(UI_UNLOCK_KEY) === "1" && !!sessionStorage.getItem(SESSION_KEY);
+    if (hasVerifiedSession) {
+      setAdminUnlocked(true);
+    }
     const adminParam = new URLSearchParams(window.location.search).get("admin");
     if (adminParam === "1") {
-      setAdminUnlocked(true);
-      setManageMode(true);
+      if (hasVerifiedSession) setManageMode(true);
+      else openAuthModal("manage");
     } else if (adminParam === "add") {
-      setAdminUnlocked(true);
-      openAddModal();
-    } else if (sessionStorage.getItem(UI_UNLOCK_KEY) === "1") {
-      setAdminUnlocked(true);
+      if (hasVerifiedSession) openAddModal();
+      else openAuthModal("add");
     }
 
     function setStatus(el, kind, htmlMsg) {

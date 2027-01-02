@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44">
+  <rect width="64" height="64" rx="12" fill="#18181b"/>
+  <!-- Invariant KAM torus waves -->
+  <path d="M8 15 Q20 10, 32 15 T56 15" fill="none" stroke="#ffb295" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M8 49 Q20 54, 32 49 T56 49" fill="none" stroke="#ffb295" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Separatrix figure-eight homoclinic loop -->
+  <path d="M12 32 C16 20, 26 20, 32 32 C38 44, 48 44, 52 32 C48 20, 38 20, 32 32 C26 44, 16 44, 12 32 Z" fill="none" stroke="#ff7f4f" stroke-width="2.3" stroke-linejoin="round"/>
+  <!-- Elliptic fixed points -->
+  <circle cx="22" cy="32" r="2.6" fill="#ffffff"/>
+  <circle cx="42" cy="32" r="2.6" fill="#ffffff"/>
+  <circle cx="32" cy="32" r="2.2" fill="#ff7f4f"/>
+</svg>

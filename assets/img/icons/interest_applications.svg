@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44">
+  <rect width="64" height="64" rx="12" fill="#18181b"/>
+  <!-- Magnetic plasma confinement ellipses -->
+  <ellipse cx="32" cy="32" rx="22" ry="12" transform="rotate(-28 32 32)" fill="none" stroke="#ffb295" stroke-width="1.7" opacity="0.75"/>
+  <ellipse cx="32" cy="32" rx="22" ry="12" transform="rotate(28 32 32)" fill="none" stroke="#ff7f4f" stroke-width="2.1"/>
+  <!-- Ultrashort laser pulse oscillation across core -->
+  <path d="M9 32 Q15 32, 19 23 T29 32 T39 21 T49 32 L55 32" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="3.4" fill="#ff7f4f"/>
+</svg>

@@ -20,6 +20,7 @@ GITHUB_API_URL = f"https://api.github.com/users/{GITHUB_USER}/repos?per_page=100
 
 EXCLUDED_REPOS = {
     "cchandre.github.io",
+    "PolarimetryContour",
 }
 
 # Featured repositories (in display order) with curated display metadata & logos
@@ -71,13 +72,11 @@ REPO_LOGOS = {
     "Quasiperiodic_Frenkel-Kontorova": "/assets/img/software/frenkel_kontorova.svg",
     "OCDM": "/assets/img/software/ocdm.svg",
     "RG": "/assets/img/software/rg.svg",
-    "PolarimetryContour": "/assets/img/software/polarimetry_contour.svg",
 }
 
 REPO_LANGUAGE_OVERRIDES = {
     "Vlasov1D": "Wolfram / Python",
     "KH": "Python / MATLAB",
-    "PolarimetryContour": "MATLAB",
     "Notebook-Article": "Jupyter",
 }
 

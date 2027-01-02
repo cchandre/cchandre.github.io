@@ -88,16 +88,6 @@ repositories:
     stars: 1
     link_label: "GitHub"
     extra_links: []
-  - title: "PolarimetryContour"
-    url: "https://github.com/cchandre/PolarimetryContour"
-    logo: "/assets/img/software/polarimetry_contour.svg"
-    description: "Matlab app for the analysis of polarimetry data"
-    language: "MATLAB"
-    stars: 2
-    link_label: "GitHub"
-    extra_links:
-      - label: "Website"
-        url: "https://www.fresnel.fr/polarimetry"
   - title: "VM15D"
     url: "https://github.com/cchandre/VM15D"
     logo: "/assets/img/software/vm15d.svg"

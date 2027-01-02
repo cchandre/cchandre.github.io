@@ -85,7 +85,12 @@ nav_order: 1
 <div class="cc-grid-3">
   {% for item in cv.sections.Interests %}
   <div class="cc-card cc-card-subtle">
-    <h3>{{ item.name }}</h3>
+    <div class="cc-sw-head">
+      {% if item.icon %}
+      <img class="cc-sw-logo" src="{{ item.icon | relative_url }}" alt="" aria-hidden="true" width="40" height="40" loading="lazy">
+      {% endif %}
+      <h3>{{ item.name }}</h3>
+    </div>
     <p>{{ item.keywords }}</p>
   </div>
   {% endfor %}

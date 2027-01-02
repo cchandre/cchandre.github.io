@@ -107,10 +107,13 @@ cv:
 
     Interests:
       - name: Theoretical & Mathematical Physics
+        icon: /assets/img/icons/interest_theory.svg
         keywords: "Hamiltonian dynamics, Chaos, Renormalization group, Dynamical reductions, Symplectic integration"
 
       - name: Application Domains
+        icon: /assets/img/icons/interest_applications.svg
         keywords: "Magnetic fusion plasma physics, Atomic & molecular physics in strong laser fields, Polarization-resolved microscopy"
 
       - name: Open Science & Scientific Publishing
+        icon: /assets/img/icons/interest_openscience.svg
         keywords: "Notebook articles, Reproducible research, FAIR principles, DORA signatory"

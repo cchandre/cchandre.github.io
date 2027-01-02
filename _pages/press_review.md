@@ -61,9 +61,31 @@ nav_order: 6
 </div>
 
 <div class="cc-admin-foot">
-  <button type="button" class="cc-lock-btn" data-admin-unlock title="Toggle admin controls (Shift+A)" aria-label="Toggle admin controls">
+  <button type="button" class="cc-lock-btn" data-admin-unlock title="Owner admin sign-in (Shift+A)" aria-label="Owner admin sign-in">
     <i class="fa-solid fa-lock"></i>
   </button>
+</div>
+
+<div class="cc-modal-backdrop" id="cc-auth-modal" aria-hidden="true">
+  <div class="cc-modal cc-modal-sm" role="dialog" aria-modal="true" aria-labelledby="cc-auth-title">
+    <div class="cc-modal-head">
+      <h3 id="cc-auth-title"><i class="fa-solid fa-lock"></i> Owner Sign-In</h3>
+      <button type="button" class="cc-modal-close" data-auth-close aria-label="Close">&times;</button>
+    </div>
+    <form id="cc-auth-form">
+      <input type="text" name="username" value="cchandre" autocomplete="username" class="cc-sr-only" tabindex="-1" aria-hidden="true">
+      <p class="cc-remove-desc">Enter your GitHub access token with write permission on <code>cchandre/cchandre.github.io</code> to unlock admin controls.</p>
+      <div class="cc-field">
+        <label for="auth-token">Access Password (GitHub Token)</label>
+        <input id="auth-token" name="password" type="password" autocomplete="current-password" required placeholder="Keychain / Touch ID autofills">
+      </div>
+      <div class="cc-modal-status" id="cc-auth-status" role="status" aria-live="polite"></div>
+      <div class="cc-modal-actions">
+        <button type="button" class="cc-btn cc-btn-outline" data-auth-close>Cancel</button>
+        <button type="submit" class="cc-btn" id="cc-auth-submit">Verify &amp; Unlock</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <div class="cc-modal-backdrop" id="cc-admin-modal" aria-hidden="true">
