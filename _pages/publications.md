@@ -25,7 +25,6 @@ nav_order: 3
     <button type="button" class="cc-pill" data-pub-filter="articles">Journal Articles</button>
     <button type="button" class="cc-pill" data-pub-filter="books">Books &amp; Chapters</button>
     <button type="button" class="cc-pill" data-pub-filter="proceedings">Proceedings</button>
-    <button type="button" class="cc-pill" data-pub-filter="preprints">Preprints</button>
   </div>
   <div class="cc-decade-jump" aria-label="Jump to decade">
     <button type="button" class="cc-decade-btn" data-decade="202">2020s</button>
@@ -66,11 +65,10 @@ nav_order: 3
       const abbr = abbrEl ? abbrEl.textContent.trim().toLowerCase() : "";
       if (abbr === "book") return "books";
       if (abbr === "proc.") return "proceedings";
-      if (abbr === "preprint") return "preprints";
       return "articles";
     }
 
-    const counts = { all: items.length, articles: 0, books: 0, proceedings: 0, preprints: 0 };
+    const counts = { all: items.length, articles: 0, books: 0, proceedings: 0 };
     items.forEach(function (li) {
       const cat = classifyItem(li);
       li.dataset.pubCat = cat;

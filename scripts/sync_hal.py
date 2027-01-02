@@ -188,8 +188,6 @@ def map_abbr(journal: str, entry_type: str, doc_type: str) -> str:
         return "Book"
     if doc_type == "COMM" or et == "inproceedings":
         return "Proc."
-    if doc_type == "UNDEFINED" or et == "unpublished":
-        return "Preprint"
     return ""
 
 
@@ -372,6 +370,10 @@ def build_papers_bib(raw_bib: str, meta_json: dict, manual_bib: str = "") -> tup
             safe_key += "_2"
 
         meta = docs_by_hal.get(hal_id, {})
+        doc_type = (meta.get("docType_s") or "").upper()
+        # Exclude preprints / unpublished working papers
+        if entry_type == "unpublished" or doc_type in ("UNDEFINED", "PREPRINT"):
+            continue
         cleaned = {}
 
         for k, v in raw_fields.items():
