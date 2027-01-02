@@ -344,7 +344,8 @@ nav_order: 2
       }
 
       document.addEventListener("click", function (e) {
-        const target = e.target && e.target.closest(".cc-hl-media img, .cc-card-fig img");
+        const hlBox = e.target && e.target.closest(".cc-hl-media");
+        const target = (hlBox && hlBox.querySelector("img")) || (e.target && e.target.closest(".cc-card-fig img"));
         if (target) {
           e.preventDefault();
           openBox(target);
