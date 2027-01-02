@@ -4,7 +4,7 @@ permalink: /publications/
 title: Publications
 description: Peer-reviewed articles, books, and conference proceedings synchronized from HAL (1997–present).
 nav: true
-nav_order: 2
+nav_order: 3
 ---
 
 <div class="cc-intro-links">

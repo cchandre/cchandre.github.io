@@ -2,6 +2,7 @@
 layout: about
 title: About
 permalink: /
+pronouns: he/him
 subtitle: >
   Research Professor (Directeur de Recherche) ·
   <a href="https://www.cnrs.fr/en">CNRS</a> ·
@@ -17,7 +18,8 @@ profile:
     <p>13009 Marseille, France</p>
     <p>cristel.chandre [at] cnrs.fr</p>
 
-selected_papers: true
+recent_papers: true
+selected_papers: false
 social: true
 
 announcements:
@@ -27,7 +29,7 @@ latest_posts:
   enabled: false
 ---
 
-I am Research Professor (*Directeur de Recherche*) at the [CNRS](https://www.cnrs.fr/en), based at the [Institut de Mathématiques de Marseille (I2M)](https://www.i2m.univ-amu.fr) *(he/him)*.
+I am Research Professor (*Directeur de Recherche*) at the [CNRS](https://www.cnrs.fr/en), based at the [Institut de Mathématiques de Marseille (I2M)](https://www.i2m.univ-amu.fr).
 
 My research investigates **Hamiltonian dynamics and chaos in theoretical physics**, combining analytical and computational methods to study stability, transport, and nonlinear structures in **atomic, molecular, and magnetic fusion plasma physics**—from renormalization of invariant tori and Hamiltonian dynamical reductions to strong-field electron dynamics and symplectic integration.
 

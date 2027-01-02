@@ -25,5 +25,6 @@ module.exports = {
     "medium-zoom-image--opened",
     "cc-filter-hidden",
     "is-active",
+    "cc-pill-count",
   ],
 };

@@ -3,7 +3,7 @@ layout: page
 permalink: /curriculum/
 title: CV
 nav: true
-nav_order: 3
+nav_order: 1
 description: Academic positions, education, editorial leadership, and European Commission evaluation activities.
 ---
 

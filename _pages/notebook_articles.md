@@ -4,7 +4,7 @@ permalink: /notebook-articles/
 title: Notebooks
 description: Interactive, reproducible scientific publishing through computational notebook articles.
 nav: true
-nav_order: 4
+nav_order: 5
 ---
 
 > *"Scientific methods evolve now at the speed of software (...). And yet the basic means of communicating scientific results hasn't changed for 400 years."*
