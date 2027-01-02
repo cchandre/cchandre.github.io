@@ -49,8 +49,12 @@ description: Academic positions, education, editorial leadership, and European C
     <div class="cc-date">{{ item.start_date }}</div>
     <div class="cc-row-body">
       <h3>{{ item.studyType }}</h3>
-      <p><strong>{{ item.institution }}</strong>{% if item.location %} · {{ item.location }}{% endif %}</p>
-      {% if item.area %}<p>{{ item.area }}</p>{% endif %}
+      {% if item.studyType contains 'Normale Supérieure' %}
+        <p>{% if item.area %}<strong>{{ item.area }}</strong>{% endif %}{% if item.location %} · {{ item.location }}{% endif %}</p>
+      {% else %}
+        <p><strong>{{ item.institution }}</strong>{% if item.location %} · {{ item.location }}{% endif %}</p>
+        {% if item.area %}<p>{{ item.area }}</p>{% endif %}
+      {% endif %}
     </div>
   </div>
   {% endfor %}
@@ -69,8 +73,8 @@ description: Academic positions, education, editorial leadership, and European C
       {% endif %}
     </div>
     <div class="cc-row-body">
-      <h3>{{ item.position }}</h3>
-      <p><strong>{{ item.company }}</strong></p>
+      <h3>{{ item.company }}</h3>
+      <p><strong>{{ item.position }}</strong></p>
       {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
     </div>
   </div>

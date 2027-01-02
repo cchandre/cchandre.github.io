@@ -78,13 +78,15 @@ progress#progress {
     letter-spacing: -0.02em;
     color: var(--pypolar-orange) !important;
 
-    span {
+    span,
+    .font-weight-bold {
       font-weight: 700 !important;
       color: var(--pypolar-orange) !important;
     }
 
     &:hover,
-    &:hover span {
+    &:hover span,
+    &:hover .font-weight-bold {
       color: var(--pypolar-orange-ink) !important;
     }
   }
@@ -213,54 +215,12 @@ article h3 {
   margin-bottom: 0.5rem;
 }
 
-// About page 2-column editorial hero
-.cc-about-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 2.5rem;
-  align-items: start;
-  margin-bottom: 1.5rem;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-}
-
-.cc-about-aside {
-  figure {
-    margin-bottom: 0.85rem;
-  }
-
-  img {
-    border-radius: 6px;
-    border: 1px solid var(--global-divider-color);
-    box-shadow: none !important;
-  }
-
-  .more-info {
-    font-family: "Inter", sans-serif;
-    font-size: 0.82rem;
-    line-height: 1.55;
-    color: var(--global-text-color-light);
-    border-left: 2px solid var(--pypolar-orange);
-    padding-left: 0.75rem;
-
-    p {
-      margin: 0 0 0.2rem 0;
-    }
-  }
-
-  @media (max-width: 768px) {
-    max-width: 240px;
-  }
-}
-
-// About page profile block — crisp border, no heavy shadow
+// About page profile block — compact side portrait, crisp border, no heavy shadow
 .profile {
   margin-left: 2rem;
   margin-bottom: 1.25rem;
-  width: 220px;
+  width: 210px;
+  max-width: 210px;
 
   figure {
     margin-bottom: 0.85rem;
@@ -725,8 +685,8 @@ blockquote {
 }
 
 .cc-list-cv .cc-row {
-  grid-template-columns: 168px 1fr;
-  gap: 0.45rem 2.35rem;
+  grid-template-columns: 175px 1fr;
+  gap: 0.45rem 2.75rem;
 
   @media (max-width: 640px) {
     grid-template-columns: 1fr;
