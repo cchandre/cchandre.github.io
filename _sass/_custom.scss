@@ -685,7 +685,7 @@ blockquote {
 }
 
 .cc-list-highlights .cc-row {
-  grid-template-columns: 108px 72px 1fr;
+  grid-template-columns: 108px 92px 1fr;
   gap: 0.45rem 1.4rem;
   align-items: start;
 
@@ -694,7 +694,7 @@ blockquote {
   }
 
   @media (max-width: 640px) {
-    grid-template-columns: 60px 1fr;
+    grid-template-columns: 76px 1fr;
     gap: 0.35rem 0.9rem;
 
     .cc-date {
@@ -705,16 +705,16 @@ blockquote {
 }
 
 .cc-hl-media {
-  width: 72px;
+  width: 92px;
   height: 72px;
-  border-radius: 8px;
+  border-radius: 7px;
   border: 1px solid var(--global-divider-color);
   background-color: var(--global-card-bg-color);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 5px;
+  padding: 4px;
   flex-shrink: 0;
 
   img {
@@ -731,7 +731,7 @@ blockquote {
   }
 
   @media (max-width: 640px) {
-    width: 60px;
+    width: 76px;
     height: 60px;
   }
 }
@@ -1544,6 +1544,10 @@ body.cc-admin-unlocked .cc-lock-btn {
   #back-to-top,
   progress#progress,
   .cc-no-print,
+  .cc-pub-toolbar,
+  .cc-pub-meta-bar,
+  #bibsearch,
+  .publications ol.bibliography li .links,
   .cc-admin-foot,
   .cc-admin-btns,
   .cc-manage-bar,
@@ -1583,9 +1587,22 @@ body.cc-admin-unlocked .cc-lock-btn {
   }
 
   .cc-row,
-  .cc-card {
+  .cc-card,
+  .publications ol.bibliography li {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .publications h2.bibliography {
+    break-after: avoid;
+    page-break-after: avoid;
+    color: #d95326 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .publications ol.bibliography li {
+    padding: 0.45rem 0;
   }
 
   .cc-row .cc-date {

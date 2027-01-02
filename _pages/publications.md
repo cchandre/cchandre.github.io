@@ -7,11 +7,16 @@ nav: true
 nav_order: 3
 ---
 
-<div class="cc-intro-links">
-  <span>External profiles:</span>
-  <a href="https://cv.hal.science/cristel-chandre" target="_blank" rel="noopener noreferrer">HAL Archive</a>
-  <a href="https://scholar.google.com/citations?user=jdiogqUAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
-  <a href="https://orcid.org/0000-0003-3667-259X" target="_blank" rel="noopener noreferrer">ORCID</a>
+<div class="cc-cv-topbar">
+  <div class="cc-intro-links">
+    <span>External profiles:</span>
+    <a href="https://cv.hal.science/cristel-chandre" target="_blank" rel="noopener noreferrer">HAL Archive</a>
+    <a href="https://scholar.google.com/citations?user=jdiogqUAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+    <a href="https://orcid.org/0000-0003-3667-259X" target="_blank" rel="noopener noreferrer">ORCID</a>
+  </div>
+  <button type="button" class="cc-btn cc-btn-outline cc-no-print" onclick="window.print()">
+    <i class="fa-solid fa-print"></i> Print / Save PDF
+  </button>
 </div>
 
 <div class="cc-pub-toolbar">

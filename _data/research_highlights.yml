@@ -13,7 +13,7 @@
 
 - date: "Apr 2025"
   title: "Genetically Encoded Reporters of Actin Filament Organization"
-  image: "/assets/img/highlights/actin_reporters.svg"
+  image: "/assets/img/highlights/actin_reporters.jpg"
   summary: "Engineered rotationally constrained fluorescent reporters paired with open-source **PyPOLAR** software reveal actin filament orientation inside living cells and tissues."
   links:
     - label: "Cell 188, 2540 (2025)"
@@ -25,7 +25,7 @@
 
 - date: "Jan 2025"
   title: "Scars of Kramers–Henneberger Atoms"
-  image: "/assets/img/software/kh.svg"
+  image: "/assets/img/highlights/kh_scars.png"
   summary: "Nonperturbative demonstration that laser-dressed Kramers–Henneberger atomic states are structured by asymmetric periodic orbits visible as quantum scars in wavefunctions."
   links:
     - label: "Eur. Phys. J. D 78, 152 (2024)"
@@ -35,7 +35,7 @@
 
 - date: "Jul 2024"
   title: "Four-Field Hamiltonian Fluid Closures of 1D Vlasov–Poisson"
-  image: "/assets/img/software/vlasov1d.svg"
+  image: "/assets/img/highlights/vlasov_closures.png"
   summary: "Accompanying Mathematica notebook selected for Wolfram Community Staff Picks and Publication Materials."
   links:
     - label: "Phys. Plasmas 29, 102101 (2022)"
@@ -57,7 +57,7 @@
 
 - date: "Jun 2020"
   title: "Envelope-Driven Recollisions in Elliptically Polarized Laser Pulses"
-  image: "/assets/img/highlights/recollision_ellipse.svg"
+  image: "/assets/img/highlights/recollision_hill.png"
   summary: "Showing that the laser pulse envelope acts as a release clock—returning electrons are those leaving early and slowly from the ionic core."
   links:
     - label: "PRL 124, 253202 (2020)"
