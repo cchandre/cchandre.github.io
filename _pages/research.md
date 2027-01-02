@@ -59,79 +59,28 @@ nav_order: 2
   </div>
 </div>
 
-## Selected Highlights
+<div class="cc-section-head">
+  <h2>Selected Highlights</h2>
+  <button type="button" class="cc-admin-trigger" data-admin-open="research" title="Add research highlight (Shift+A)" aria-label="Add research highlight">
+    <i class="fa-solid fa-plus"></i> Add
+  </button>
+</div>
 
-<div class="cc-list">
+<div class="cc-list" id="cc-research-highlights">
+  {% for item in site.data.research_highlights %}
   <div class="cc-row">
-    <div class="cc-date">Nov 2025</div>
+    <div class="cc-date">{{ item.date }}</div>
     <div class="cc-row-body">
-      <h3>pyHamSys — Python Library for Hamiltonian Systems</h3>
-      <p>Streamlined Python toolkit for modeling, analyzing, and integrating Hamiltonian systems with high-order symplectic-split schemes. Install via <code>pip install pyhamsys</code>.</p>
-      <p><a href="https://github.com/cchandre/pyhamsys">GitHub</a> · <a href="https://pypi.org/project/pyhamsys/">PyPI</a></p>
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+      {% if item.links and item.links.size > 0 %}
+      <p>
+        {% for lnk in item.links %}<a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer">{{ lnk.label }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}
+      </p>
+      {% endif %}
     </div>
   </div>
-
-  <div class="cc-row">
-    <div class="cc-date">Apr 2025</div>
-    <div class="cc-row-body">
-      <h3>Genetically Encoded Reporters of Actin Filament Organization</h3>
-      <p>Engineered rotationally constrained fluorescent reporters paired with open-source <strong>PyPOLAR</strong> software reveal actin filament orientation inside living cells and tissues.</p>
-      <p><a href="https://doi.org/10.1016/j.cell.2025.03.003">Cell 188, 2540 (2025)</a> · <a href="https://www.insis.cnrs.fr/fr/cnrsinfo/comment-les-filaments-dactine-sorganisent-linterieur-des-cellules-et-des-tissus-vivants">CNRS Actualités</a> · <a href="https://drosophila-images.org/">2026 Drosophila Image Award (Honorable Mention)</a></p>
-    </div>
-  </div>
-
-  <div class="cc-row">
-    <div class="cc-date">Jan 2025</div>
-    <div class="cc-row-body">
-      <h3>Scars of Kramers–Henneberger Atoms</h3>
-      <p>Nonperturbative demonstration that laser-dressed Kramers–Henneberger atomic states are structured by asymmetric periodic orbits visible as quantum scars in wavefunctions.</p>
-      <p><a href="https://doi.org/10.1140/epjd/s10053-024-00942-3">Eur. Phys. J. D 78, 152 (2024)</a> · <a href="https://github.com/cchandre/KH">Code</a></p>
-    </div>
-  </div>
-
-  <div class="cc-row">
-    <div class="cc-date">Jul 2024</div>
-    <div class="cc-row-body">
-      <h3>Four-Field Hamiltonian Fluid Closures of 1D Vlasov–Poisson</h3>
-      <p>Accompanying Mathematica notebook selected for Wolfram Community <a href="http://wolfr.am/StaffPicks">Staff Picks</a> and <a href="http://wolfr.am/PubMat">Publication Materials</a>.</p>
-      <p><a href="https://doi.org/10.1063/5.0102418">Phys. Plasmas 29, 102101 (2022)</a> · <a href="https://community.wolfram.com/groups/-/m/t/3204625">Wolfram Community</a> · <a href="https://github.com/cchandre/Vlasov1D">Code</a></p>
-    </div>
-  </div>
-
-  <div class="cc-row">
-    <div class="cc-date">Feb 2023</div>
-    <div class="cc-row-body">
-      <h3>PyPOLAR — Polarization-Resolved Microscopy Analysis</h3>
-      <p>Cross-platform Python desktop app for 1PF, 2PF, SHG, CARS, SRS, and 4POLAR 3D fluorescence microscopy analysis of molecular orientation and order.</p>
-      <p><a href="https://github.com/cchandre/Polarimetry">GitHub</a> · <a href="https://www.fresnel.fr/polarimetry">fresnel.fr/polarimetry</a></p>
-    </div>
-  </div>
-
-  <div class="cc-row">
-    <div class="cc-date">Jun 2020</div>
-    <div class="cc-row-body">
-      <h3>Envelope-Driven Recollisions in Elliptically Polarized Laser Pulses</h3>
-      <p>Showing that the laser pulse envelope acts as a release clock—returning electrons are those leaving early and slowly from the ionic core.</p>
-      <p><a href="https://doi.org/10.1103/PhysRevLett.124.253202">PRL 124, 253202 (2020)</a> · <a href="https://doi.org/10.1103/PhysRevE.102.032218">PRE 102, 032218 (2020)</a></p>
-    </div>
-  </div>
-
-  <div class="cc-row">
-    <div class="cc-date">Sep 2018</div>
-    <div class="cc-row-body">
-      <h3>Capturing Photoelectron Motion with Guiding Centers</h3>
-      <p>Reduced guiding-center model incorporating Coulomb focusing and asymmetry to separate direct and rescattered ionization pathways.</p>
-      <p><a href="https://doi.org/10.1103/PhysRevLett.121.113202">PRL 121, 113202 (2018)</a> · <a href="https://github.com/cchandre/Guiding-Center">Code</a></p>
-    </div>
-  </div>
-
-  <div class="cc-row">
-    <div class="cc-date">2014–2018</div>
-    <div class="cc-row-body">
-      <h3>Classical HHG Propagation, Dirac Reduction &amp; Recollisions Without Tunneling</h3>
-      <p>Self-consistent classical HHG pulse propagation (<a href="https://doi.org/10.1103/PhysRevA.97.061402">PRA 2018</a>), electron-impact ionization of magnesium (<a href="https://doi.org/10.1103/PhysRevA.95.022713">PRA 2017</a>), moment closures and incomplete Dirac reduction (<a href="https://doi.org/10.1063/1.4944720">JMP 2016</a>, <a href="https://doi.org/10.1016/j.aop.2015.06.011">Ann. Phys. 2015</a>), and classical recollision periodic orbits (<a href="https://doi.org/10.1103/PhysRevLett.112.133003">PRL 2014</a>).</p>
-    </div>
-  </div>
+  {% endfor %}
 </div>
 
 ## Programs & Networks
@@ -155,3 +104,82 @@ nav_order: 2
     </div>
   </div>
 </div>
+
+<div class="cc-modal-backdrop" id="cc-admin-modal" aria-hidden="true">
+  <div class="cc-modal" role="dialog" aria-modal="true" aria-labelledby="cc-modal-title">
+    <div class="cc-modal-head">
+      <h3 id="cc-modal-title">Add Research Highlight</h3>
+      <button type="button" class="cc-modal-close" data-admin-close aria-label="Close">&times;</button>
+    </div>
+    <form id="cc-admin-form" data-admin-type="research" data-repo="cchandre/cchandre.github.io" data-file="_data/research_highlights.yml">
+      <input type="text" name="username" value="cchandre" autocomplete="username" class="cc-sr-only" tabindex="-1" aria-hidden="true">
+
+      <div class="cc-form-grid">
+        <div class="cc-field">
+          <label for="res-date">Date</label>
+          <input id="res-date" name="date" type="text" required placeholder="e.g. Jan 2027">
+        </div>
+        <div class="cc-field">
+          <label for="res-title">Highlight Title</label>
+          <input id="res-title" name="title" type="text" required placeholder="Short title">
+        </div>
+      </div>
+
+      <div class="cc-field">
+        <label for="res-summary">Summary</label>
+        <textarea id="res-summary" name="summary" rows="3" required placeholder="Concise 1–2 sentence description"></textarea>
+      </div>
+
+      <div class="cc-form-grid">
+        <div class="cc-field">
+          <label for="res-link1-label">Link 1 Label (optional)</label>
+          <input id="res-link1-label" name="link1_label" type="text" placeholder="e.g. Phys. Rev. E (2027)">
+        </div>
+        <div class="cc-field">
+          <label for="res-link1-url">Link 1 URL</label>
+          <input id="res-link1-url" name="link1_url" type="url" placeholder="https://doi.org/...">
+        </div>
+      </div>
+
+      <div class="cc-form-grid">
+        <div class="cc-field">
+          <label for="res-link2-label">Link 2 Label (optional)</label>
+          <input id="res-link2-label" name="link2_label" type="text" placeholder="e.g. GitHub / Code">
+        </div>
+        <div class="cc-field">
+          <label for="res-link2-url">Link 2 URL</label>
+          <input id="res-link2-url" name="link2_url" type="url" placeholder="https://github.com/cchandre/...">
+        </div>
+      </div>
+
+      <div class="cc-auth-box">
+        <div class="cc-form-grid">
+          <div class="cc-field">
+            <label for="admin-token"><i class="fa-solid fa-lock"></i> Access Password (GitHub Token)</label>
+            <input id="admin-token" name="password" type="password" autocomplete="current-password" required placeholder="Paste PAT once — Keychain / Touch ID autofills">
+          </div>
+          <div class="cc-field">
+            <label for="admin-branch">Branch</label>
+            <select id="admin-branch" name="branch">
+              <option value="al-folio" selected>al-folio</option>
+              <option value="main">main</option>
+            </select>
+          </div>
+        </div>
+        <label class="cc-check">
+          <input type="checkbox" id="admin-session-remember" checked>
+          Keep unlocked for this browser tab only (clears when tab closes)
+        </label>
+      </div>
+
+      <div class="cc-modal-status" id="cc-admin-status" role="status" aria-live="polite"></div>
+
+      <div class="cc-modal-actions">
+        <button type="button" class="cc-btn cc-btn-outline" data-admin-close>Cancel</button>
+        <button type="submit" class="cc-btn" id="cc-admin-submit">Publish to GitHub</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script defer src="{{ '/assets/js/site-admin.js' | relative_url }}"></script>

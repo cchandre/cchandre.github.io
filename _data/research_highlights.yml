@@ -1,0 +1,83 @@
+# Research highlights — newest first. Add new entries at the top.
+
+- date: "Nov 2025"
+  title: "pyHamSys — Python Library for Hamiltonian Systems"
+  summary: "Streamlined Python toolkit for modeling, analyzing, and integrating Hamiltonian systems with high-order symplectic-split schemes. Install via `pip install pyhamsys`."
+  links:
+    - label: "GitHub"
+      url: "https://github.com/cchandre/pyhamsys"
+    - label: "PyPI"
+      url: "https://pypi.org/project/pyhamsys/"
+
+- date: "Apr 2025"
+  title: "Genetically Encoded Reporters of Actin Filament Organization"
+  summary: "Engineered rotationally constrained fluorescent reporters paired with open-source **PyPOLAR** software reveal actin filament orientation inside living cells and tissues."
+  links:
+    - label: "Cell 188, 2540 (2025)"
+      url: "https://doi.org/10.1016/j.cell.2025.03.003"
+    - label: "CNRS Actualités"
+      url: "https://www.insis.cnrs.fr/fr/cnrsinfo/comment-les-filaments-dactine-sorganisent-linterieur-des-cellules-et-des-tissus-vivants"
+    - label: "2026 Drosophila Image Award (Honorable Mention)"
+      url: "https://drosophila-images.org/"
+
+- date: "Jan 2025"
+  title: "Scars of Kramers–Henneberger Atoms"
+  summary: "Nonperturbative demonstration that laser-dressed Kramers–Henneberger atomic states are structured by asymmetric periodic orbits visible as quantum scars in wavefunctions."
+  links:
+    - label: "Eur. Phys. J. D 78, 152 (2024)"
+      url: "https://doi.org/10.1140/epjd/s10053-024-00942-3"
+    - label: "Code"
+      url: "https://github.com/cchandre/KH"
+
+- date: "Jul 2024"
+  title: "Four-Field Hamiltonian Fluid Closures of 1D Vlasov–Poisson"
+  summary: "Accompanying Mathematica notebook selected for Wolfram Community Staff Picks and Publication Materials."
+  links:
+    - label: "Phys. Plasmas 29, 102101 (2022)"
+      url: "https://doi.org/10.1063/5.0102418"
+    - label: "Wolfram Community"
+      url: "https://community.wolfram.com/groups/-/m/t/3204625"
+    - label: "Code"
+      url: "https://github.com/cchandre/Vlasov1D"
+
+- date: "Feb 2023"
+  title: "PyPOLAR — Polarization-Resolved Microscopy Analysis"
+  summary: "Cross-platform Python desktop app for 1PF, 2PF, SHG, CARS, SRS, and 4POLAR 3D fluorescence microscopy analysis of molecular orientation and order."
+  links:
+    - label: "GitHub"
+      url: "https://github.com/cchandre/Polarimetry"
+    - label: "fresnel.fr/polarimetry"
+      url: "https://www.fresnel.fr/polarimetry"
+
+- date: "Jun 2020"
+  title: "Envelope-Driven Recollisions in Elliptically Polarized Laser Pulses"
+  summary: "Showing that the laser pulse envelope acts as a release clock—returning electrons are those leaving early and slowly from the ionic core."
+  links:
+    - label: "PRL 124, 253202 (2020)"
+      url: "https://doi.org/10.1103/PhysRevLett.124.253202"
+    - label: "PRE 102, 032218 (2020)"
+      url: "https://doi.org/10.1103/PhysRevE.102.032218"
+
+- date: "Sep 2018"
+  title: "Capturing Photoelectron Motion with Guiding Centers"
+  summary: "Reduced guiding-center model incorporating Coulomb focusing and asymmetry to separate direct and rescattered ionization pathways."
+  links:
+    - label: "PRL 121, 113202 (2018)"
+      url: "https://doi.org/10.1103/PhysRevLett.121.113202"
+    - label: "Code"
+      url: "https://github.com/cchandre/Guiding-Center"
+
+- date: "2014–2018"
+  title: "Classical HHG Propagation, Dirac Reduction & Recollisions Without Tunneling"
+  summary: "Self-consistent classical HHG pulse propagation, electron-impact ionization of magnesium, moment closures and incomplete Dirac reduction, and classical recollision periodic orbits."
+  links:
+    - label: "PRA 2018"
+      url: "https://doi.org/10.1103/PhysRevA.97.061402"
+    - label: "PRA 2017"
+      url: "https://doi.org/10.1103/PhysRevA.95.022713"
+    - label: "JMP 2016"
+      url: "https://doi.org/10.1063/1.4944720"
+    - label: "Ann. Phys. 2015"
+      url: "https://doi.org/10.1016/j.aop.2015.06.011"
+    - label: "PRL 2014"
+      url: "https://doi.org/10.1103/PhysRevLett.112.133003"
