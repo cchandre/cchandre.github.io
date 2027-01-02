@@ -22,6 +22,7 @@ categories:
     label: "Diversity & Society"
     short: "Diversity & Society"
     icon: "fa-solid fa-users"
+    svg_icon: "/assets/img/icons/diversity_rainbow.svg"
 
 items:
   - group: "2026"

@@ -9,7 +9,7 @@
     integrity: { label: "Research Integrity", icon: "fa-solid fa-shield-halved" },
     publishing: { label: "Open Science & Publishing", icon: "fa-solid fa-book-open" },
     policy: { label: "Academia & Policy", icon: "fa-solid fa-landmark" },
-    society: { label: "Diversity & Society", icon: "fa-solid fa-users" },
+    society: { label: "Diversity & Society", icon: "fa-solid fa-users", svg: "/assets/img/icons/diversity_rainbow.svg" },
   };
 
   function encodeBase64Utf8(str) {
@@ -566,9 +566,13 @@
       li.dataset.source = source;
       li.dataset.note = note;
 
+      const iconHtml = meta.svg
+        ? '<img class="cc-cat-svg" src="' + escHtml(meta.svg) + '" alt="" aria-hidden="true" width="16" height="12">'
+        : '<i class="' + meta.icon + '"></i>';
+
       li.innerHTML =
         '<input type="checkbox" class="cc-admin-check" aria-label="Select ' + escHtml(title) + '"' + (wasChecked ? " checked" : "") + ">" +
-        '<span class="cc-cat-icon" title="' + escHtml(meta.label) + '"><i class="' + meta.icon + '"></i></span>' +
+        '<span class="cc-cat-icon" title="' + escHtml(meta.label) + '">' + iconHtml + "</span>" +
         '<a href="' + escHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(title) + "</a>" +
         (source ? '<span class="cc-source">' + escHtml(source) + "</span>" : "") +
         '<button type="button" class="cc-edit-btn" title="Edit press item" aria-label="Edit ' + escHtml(title) + '"><i class="fa-solid fa-pen"></i></button>' +

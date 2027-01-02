@@ -1020,6 +1020,25 @@ blockquote {
   font-size: 0.74rem;
 }
 
+.cc-cat-svg {
+  display: inline-block;
+  width: 16px;
+  height: 12px;
+  vertical-align: -1px;
+  flex-shrink: 0;
+}
+
+.cc-pill .cc-cat-svg {
+  margin-right: 0.25rem;
+}
+
+.cc-pill.is-active .cc-cat-svg {
+  background-color: rgba(255, 255, 255, 0.92);
+  padding: 2px 3px;
+  border-radius: 4px;
+  box-sizing: content-box;
+}
+
 .cc-pill-count {
   opacity: 0.8;
   font-size: 0.74rem;

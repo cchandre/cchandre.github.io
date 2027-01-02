@@ -14,7 +14,7 @@ nav_order: 6
   <div class="cc-filter-bar" role="group" aria-label="Filter press articles by category">
     <button type="button" class="cc-pill is-active" data-press-filter="all">All</button>
     {% for cat in press.categories %}
-    <button type="button" class="cc-pill" data-press-filter="{{ cat.id }}"><i class="{{ cat.icon }}"></i> {{ cat.short }}</button>
+    <button type="button" class="cc-pill" data-press-filter="{{ cat.id }}">{% if cat.svg_icon %}<img class="cc-cat-svg" src="{{ cat.svg_icon | relative_url }}" alt="" aria-hidden="true" width="16" height="12">{% else %}<i class="{{ cat.icon }}"></i>{% endif %} {{ cat.short }}</button>
     {% endfor %}
   </div>
   <div class="cc-admin-btns">
@@ -47,7 +47,7 @@ nav_order: 6
       {% assign cat_meta = press.categories | where: "id", item.category | first %}
       <li data-group="{{ section.name | escape }}" data-cat="{{ item.category | escape }}" data-title="{{ item.title | escape }}" data-url="{{ item.url | escape }}" data-source="{{ item.source | escape }}" data-note="{{ item.note | escape }}">
         <input type="checkbox" class="cc-admin-check" aria-label="Select {{ item.title | escape }}">
-        <span class="cc-cat-icon" title="{{ cat_meta.label | default: item.category }}"><i class="{{ cat_meta.icon | default: 'fa-solid fa-bookmark' }}"></i></span>
+        <span class="cc-cat-icon" title="{{ cat_meta.label | default: item.category }}">{% if cat_meta.svg_icon %}<img class="cc-cat-svg" src="{{ cat_meta.svg_icon | relative_url }}" alt="" aria-hidden="true" width="16" height="12">{% else %}<i class="{{ cat_meta.icon | default: 'fa-solid fa-bookmark' }}"></i>{% endif %}</span>
         <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
         {% if item.source and item.source != "" %}<span class="cc-source">{{ item.source }}</span>{% endif %}
         <button type="button" class="cc-edit-btn" title="Edit press item" aria-label="Edit {{ item.title | escape }}">
