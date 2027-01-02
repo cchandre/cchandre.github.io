@@ -4,7 +4,6 @@ permalink: /curriculum/
 title: CV
 nav: true
 nav_order: 1
-description: Academic positions, education, editorial leadership, and European Commission evaluation activities.
 ---
 
 {% assign cv = site.data.cv.cv %}
