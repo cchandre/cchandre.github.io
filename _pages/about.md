@@ -31,7 +31,7 @@ latest_posts:
 
 I am Research Professor (*Directeur de Recherche*) at the [CNRS](https://www.cnrs.fr/en), based at the [Institut de Mathématiques de Marseille (I2M)](https://www.i2m.univ-amu.fr).
 
-My research investigates **Hamiltonian dynamics and chaos in theoretical physics**, combining analytical and computational methods to study stability, transport, and nonlinear structures in **atomic, molecular, and magnetic fusion plasma physics**—from renormalization of invariant tori and Hamiltonian dynamical reductions to strong-field electron dynamics and symplectic integration.
+I investigate Hamiltonian dynamics and chaos in theoretical physics, developing analytical and computational methods to address complex problems in atomic, molecular, and plasma physics. A central theme of my work is uncovering the geometric and dynamical structures that govern stability and transport in nonlinear systems. Specifically, I have developed renormalization techniques to analyze the stability of Hamiltonian systems and the breakdown of invariant structures, formulated dynamical reduction methods to study transport and confinement in magnetic fusion plasmas, and characterized nonlinear electron dynamics in atoms and molecules subjected to intense, ultrashort laser pulses.
 
 <div class="cc-roles-strip">
   <div>
