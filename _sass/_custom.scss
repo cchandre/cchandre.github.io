@@ -727,6 +727,7 @@ blockquote {
     height: 60px;
     object-fit: cover;
     display: block;
+    cursor: zoom-in;
   }
 
   i {
@@ -899,6 +900,7 @@ blockquote {
     display: block;
     width: 100%;
     height: auto;
+    cursor: zoom-in;
   }
 }
 
@@ -1622,5 +1624,77 @@ body.cc-admin-unlocked .cc-lock-btn {
 
   a {
     color: #111111 !important;
+  }
+}
+
+// Aspect-ratio-preserving lightbox for Research illustrations
+.cc-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  background-color: rgba(15, 15, 18, 0.82);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  cursor: zoom-out;
+
+  &.is-open {
+    display: flex;
+  }
+}
+
+.cc-lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(24, 24, 27, 0.72);
+  color: #ffffff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    border-color: var(--pypolar-orange);
+    color: var(--pypolar-orange);
+  }
+}
+
+.cc-lightbox-frame {
+  margin: 0;
+  max-width: 92vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: default;
+
+  img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 90vw;
+    max-height: 80vh;
+    object-fit: contain;
+    background-color: #ffffff;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  }
+
+  figcaption {
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    max-width: 680px;
   }
 }

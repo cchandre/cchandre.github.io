@@ -296,4 +296,75 @@ nav_order: 2
   </div>
 </div>
 
+<div class="cc-lightbox" id="cc-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Figure preview">
+  <button type="button" class="cc-lightbox-close" id="cc-lightbox-close" aria-label="Close preview">&times;</button>
+  <figure class="cc-lightbox-frame">
+    <img id="cc-lightbox-img" src="" alt="">
+    <figcaption id="cc-lightbox-cap"></figcaption>
+  </figure>
+</div>
+
+<script>
+  (function () {
+    function initLightbox() {
+      const box = document.getElementById("cc-lightbox");
+      const imgEl = document.getElementById("cc-lightbox-img");
+      const capEl = document.getElementById("cc-lightbox-cap");
+      const closeBtn = document.getElementById("cc-lightbox-close");
+      if (!box || !imgEl) return;
+
+      function openBox(srcImg) {
+        const src = srcImg.currentSrc || srcImg.getAttribute("src") || "";
+        if (!src) return;
+        imgEl.style.width = "";
+        imgEl.style.height = "";
+        imgEl.src = src;
+        imgEl.alt = srcImg.alt || "";
+        if (capEl) capEl.textContent = srcImg.alt || "";
+        // Scale small vector SVGs cleanly while preserving exact original aspect ratio
+        if (/\.svg(\?|$)/i.test(src)) {
+          const nw = srcImg.naturalWidth || 0;
+          const nh = srcImg.naturalHeight || 0;
+          if (nw > 0 && nh > 0 && nw < 200) {
+            imgEl.style.width = "220px";
+            imgEl.style.height = "auto";
+          } else if (nw > 0 && nh > 0) {
+            imgEl.style.width = "min(760px, 88vw)";
+            imgEl.style.height = "auto";
+          }
+        }
+        box.classList.add("is-open");
+        box.setAttribute("aria-hidden", "false");
+      }
+
+      function closeBox() {
+        box.classList.remove("is-open");
+        box.setAttribute("aria-hidden", "true");
+        imgEl.removeAttribute("src");
+      }
+
+      document.addEventListener("click", function (e) {
+        const target = e.target && e.target.closest(".cc-hl-media img, .cc-card-fig img");
+        if (target) {
+          e.preventDefault();
+          openBox(target);
+        }
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", closeBox);
+      box.addEventListener("click", function (e) {
+        if (e.target === box) closeBox();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && box.classList.contains("is-open")) closeBox();
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initLightbox);
+    } else {
+      initLightbox();
+    }
+  })();
+</script>
 <script defer src="{{ '/assets/js/site-admin.js' | relative_url }}"></script>
